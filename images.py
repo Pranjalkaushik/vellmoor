@@ -13,7 +13,7 @@ from pathlib import Path
 HERE = Path(__file__).parent
 DIDDER = HERE / "vendor" / "didder" / "didder"  # bundled build is linux x86-64
 if platform.machine() not in ("x86_64", "AMD64"):  # e.g. Termux on ARM: `go install github.com/makeworld-the-better-one/didder@latest`
-    DIDDER = shutil.which("didder") or DIDDER
+    DIDDER = shutil.which("didder") or shutil.which("didder", path=str(Path.home() / "go" / "bin"))  # None: no pictures
 CACHE = HERE / ".cache" / "img"
 LEVELS = [0, 95, 135, 175, 215, 255]
 XTERM = {**{(LEVELS[r], LEVELS[g], LEVELS[b]): 16 + 36 * r + 6 * g + b for r in range(6) for g in range(6) for b in range(6)},
@@ -90,6 +90,8 @@ def render(path, w, h, fill=False, crisp=False, smooth=False):
     size = png_size(path)
     pw = w if fill or not size else max(1, min(w, round(2 * h * size[0] / size[1])))  # cells are ~1:2, so 2 pixels per cell vertically
     k = 4 if smooth else 1
+    if not DIDDER:
+        raise FileNotFoundError("didder not installed")
     out = subprocess.run([str(DIDDER), "-i", str(path), "-o", "-", "-x", str(pw * k), "-p", PALETTE,
                           # tuned by eye on the portraits: light dithering, a little lift for dark paintings
                           *(["--strength", "0%"] if crisp or smooth else ["--strength", "25%", "--brightness", "10%", "--contrast", "15%"]),

@@ -350,9 +350,9 @@ class TUI:
 
     def put(self, y, x, text, attr=0):
         h, w = self.s.getmaxyx()
-        if 0 <= y < h and 0 <= x < w - 1:
-            try:
-                self.s.addnstr(y, x, text, w - 1 - x, attr)
+        if 0 <= y < h and 0 <= x < w:
+            try:  # the bottom-right cell writes but raises (cursor can't advance): caught below
+                self.s.addnstr(y, x, text, w - x, attr)
             except curses.error:
                 pass
 
