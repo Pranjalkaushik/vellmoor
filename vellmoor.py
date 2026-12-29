@@ -410,8 +410,9 @@ class TUI:
             if not crisp:  # the dice just don't show
                 self.put(y + h // 2, x + max(0, (w - 12) // 2), "(no picture)"[:w], self.pairs["dim"])
             return
-        except Exception as e:  # unreadable file...
-            self.put(y, x, f"(image error: {e})"[:w], self.pairs["err"])
+        except Exception as e:  # unreadable file, didder failing (show its own message)
+            why = (getattr(e, "stderr", b"") or b"").decode(errors="replace").strip().splitlines()[-1:] or [str(e)]
+            self.put(y, x, f"(image error: {why[0]})"[:w], self.pairs["err"])
             return
         top = y + max(0, (h - len(rows)) // 2)
         left = x + max(0, (w - max((len(r) for r in rows), default=0)) // 2)

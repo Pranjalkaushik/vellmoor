@@ -20,13 +20,11 @@ pipx install git+https://github.com/Pranjalkaushik/vellmoor.git
 
 ### Android (Termux)
 
-Play in landscape with a small font (pinch to zoom out) so the screen is at least 60x20. Building `didder` is optional:
-without it the game runs but shows no pictures.
+Play in landscape with a small font (pinch to zoom out) so the screen is at least 60x20. `python-pillow` draws the
+pictures; without it the game runs but shows none. The first install compiles some parts and takes 15-30 minutes.
 
 ```
-pkg install python git golang rust binutils
-go install github.com/makeworld-the-better-one/didder@latest   # pictures
-echo 'export PATH=$PATH:~/go/bin' >> ~/.bashrc   # then open a new session
+pkg install python git rust binutils python-pillow
 pip install git+https://github.com/Pranjalkaushik/vellmoor.git
 ```
 

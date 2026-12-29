@@ -4,16 +4,14 @@ bottom = background). Renders are cached in .cache/img/ per image + size; no LLM
 import hashlib
 import json
 import platform
-import shutil
 import struct
 import subprocess
 import zlib
 from pathlib import Path
 
 HERE = Path(__file__).parent
-DIDDER = HERE / "vendor" / "didder" / "didder"  # bundled build is linux x86-64
-if platform.machine() not in ("x86_64", "AMD64"):  # e.g. Termux on ARM: `go install github.com/makeworld-the-better-one/didder@latest`
-    DIDDER = shutil.which("didder") or shutil.which("didder", path=str(Path.home() / "go" / "bin"))  # None: no pictures
+# bundled build is linux x86-64; elsewhere (Termux on ARM, where a self-built didder gets no arguments) Pillow does it
+DIDDER = HERE / "vendor" / "didder" / "didder" if platform.machine() in ("x86_64", "AMD64") else None
 CACHE = HERE / ".cache" / "img"
 LEVELS = [0, 95, 135, 175, 215, 255]
 XTERM = {**{(LEVELS[r], LEVELS[g], LEVELS[b]): 16 + 36 * r + 6 * g + b for r in range(6) for g in range(6) for b in range(6)},
@@ -76,6 +74,24 @@ def decode_png(data):
     return rows
 
 
+def pillow_pixels(path, width, lift):
+    """didder's job with Pillow (`pkg install python-pillow` on Termux): resize to `width`, snap to the xterm palette.
+    lift = portraits: a little brightness/contrast and Floyd-Steinberg dithering (didder's is lighter); else undithered."""
+    try:
+        from PIL import Image, ImageEnhance
+    except ImportError:
+        raise FileNotFoundError("no didder or Pillow") from None
+    im = Image.open(path).convert("RGB")
+    im = im.resize((width, max(1, round(im.height * width / im.width))), Image.LANCZOS)
+    if lift:
+        im = ImageEnhance.Contrast(ImageEnhance.Brightness(im).enhance(1.1)).enhance(1.15)
+    pal = Image.new("P", (1, 1))
+    pal.putpalette([c for rgb in XTERM for c in rgb] + [0] * (768 - 3 * len(XTERM)))
+    im = im.quantize(palette=pal, dither=Image.Dither.FLOYDSTEINBERG if lift else Image.Dither.NONE).convert("RGB")
+    data = list(im.getdata())
+    return [data[y * width:(y + 1) * width] for y in range(im.height)]
+
+
 def render(path, w, h, fill=False, crisp=False, smooth=False):
     """Image -> h rows (at most) of w cells (at most); each cell is [top, bottom] xterm-256 colour (-1 = none).
     crisp=True: small art like the dice - no dithering, no colour lift, black background drawn transparent (-1).
@@ -91,12 +107,12 @@ def render(path, w, h, fill=False, crisp=False, smooth=False):
     pw = w if fill or not size else max(1, min(w, round(2 * h * size[0] / size[1])))  # cells are ~1:2, so 2 pixels per cell vertically
     k = 4 if smooth else 1
     if not DIDDER:
-        raise FileNotFoundError("didder not installed")
-    out = subprocess.run([str(DIDDER), "-i", str(path), "-o", "-", "-x", str(pw * k), "-p", PALETTE,
+        px = pillow_pixels(path, pw * k, lift=not (crisp or smooth))
+    else:
+        px = decode_png(subprocess.run([str(DIDDER), "-i", str(path), "-o", "-", "-x", str(pw * k), "-p", PALETTE,
                           # tuned by eye on the portraits: light dithering, a little lift for dark paintings
                           *(["--strength", "0%"] if crisp or smooth else ["--strength", "25%", "--brightness", "10%", "--contrast", "15%"]),
-                          "edm", "--serpentine", "FloydSteinberg"], capture_output=True, check=True, timeout=60).stdout
-    px = decode_png(out)
+                          "edm", "--serpentine", "FloydSteinberg"], capture_output=True, check=True, timeout=60).stdout)
     if smooth:
         px = [[tuple(sum(px[y + j][x + i][c] for j in range(k) for i in range(k)) // (k * k) for c in range(3))
                for x in range(0, len(px[0]) - k + 1, k)] for y in range(0, len(px) - k + 1, k)]
