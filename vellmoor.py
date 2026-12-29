@@ -812,7 +812,8 @@ class TUI:
         cfg["voice"] = v.on
         save_cfg(cfg)
         msg = ("Voice off." if not v.on else "Voice on (eSpeak NG)." if v.exe
-               else "Voice on, but eSpeak NG isn't installed: sudo apt install espeak-ng")
+               else "Voice on, but eSpeak NG isn't installed: "
+               + ("pkg install espeak pulseaudio" if "com.termux" in os.environ.get("PREFIX", "") else "sudo apt install espeak-ng"))
         v.stop()
         self.sys = (self.sys + [("» /voice", "you"), (msg, "good" if v.exe or not v.on else "err")])[-400:]
         self.type_out([("sys", len(self.sys) - 1)])

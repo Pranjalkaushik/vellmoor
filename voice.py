@@ -80,7 +80,7 @@ class Voice:
 
     def __init__(self):
         self.on, self.proc, self.gen, self.lock = False, None, 0, threading.Lock()
-        self.exe = shutil.which("espeak-ng")
+        self.exe = shutil.which("espeak-ng") or shutil.which("espeak")  # some distros only ship the espeak name
         # eSpeak's own audio output connects to PipeWire's pulse socket from Docker but never opens a stream (silence);
         # writing a WAV and playing it with paplay works everywhere a pulse server does
         self.player = shutil.which("paplay")
