@@ -1,0 +1,205 @@
+{
+  "_note": "Images shown with ascii-view. Paths are relative to the game folder. Characters not listed fall back to LLM ASCII art.",
+  "map": "map/vellmoor_coast.png",
+  "dm": "Gemini_Generated_Image_5d9572a8c6b72ca8.png",
+  "map_labels": [
+    [
+      "Greymist",
+      0.15,
+      0.12
+    ],
+    [
+      "Harrowgate",
+      0.16,
+      0.19
+    ],
+    [
+      "Temple of Dawn",
+      0.21,
+      0.25
+    ],
+    [
+      "Rusty Lantern",
+      0.12,
+      0.3056
+    ],
+    [
+      "Harrowgate Square",
+      0.16,
+      0.4444
+    ],
+    [
+      "Harrow Keep",
+      0.22,
+      0.55
+    ],
+    [
+      "Tithe Crypt",
+      0.09,
+      0.6667
+    ],
+    [
+      "Harrowgate Cemetery",
+      0.2,
+      0.8333
+    ],
+    [
+      "Hollow House",
+      0.38,
+      0.2222
+    ],
+    [
+      "Cellar Shrine",
+      0.43,
+      0.4167
+    ],
+    [
+      "Greymist Road",
+      0.3,
+      0.5278
+    ],
+    [
+      "Saltmere Docks",
+      0.58,
+      0.1944
+    ],
+    [
+      "Reedwater",
+      0.5,
+      0.5278
+    ],
+    [
+      "Frogmire",
+      0.47,
+      0.6389
+    ],
+    [
+      "Sunken Shrine",
+      0.57,
+      0.7778
+    ],
+    [
+      "Shadar-kai Caravel",
+      0.72,
+      0.1111
+    ],
+    [
+      "Changing Island",
+      0.82,
+      0.1667
+    ],
+    [
+      "Styx Sea",
+      0.68,
+      0.4444
+    ],
+    [
+      "Derelict Drow Galley",
+      0.63,
+      0.6667
+    ],
+    [
+      "Cube Guardroom",
+      1.0,
+      0.5556
+    ],
+    [
+      "Reception Room",
+      1.0,
+      0.5833
+    ],
+    [
+      "Upper Barracks",
+      1.0,
+      0.6111
+    ],
+    [
+      "Acheron's Armory",
+      1.0,
+      0.6389
+    ],
+    [
+      "Avnas's Lair",
+      1.0,
+      0.6667
+    ],
+    [
+      "Surgery and Laboratory",
+      1.0,
+      0.6944
+    ],
+    [
+      "Vargo's Chamber",
+      1.0,
+      0.7222
+    ],
+    [
+      "Temple of Tiamat",
+      1.0,
+      0.75
+    ],
+    [
+      "Control Room",
+      1.0,
+      0.7778
+    ]
+  ],
+  "characters": {
+    "brannoc": "character-images/Gemini_Generated_Image_5e72f4edb20ce681(8).png",
+    "pell": "character-images/Gemini_Generated_Image_7e63ad126481d08a(6).png",
+    "sister_maren": "character-images/Gemini_Generated_Image_5e72f4edb20ce681(7).png",
+    "captain_varn": "character-images/Gemini_Generated_Image_dc5138799bb7d428(7).png",
+    "oswin": "character-images/Gemini_Generated_Image_dc5138799bb7d428(2).png",
+    "widow_hesk": "character-images/Gemini_Generated_Image_5e72f4edb20ce681(3).png",
+    "tamsin": "character-images/Gemini_Generated_Image_7e63ad126481d08a(5).png",
+    "lady_ysolde": "character-images/Gemini_Generated_Image_7e63ad126481d08a(3).png",
+    "elder_fennick": "character-images/Gemini_Generated_Image_5e72f4edb20ce681(4).png",
+    "nessa": "character-images/Gemini_Generated_Image_dc5138799bb7d428(1).png",
+    "chief_gulpmaw": "character-images/Gemini_Generated_Image_dc5138799bb7d428(4).png",
+    "ghoul_mortgrim": "character-images/monsters/Gemini_Generated_Image_d99f455b66d5af8d(4).png",
+    "skeleton_guard": "character-images/monsters/Gemini_Generated_Image_f1ff5fc36323b9f9(7).png",
+    "giant_frog": "character-images/monsters/Gemini_Generated_Image_d99f455b66d5af8d(3).png",
+    "mire_warrior": "character-images/monsters/Gemini_Generated_Image_d99f455b66d5af8d.png",
+    "wick": "character-images/NPC/Gemini_Generated_Image_56d7704ed9574e23(8).png",
+    "guardsman_brisk": "character-images/NPC/Gemini_Generated_Image_56d7704ed9574e23(9).png",
+    "tobble": "character-images/NPC/Gemini_Generated_Image_56d7704ed9574e23(1).png",
+    "hob_carter": "character-images/NPC/Gemini_Generated_Image_56d7704ed9574e23(3).png",
+    "lady_corvina": "character-images/NPC/Gemini_Generated_Image_56d7704ed9574e23(4).png",
+    "granny_wenna": "character-images/NPC/Gemini_Generated_Image_56d7704ed9574e23(6).png",
+    "aldric_pretender": "character-images/NPC/Gemini_Generated_Image_56d7704ed9574e23(5).png",
+    "grey_maid": "character-images/NPC/Gemini_Generated_Image_56d7704ed9574e23.png",
+    "marta_reedcutter": "character-images/NPC/Gemini_Generated_Image_56d7704ed9574e23(2).png",
+    "grandfather_pike": "character-images/NPC/Gemini_Generated_Image_56d7704ed9574e23(7).png",
+    "vargo": "character-images/monsters/sixfaces_vargo.png",
+    "sladek": "character-images/sixfaces_sladek.png",
+    "avnas": "character-images/sixfaces_avnas.png",
+    "bunch": "character-images/monsters/sixfaces_bunch.png",
+    "fern": "character-images/sixfaces_fern.png",
+    "simak": "character-images/sixfaces_simak.png",
+    "black_abishai": "character-images/monsters/sixfaces_black_abishai.png",
+    "malika_tahoun": "character-images/monsters/sixfaces_malika_tahoun.png",
+    "hydroloths": "character-images/monsters/sixfaces_hydroloth.png",
+    "nameless_monodrone": "character-images/monsters/sixfaces_nameless_monodrone.png"
+  },
+  "classes": {
+    "fighter": "character-images/Gemini_Generated_Image_6da69f7e172a4dd4.png",
+    "wizard": "character-images/Gemini_Generated_Image_7e63ad126481d08a.png",
+    "rogue": "character-images/Gemini_Generated_Image_5e72f4edb20ce681(1).png",
+    "cleric": "character-images/Gemini_Generated_Image_5e72f4edb20ce681(6).png",
+    "druid": "character-images/Gemini_Generated_Image_5e72f4edb20ce681(5).png",
+    "ranger": "character-images/Gemini_Generated_Image_5e72f4edb20ce681(2).png",
+    "barbarian": "character-images/Gemini_Generated_Image_dc5138799bb7d428(6).png",
+    "paladin": "character-images/Gemini_Generated_Image_dc5138799bb7d428(5).png",
+    "monk": "character-images/Gemini_Generated_Image_dc5138799bb7d428.png",
+    "bard": "character-images/Gemini_Generated_Image_7e63ad126481d08a(8).png",
+    "sorcerer": "character-images/Gemini_Generated_Image_7e63ad126481d08a(2).png",
+    "warlock": "character-images/Gemini_Generated_Image_dc5138799bb7d428(3).png"
+  },
+  "races": {
+    "human": "character-images/Gemini_Generated_Image_5e72f4edb20ce681.png",
+    "elf": "character-images/Gemini_Generated_Image_5e72f4edb20ce681(5).png",
+    "dwarf": "character-images/Gemini_Generated_Image_5e72f4edb20ce681(8).png",
+    "halfling": "character-images/Gemini_Generated_Image_7e63ad126481d08a(6).png",
+    "half_orc": "character-images/Gemini_Generated_Image_dc5138799bb7d428(8).png"
+  }
+}

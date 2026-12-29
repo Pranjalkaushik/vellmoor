@@ -1,0 +1,945 @@
+#!/usr/bin/env python3
+"""Vellmoor - a terminal RPG with D&D 5e-lite rules and LLM-driven NPCs. Run: python3 vellmoor.py"""
+import curses
+import json
+import os
+import textwrap
+import threading
+import random
+import re
+import time
+from pathlib import Path
+
+import dice
+import engine
+import images
+import voice
+from dice import roll
+from llm import LLM, PRESETS
+from refs import TOKEN
+
+CFG = Path.home() / ".config" / "vellmoor" / "config.json"
+
+
+# ---------------- setup (runs in the same curses screen as the game) ----------------
+def load_cfg():
+    return json.loads(CFG.read_text()) if CFG.exists() else {}
+
+
+def save_cfg(cfg):
+    CFG.parent.mkdir(parents=True, exist_ok=True)
+    CFG.write_text(json.dumps(cfg, indent=2))
+    CFG.chmod(0o600)  # may hold an API key
+
+
+def setup_llm(ui, cfg):
+    saved = cfg.get("llm")
+    keys = list(PRESETS)
+    opts, previews = [], []
+    if saved:
+        opts.append(f"Use saved: {PRESETS[saved.get('preset', saved['provider'])]['label']} / {saved['model']}")
+        previews.append({"lines": [("Reconnect with the settings you used last time.", "narr")]})
+    for k in keys:
+        pre = PRESETS[k]
+        found = pre["env"] and os.environ.get(pre["env"])
+        opts.append(pre["label"])
+        previews.append({"lines": [(pre["label"], "good"), (f"Default model: {pre['model']}", "sys")]
+                         + ([(f"Base URL: {pre['base_url']}", "sys")] if pre.get("base_url") else [])
+                         + ([(f"API key found in ${pre['env']}", "good")] if found else
+                            [(f"Needs an API key (${pre['env']})", "dim")] if pre["env"] else [("No API key needed.", "dim")])})
+    opts.append("No LLM - play offline")
+    previews.append({"lines": [("Play offline", "good"), ("NPCs use fixed lines; no /scene pictures.", "narr")]})
+    while True:
+        i = ui.menu("Connect an LLM", "Pick who voices the NPCs and narrates", opts, previews)
+        if saved and i == 0:
+            conf = saved
+        else:
+            i -= 1 if saved else 0
+            if i == len(keys):
+                return None
+            k, pre = keys[i], PRESETS[keys[i]]
+            conf = {"provider": k if k in ("claude", "claudecode") else "gemini" if k == "gemini" else "openai", "preset": k}
+            if conf["provider"] == "openai":
+                conf["base_url"] = ui.ask("Connect an LLM", "Base URL", pre["base_url"])
+            conf["model"] = ui.ask("Connect an LLM", "Model name", pre["model"])
+            env_key = os.environ.get(pre["env"], "") if pre["env"] else ""
+            key = env_key or (ui.ask("Connect an LLM", "API key (leave empty if none)", secret=True)
+                              if k not in ("ollama", "lmstudio", "claudecode") else "")
+            store = bool(key) and not env_key and ui.menu("Connect an LLM", "Save this key in ~/.config/vellmoor?", ["No", "Yes"]) == 1
+            cfg["llm"] = {**conf, "api_key": key if store else ""}
+            save_cfg(cfg)
+            conf = {**conf, "api_key": key}
+        key = conf.get("api_key") or os.environ.get(PRESETS[conf.get("preset", conf["provider"])]["env"] or "-", "")
+        if not key and conf["provider"] not in ("openai", "claudecode"):
+            key = ui.ask("Connect an LLM", "API key", secret=True)
+        llm = LLM(conf["provider"], conf["model"], key, conf.get("base_url", ""))
+        ui.say("Testing connection...")
+        try:
+            ui.say("LLM says: " + llm.chat("Reply with one short word.", [{"role": "user", "content": "Say hello."}], 20).strip()[:60], "good")
+            return llm
+        except Exception as e:
+            ui.say(f"Connection failed: {e}", "err")
+            if ui.menu("Connect an LLM", "Connection failed. What now?", ["Try again", "Play offline"]) == 1:
+                return None
+
+
+def class_card(seed, cid):
+    c, sp = seed["classes"][cid], seed["spells"]
+    gear = ", ".join(seed["items"][e["id"]]["name"] + (f" x{e['qty']}" if e["qty"] > 1 else "") for e in c["items"])
+    return {"image": class_portrait(cid), "lines": [
+        (c["name"], "good"), (c["blurb"], "narr"),
+        (f"Hit die d{c['hit_die']}   Spell slots {sum(seed['progression'][cid]['slots'][0]) or '-'}   Main ability {c['priority'][0].upper()}", "sys"),
+        (f"Skills: {', '.join(c['skills'])}", "sys")]
+        + ([(f"Spells: {', '.join(sp[s]['name'] for s in c['spells'])}", "sys")] if c["spells"] else [])
+        + [(f"Gear: {gear}", "dim")]}
+
+
+def class_portrait(cid, kind="classes"):
+    rel = engine.PORTRAITS.get(kind, {}).get(cid)
+    return str(engine.HERE / rel) if rel and (engine.HERE / rel).exists() else None
+
+
+def create_character(ui, seed):
+    name = ""
+    while not name:
+        name = ui.ask("Create your character", "Name")[:30]
+    races, classes = list(seed["races"]), list(seed["classes"])
+    race = races[ui.menu("Create your character", f"{name}'s race", [seed["races"][r]["name"] for r in races],
+                         [{"image": class_portrait(r, "races"), "lines": [(seed["races"][r]["name"], "good"), (seed["races"][r]["blurb"], "narr")]}
+                          for r in races])]
+    cls = classes[ui.menu("Create your character", f"{name}'s class", [seed["classes"][c]["name"] for c in classes],
+                          [class_card(seed, c) for c in classes])]
+    method = ui.menu("Create your character", "Ability scores (assigned by your class's priorities)",
+                     ["Standard array", "Roll 4d6, drop lowest"],
+                     [{"lines": [("15, 14, 13, 12, 10, 8", "good"), ("Reliable and balanced.", "narr")]},
+                      {"lines": [("Roll 4d6 six times, keep the best three dice each time.", "narr"), ("Can be great - or not.", "dim")]}])
+    while True:
+        scores = [15, 14, 13, 12, 10, 8] if method == 0 else [roll("4d6kh3")[0] for _ in range(6)]
+        p = engine.create_player(name, race, cls, scores)
+        card = class_card(seed, cls)
+        card["lines"] = [(f"{p['name']}, {p['race']} {p['class']}", "good"),
+                         ("  ".join(f"{a.upper()} {v}({engine.mod(v):+d})" for a, v in p["abilities"].items()), "sys"),
+                         (f"HP {p['max_hp']}   Speed {p['speed']} ft   Spell slots {sum(p['slots']) or '-'}", "sys")] + card["lines"][3:]
+        c = ui.menu("Create your character", "Keep this character?", ["Keep", "Reroll scores" if method == 1 else "Start over"], [card, card])
+        if c == 0:
+            return p
+        if method == 0:
+            return create_character(ui, seed)
+
+
+def choose_scenario(ui, seed, llm):
+    sc = list(seed["scenarios"].values())
+    dm = str(engine.HERE / engine.PORTRAITS["dm"]) if engine.PORTRAITS.get("dm") else None
+    opts = [s["title"] for s in sc]
+    previews = [{"image": dm, "lines": [(s["title"], "good"), (s["background"], "narr"), ("Mission: " + s["mission"], "sys")]} for s in sc]
+    if llm:
+        opts.append("Generate a new scenario")
+        previews.append({"image": dm, "lines": [("Ask the LLM for a new scenario", "good"), ("Open-ended, no fixed ending.", "narr")]})
+    while True:
+        i = ui.menu("Choose your scenario", "Where does your story begin?", opts, previews)
+        if i < len(sc):
+            return sc[i]
+        ui.say("Asking the LLM for a scenario...")
+        try:
+            s = engine.generate_scenario(llm, seed)
+            pv = {"image": dm, "lines": [(s["title"], "good"), (s["background"], "narr"), ("Mission: " + s["mission"], "sys")]}
+            if ui.menu("Choose your scenario", "Use this scenario?", ["Yes", "No, choose again"], [pv, pv]) == 0:
+                return s
+        except Exception as e:
+            ui.say(f"Failed: {e}", "err")
+
+
+def setup(ui):
+    """The whole start-up flow inside the TUI. Returns a ready Game, or None to quit."""
+    cfg = load_cfg()
+    llm = setup_llm(ui, cfg)
+    last = cfg.get("last_save", "")
+    opts = ["Start a new game"] + ([f"Continue ({last})", "Continue another save folder"] if last else ["Continue a save folder"])
+    i = ui.menu("Vellmoor", "Continue or start a new game?", opts)
+    if i == 0:
+        while True:
+            docker = os.path.isdir("/saves")  # inside the container only /saves reaches your disk (make start)
+            path = os.path.expanduser(ui.ask("New game", "Paste the folder where the game should save its files"
+                                             + (" (in Docker: a folder under /saves, e.g. /saves/game1)" if docker else "")))
+            if docker and path and not os.path.isabs(path):
+                path = os.path.join("/saves", path.removeprefix("saves/"))  # "game1" or "saves/game1" -> /saves/game1
+            err = engine.check_new_game_dir(path) if path else "Please enter a folder."
+            if not err:
+                try:  # fail here with a message, not later with a crash after character creation
+                    Path(path).mkdir(parents=True, exist_ok=True)
+                except OSError as e:
+                    err = f"Can't create {path} ({e.strerror})." + (" In Docker, use a folder under /saves, e.g. /saves/game1." if docker else "")
+            if err:
+                ui.say(err, "err")
+                continue
+            if engine.is_save_dir(path) and ui.menu("New game", "A save exists there and will be erased. Continue?", ["No", "Yes"]) != 1:
+                continue
+            break
+        seed = engine.load_seed()
+        player = create_character(ui, seed)
+        ui.say("Generating the world (locations, characters, memories)...")
+        engine.build_world(path)
+        engine.write_json(Path(path) / "characters" / "player" / "character.json", player)
+        engine.write_memories(path, "player", {}, "seed")
+        game = engine.Game(path, llm)
+        game.start(choose_scenario(ui, seed, llm))
+    else:
+        path = last if (last and i == 1) else os.path.expanduser(ui.ask("Continue", "Save folder"))
+        if not engine.is_save_dir(path) or not engine.read_json(Path(path) / "save.json").get("started"):
+            ui.menu("Continue", f"No game save found in {path}.", ["Quit"])
+            return None
+        game = engine.Game(path, llm)
+        if game.state.get("dead"):
+            ui.menu("Continue", "That character is dead. Start a new game.", ["Quit"])
+            return None
+    cfg["last_save"] = str(Path(path).expanduser())
+    save_cfg(cfg)
+    return game
+
+
+def main():
+    def run(scr):
+        game = setup(SetupUI(scr))
+        if game:
+            tui = TUI(scr, game)
+            try:
+                tui.loop()
+            finally:
+                tui.voice.stop()  # don't keep talking after the game closes
+        return game
+    if curses.wrapper(run):
+        print("Game saved. Farewell.")
+
+
+# ---------------- curses TUI ----------------
+# Layout (matches the sketch):  status | DM text + DM avatar | portrait + dialogue | inventory grid or prompt history
+#                               | left hand, right hand, belt 1-3 | input
+STYLES = {"sys": curses.COLOR_WHITE, "narr": curses.COLOR_WHITE, "place": curses.COLOR_CYAN, "react": curses.COLOR_MAGENTA, "you": curses.COLOR_YELLOW, "act": curses.COLOR_YELLOW,
+          "err": curses.COLOR_RED, "combat": curses.COLOR_MAGENTA, "good": curses.COLOR_GREEN, "dim": curses.COLOR_BLUE,
+          "map": curses.COLOR_YELLOW, "event": curses.COLOR_YELLOW}
+GRID_COLS, GRID_ROWS, PORT_W = 13, 2, 40
+# art colour codes -> (256-colour, 8-colour fallback)
+ART_COLORS = {"r": (196, curses.COLOR_RED), "g": (34, curses.COLOR_GREEN), "b": (33, curses.COLOR_BLUE), "y": (226, curses.COLOR_YELLOW),
+              "m": (201, curses.COLOR_MAGENTA), "c": (51, curses.COLOR_CYAN), "w": (255, curses.COLOR_WHITE), "k": (242, curses.COLOR_BLUE),
+              "o": (208, curses.COLOR_YELLOW), "n": (130, curses.COLOR_YELLOW), "p": (213, curses.COLOR_MAGENTA), "s": (223, curses.COLOR_WHITE)}
+# when the LLM gave no colour grid (map, offline art): colour by character type
+CHAR_CLASS = {**dict.fromkeys("~", "c"), **dict.fromkeys(",;\"'", "g"), **dict.fromkeys("^", "w"), **dict.fromkeys("/\\", "k"),
+              **dict.fromkeys("=", "o"), **dict.fromkeys("|-+_", "n"), **dict.fromkeys("@", "r"), **dict.fromkeys("*%", "y"),
+              **dict.fromkeys("#", "k"), **dict.fromkeys("o0O8", "y"), **dict.fromkeys(".:`", "k"), **dict.fromkeys("[]()", "w")}
+MIN_W, MIN_H = 90, 34
+SPIN = "|/-\\"
+DICE = engine.HERE / "assets" / "dice" / "frames"  # CC0 d20 animation, see assets/dice/README.md
+DICE_ROLLS, DICE_FRAMES = 20, 12
+
+
+# citation colours, one per kind so a glance tells them apart: (character) [place] {object} -> (256-colour, 8-colour)
+REF_COLORS = {"(": (213, curses.COLOR_MAGENTA), "[": (45, curses.COLOR_CYAN), "{": (214, curses.COLOR_YELLOW)}
+COMMANDS = sorted({c.split()[0] for c, _ in engine.HELP} | {"/inv", "/i", "/drink", "/move", "/quests"})
+
+
+def complete(buf, cycle=None, game=None):
+    """Tab on '/xx': one match -> fill it in; several -> extend to the common prefix, then cycle through them.
+    Tab after '[' / '(' / '{' (plus any letters of a code or name): places / characters / objects -> '[SD] '.
+    Returns (buf, hint, cycle); pass cycle back on the next Tab."""
+    if cycle and buf in cycle:
+        return cycle[(cycle.index(buf) + 1) % len(cycle)], "  " + " ".join(cycle), cycle
+    opener = max("([{", key=buf.rfind)
+    at = buf.rfind(opener)
+    if game and at >= 0 and not any(c in buf[at:] for c in ")]} "):
+        typed = buf[at + 1:].lower()
+        close = {"(": ")", "[": "]", "{": "}"}[opener]
+        cands = [(c, n) for c, n in game.candidates(opener) if c.lower().startswith(typed) or n.lower().startswith(typed)
+                 or n.lower().removeprefix("the ").startswith(typed)]
+        if not cands:
+            return buf, "  (no match)", None
+        full = [buf[:at] + f"{opener}{c}{close} " for c, _ in cands]
+        hint = "  " + "  ".join(f"{opener}{c}{close} {n}" for c, n in cands)
+        return (full[0], "", None) if len(cands) == 1 else (full[0], hint, full)
+    if not buf.startswith("/") or " " in buf:
+        return buf, "", None
+    matches = [c for c in COMMANDS if c.startswith(buf.lower())]
+    if not matches:
+        return buf, "  (no match)", None
+    if len(matches) == 1:
+        return matches[0] + " ", "", None
+    prefix = os.path.commonprefix(matches)
+    if len(prefix) > len(buf):
+        return prefix, "  " + " ".join(matches), None
+    return matches[0], "  " + " ".join(matches), matches
+
+
+def is_dialogue(style):
+    return style == "you" or style.startswith("npc:")
+
+
+def pane_of(style):
+    """dlg = dialogue box, dm = the DM's own narration, sys = everything else (rules, rolls, errors) under the prompt log."""
+    return "dlg" if is_dialogue(style) else "dm" if style in DM_LEGEND else "sys"
+
+
+DM_LEGEND = {"place": "Place", "narr": "Story", "react": "Characters", "event": "Scene change"}  # DM text colours
+
+
+TYPE_DELAY = 0.01  # seconds per character for the typing effect
+SCROLL_KEYS = {"d": "dm", "n": "dlg"}  # D/N then Up/Down scrolls that box (terminals can't report held key combos)
+
+
+def place_labels(labels, h, w):
+    """[name, fx, fy] (fractions of the image) -> (row, col, "[name]") centred on the spot, nudged to a free row if they'd overlap."""
+    taken, out = {}, []
+    for name, fx, fy in labels:
+        text = f"[{name}]"[:w]
+        x = min(max(0, round(fx * w) - len(text) // 2), w - len(text))
+        y0 = min(h - 1, round(fy * h))
+        for y in sorted(range(h), key=lambda r: abs(r - y0)):
+            if all(x + len(text) < a or b < x for a, b in taken.get(y, [])):
+                taken.setdefault(y, []).append((x, x + len(text)))
+                out.append((y, x, text))
+                break
+    return out
+
+
+class TUI:
+    def __init__(self, scr, game):
+        self.s, self.g = scr, game
+        log = [(game.cite(t) if s != "map" else t, s) for t, s in game.state.get("log", [])][-300:]
+        dm = [m for m in log if pane_of(m[1]) == "dm"]
+        self.dm = [m for i, m in enumerate(dm) if not (i and m[1] == "place" and m == dm[i - 1])]  # copies older runs stacked
+        self.dlg = [m for m in log if pane_of(m[1]) == "dlg"]
+        self.sys = [m for m in log if pane_of(m[1]) == "sys"]
+        self.pending = self.scroll_mode = None
+        self.buf, self.hist, self.hpos = "", [], 0
+        self.scroll, self.pane, self.show_inv = {"dm": 0, "dlg": 0, "sys": 0}, "dm", False
+        self.dice_anim, self.dice_shown = (0, DICE_FRAMES - 1), []  # (roll row, frame), rolls on show
+        self.voice, self.voices = voice.Voice(), voice.assign(game.chars)
+        self.voice.on = bool(load_cfg().get("voice"))  # /voice is remembered between runs
+        self.init_colors()
+
+    def init_colors(self):
+        curses.start_color()
+        curses.use_default_colors()
+        self.pairs = {}
+        for i, (name, fg) in enumerate(STYLES.items(), 1):
+            curses.init_pair(i, fg, -1)
+            self.pairs[name] = curses.color_pair(i)
+        # 11 attitude steps: red (-100) -> white (0) -> green (+100)
+        for i in range(11):
+            t = i / 5 - 1
+            if curses.COLORS >= 256:
+                r, g, b = (5, round(5 * (1 + t)), round(5 * (1 + t))) if t < 0 else (round(5 * (1 - t)), 5, round(5 * (1 - t)))
+                fg = 16 + 36 * r + 6 * g + b
+            else:
+                fg = [curses.COLOR_RED, curses.COLOR_RED, curses.COLOR_MAGENTA, curses.COLOR_YELLOW, curses.COLOR_WHITE,
+                      curses.COLOR_WHITE, curses.COLOR_WHITE, curses.COLOR_CYAN, curses.COLOR_CYAN, curses.COLOR_GREEN, curses.COLOR_GREEN][i]
+            curses.init_pair(20 + i, fg, -1)
+        self.art_pairs, self.imgs, self.last_imgs = {}, [], []
+        for i, (code, (c256, c8)) in enumerate(ART_COLORS.items()):
+            curses.init_pair(60 + i, c256 if curses.COLORS >= 256 else c8, -1)
+            self.art_pairs[code] = curses.color_pair(60 + i) | curses.A_BOLD
+        self.overlay, self.ov_scroll, self.hint, self.cycle = None, 0, "", None
+        for i, (o, (c256, c8)) in enumerate(REF_COLORS.items()):
+            curses.init_pair(80 + i, c256 if curses.COLORS >= 256 else c8, -1)
+            self.pairs["ref" + o] = curses.color_pair(80 + i) | curses.A_BOLD
+        for n, c in (("bar_g", curses.COLOR_GREEN), ("bar_y", curses.COLOR_YELLOW), ("bar_r", curses.COLOR_RED), ("bar_b", curses.COLOR_BLUE)):
+            curses.init_pair(40 + len(self.pairs), c, -1)
+            self.pairs[n] = curses.color_pair(40 + len(self.pairs))
+
+    # ----- drawing helpers -----
+    def attr(self, style):
+        if style.startswith(("npc:", "tag:")):  # tag: = attitude colour outside the dialogue pane
+            hl = curses.A_REVERSE | curses.A_BOLD if style.endswith("!") else 0  # "!": the line that gave a quest
+            return curses.color_pair(20 + round((int(style[4:].rstrip("!")) + 100) / 20)) | hl
+        return self.pairs.get(style, 0) | (curses.A_BOLD if style == "event" else 0)
+
+    def put(self, y, x, text, attr=0):
+        h, w = self.s.getmaxyx()
+        if 0 <= y < h and 0 <= x < w - 1:
+            try:
+                self.s.addnstr(y, x, text, w - 1 - x, attr)
+            except curses.error:
+                pass
+
+    def box(self, y, x, h, w, title="", attr=None):
+        a = self.pairs["dim"] if attr is None else attr
+        self.put(y, x, "┌" + "─" * (w - 2) + "┐", a)
+        for i in range(1, h - 1):
+            self.put(y + i, x, "│", a)
+            self.put(y + i, x + w - 1, "│", a)
+        self.put(y + h - 1, x, "└" + "─" * (w - 2) + "┘", a)
+        if title:
+            self.put(y, x + 2, f" {title} "[: w - 4], a | curses.A_BOLD)
+
+    def log_in(self, y, x, h, w, msgs, key):
+        """Wrapped, bottom-aligned, scrollable message log inside a box's interior."""
+        self.rects[key] = (y, x, h, w)
+        lines = []
+        for text, style in msgs:
+            if style == "map":  # ASCII art: never wrap
+                lines.append((text[:w], style))
+            else:
+                lines += [(ln, style) for ln in textwrap.wrap(text, max(10, w), subsequent_indent="  ") or [""]]
+        self.scroll[key] = max(0, min(self.scroll[key], len(lines) - h))
+        end = len(lines) - self.scroll[key]
+        for i, (ln, style) in enumerate(lines[max(0, end - h): end]):
+            self.put_refs(y + i, x, ln, self.attr(style), style != "map")
+
+    def put_refs(self, y, x, text, attr, refs=True):
+        """A line of text with its (character) [place] {object} citations in their kind's colour."""
+        pos = 0
+        for m in TOKEN.finditer(text) if refs else ():
+            if not self.g.is_code(m.group(1), m.group(2)):
+                continue
+            self.put(y, x + pos, text[pos:m.start()], attr)
+            self.put(y, x + m.start(), m.group(0), self.pairs["ref" + m.group(1)])
+            pos = m.end()
+        self.put(y, x + pos, text[pos:], attr)
+
+    def image_in(self, y, x, h, w, path, labels=(), fill=False, crisp=False):
+        """Queue an image; flush_images() paints it after curses refreshes (curses can't address enough colour pairs)."""
+        try:
+            rows = images.render(path, w, h, fill, crisp)
+        except Exception as e:  # missing didder binary, unreadable file...
+            self.put(y, x, f"(image error: {e})"[:w], self.pairs["err"])
+            return
+        top = y + max(0, (h - len(rows)) // 2)
+        left = x + max(0, (w - max((len(r) for r in rows), default=0)) // 2)
+        self.imgs.append((top, left, path, rows[:h], labels))
+
+    def flush_images(self):
+        """Paint queued images with raw 256-colour escapes, two pixels per cell ('▀' = top fg, bottom bg).
+        curses keeps those cells blank, so it never repaints over them; when the set of images changes we
+        force a full curses repaint first so no stale pixels are left behind."""
+        key = [(t, l, len(r), len(r[0]) if r else 0) for t, l, _, r, _ in self.imgs]  # same-size frames overwrite fully: no repaint
+        if key != self.last_imgs:
+            self.s.clearok(True)
+        self.last_imgs = key
+        self.s.refresh()
+        if not self.imgs:
+            return
+        cy, cx = self.s.getyx()
+        out = []
+        for top, left, _, rows, labels in self.imgs:
+            for i, row in enumerate(rows):
+                out.append(f"\x1b[{top + i + 1};{left + 1}H")
+                out += ["\x1b[0m " if t < 0 and b < 0 else f"\x1b[38;5;{b};49m▄" if t < 0  # -1 = transparent
+                        else f"\x1b[38;5;{t};{'49' if b < 0 else f'48;5;{b}'}m▀" for t, b in row]
+                out.append("\x1b[0m")
+            for ly, lx, text in place_labels(labels, len(rows), len(rows[0]) if rows else 0):
+                out.append(f"\x1b[{top + ly + 1};{left + lx + 1}H\x1b[1;97;40m{text}\x1b[0m")
+        out.append(f"\x1b[{cy + 1};{cx + 1}H")
+        os.write(1, "".join(out).encode())
+
+    def map_zoom(self, y, x, h, w, name):
+        """The world map zoomed in on a place: render the map large (cached) and cut out the cells around its label."""
+        lab = next((l for l in engine.PORTRAITS.get("map_labels", []) if l[0] == name.removeprefix("The ")), None)
+        if not lab or not engine.PORTRAITS.get("map") or not 0 < lab[1] < 1:  # not painted on the map
+            return
+        try:
+            bw = max(w * 3, 120)  # about a third of the map across the box: the place plus its surroundings
+            if getattr(self, "_map_big", (None,))[0] != bw:  # drawn every frame: keep the big render in memory
+                self._map_big = (bw, images.render(engine.HERE / engine.PORTRAITS["map"], bw, 10 ** 4, smooth=True))
+            big = self._map_big[1]
+        except Exception as e:
+            self.put(y, x, f"(image error: {e})"[:w], self.pairs["err"])
+            return
+        bw, bh = len(big[0]), len(big)
+        cx, cy = round(lab[1] * bw), round(lab[2] * bh)
+        left, top = max(0, min(bw - w, cx - w // 2)), max(0, min(bh - h, cy - h // 2))
+        rows = [r[left:left + w] for r in big[top:top + h]]
+        mark = [(name, (cx - left) / max(1, len(rows[0])), 1.0)]  # its name along the bottom, not over the place itself
+        self.imgs.append((y, x, "map", rows, mark))
+
+    def art_in(self, y, x, h, w, art, fill=False):
+        """Draw {"image"} via didder, or {"art", "colors"} centred; each char coloured by the LLM's grid or by its type."""
+        if "image" in art:
+            return self.image_in(y, x, h, w, art["image"], art.get("labels", ()), fill)
+        rows = art["art"].split("\n")[:h]
+        cols = (art.get("colors") or "").split("\n")
+        top = y + max(0, (h - len(rows)) // 2)
+        left = x + max(0, (w - max((len(r) for r in rows), default=0)) // 2)
+        for i, r in enumerate(rows):
+            crow = cols[i] if i < len(cols) else ""
+            for j, ch in enumerate(r[:w]):
+                if ch != " ":
+                    code = crow[j] if j < len(crow) and crow[j] in self.art_pairs else CHAR_CLASS.get(ch, "w")
+                    self.put(top + i, left + j, ch, self.art_pairs[code])
+
+    def dice_box(self, y, x, h, w):
+        """[3] Dice: the d20 animation (didder-dithered frames) on the left, the latest rolls on the right."""
+        self.box(y, x, h, w, "Dice")
+        ih = h - 2
+        iw = min(w - 4, ih * 2)  # square picture: a cell is two pixels tall
+        row, frame = self.dice_anim
+        self.image_in(y + 1, x + 1, ih, iw, DICE / f"r{row:02d}_f{frame:02d}.png", fill=True, crisp=True)
+        tx, tw = x + iw + 2, w - iw - 3
+        rolls = self.dice_shown
+        if not rolls:
+            self.put(y + 1, tx, "No rolls yet."[:tw], self.pairs["dim"])
+            return
+        if frame < DICE_FRAMES - 1:
+            self.put(y + 1, tx, "Rolling..."[:tw], self.pairs["dim"] | curses.A_BOLD)
+            return
+        label, result, text = rolls[-1]
+        nat = label == "d20" and "[" in text
+        col = "good" if nat and result == 20 else "err" if nat and result == 1 else "map"
+        self.put(y + 1, tx, f"{label}"[:tw], self.pairs["dim"])
+        self.put(y + 2, tx, f" {result} "[:tw], self.pairs[col] | curses.A_BOLD | curses.A_REVERSE)
+        note = " CRITICAL!" if col == "good" else " FUMBLE!" if col == "err" else ""
+        self.put(y + 2, tx + len(f" {result} ") + 1, note[: max(0, tw - len(str(result)) - 3)], self.pairs[col] | curses.A_BOLD)
+        self.put(y + 3, tx, text[:tw], self.pairs["sys"])
+        for i, (lb, rs, tx_) in enumerate(reversed(rolls[-(h - 6) - 1:-1])):  # earlier rolls of the same action
+            if 5 + i < h - 1:
+                self.put(y + 5 + i, tx, f"{lb}: {rs}  {tx_}"[:tw], self.pairs["dim"])
+
+    def roll_dice(self, new):
+        """Play one tumble (random roll animation), then leave the final frame up with the results."""
+        self.dice_shown = new
+        row = random.randrange(DICE_ROLLS)
+        for f in range(DICE_FRAMES):
+            self.dice_anim = (row, f)
+            self.draw()
+            time.sleep(0.07)
+
+    def bar(self, y, x, cur, mx, width, colors):
+        frac = cur / mx if mx else 0
+        fill = round(frac * width)
+        col = colors[0] if frac > 0.5 else colors[1] if frac > 0.25 else colors[2]
+        self.put(y, x, "█" * fill, self.pairs[col] | curses.A_BOLD)
+        self.put(y, x + fill, "░" * (width - fill), self.pairs["dim"])
+
+    # ----- the screen -----
+    def draw(self, waiting=""):
+        self.s.erase()
+        self.imgs, self.rects = [], {}
+        H, W = self.s.getmaxyx()
+        if H < MIN_H or W < MIN_W:
+            self.put(0, 0, f"Terminal too small: {W}x{H}. Please resize to at least {MIN_W}x{MIN_H}.", curses.A_BOLD)
+            self.s.refresh()
+            return
+        st, bold = self.g.status(), curses.A_BOLD
+        status_h, grid_h, hands_h, input_h = 4, 1 + GRID_ROWS * 4, 5, 3
+        rest = H - status_h - grid_h - hands_h - input_h
+        ch_h = (rest - rest * 2 // 5) * 85 // 100  # character row: 15% shorter than its old 3/5 share
+        dm_h = rest - ch_h  # the DM box gets the freed rows
+
+        # [1] status
+        self.box(0, 0, status_h, W, "Status")
+        x = 2
+        head = f"{st['name']} ({st['race']} {st['class']} {st['level']})  "
+        self.put(1, x, head, bold)
+        x += len(head)
+        self.put(1, x, "HP ", bold)
+        self.bar(1, x + 3, st["hp"], st["max_hp"], 12, ("bar_g", "bar_y", "bar_r"))
+        x += 16
+        self.put(1, x, f"{st['hp']}/{st['max_hp']}  ", bold)
+        x += len(f"{st['hp']}/{st['max_hp']}  ")
+        if st["slots"]:
+            self.put(1, x, f"Slots {st['slots']}  ", bold)
+            x += len(f"Slots {st['slots']}  ")
+        nxt = f"/{engine.XP_LEVELS[st['level']]}" if st["level"] < 20 else ""
+        self.put(1, x, f"AC {st['ac']}  XP {st['xp']}{nxt}  Move {st['move']}/{st['speed']} ft  {st['clock']}  @ {st['location']}")
+        if st["combat"]:
+            self.put(2, 2, st["combat"], self.pairs["combat"] | bold)
+        else:
+            self.put(2, 2, f"Mission: {st['mission']}{'  [COMPLETE]' if st['completed'] else ''}   Armor: {st['armor']}   "
+                           f"(/help, Ctrl+Q quests, D/N + Up/Down scroll DM/NPC)", self.pairs["dim"])
+
+        # [2] DM text, [3] DM avatar
+        y = status_h
+        act = lambda k: self.pairs["good"] if (self.scroll_mode or self.pane) == k else None
+        aw = W * 3 // 10  # DM text 70%, Dice 30%
+        self.box(y, 0, dm_h, W - aw, "Dungeon Master" + (f" (scrolled {self.scroll['dm']})" if self.scroll["dm"] else ""), act("dm"))
+        self.log_in(y + 1, 2, dm_h - 2, W - aw - 4, self.dm, "dm")
+        lx = W - aw - 3 - sum(len(v) + 4 for v in DM_LEGEND.values())  # colour legend on the top border, right-aligned
+        if lx > 30:
+            for k, v in DM_LEGEND.items():
+                self.put(y, lx, f" ■ {v} ", self.attr(k))
+                lx += len(v) + 4
+        self.dice_box(y, W - aw, dm_h, aw)
+
+        # [4] portrait, [5] dialogue
+        y += dm_h
+        fid = st["focus"] if st["focus"] in self.g.chars else None
+        fc = self.g.chars[fid] if fid else None
+        self.box(y, 0, ch_h, PORT_W, fc["name"] if fc else self.g.loc()["name"], self.attr(f"npc:{fc['attitude']}") if fc else None)
+        if not fc:
+            self.map_zoom(y + 1, 1, ch_h - 2, PORT_W - 2, self.g.loc()["name"])
+        if fc:
+            fighting = bool(self.g.combat) and fid in self.g.combat["order"]
+            self.art_in(y + 1, 1, ch_h - (4 if fighting else 3), PORT_W - 2, self.g.portrait(fid, generate=False))
+            if fighting:  # HP bar along the bottom of the portrait
+                hp = f" {max(0, fc['hp'])}/{fc['max_hp']}"
+                self.put(y + ch_h - 3, 2, "HP", self.pairs["combat"] | curses.A_BOLD)
+                self.bar(y + ch_h - 3, 5, max(0, fc["hp"]), fc["max_hp"], PORT_W - 7 - len(hp), ("bar_g", "bar_y", "bar_r"))
+                self.put(y + ch_h - 3, PORT_W - 2 - len(hp), hp, curses.A_BOLD)
+            self.put(y + ch_h - 2, 2, f"{engine.attitude_label(fc['attitude'])} {fc['attitude']:+d}"
+                     + ("" if fc["alive"] else "  (dead)"), self.attr(f"npc:{fc['attitude']}"))
+        self.box(y, PORT_W, ch_h, W - PORT_W, "Dialogue" + (f" with {st['talking']}" if st["talking"] else "")
+                 + (f" (scrolled {self.scroll['dlg']})" if self.scroll["dlg"] else ""), act("dlg"))
+        self.log_in(y + 1, PORT_W + 2, ch_h - 2, W - PORT_W - 4, self.dlg, "dlg")
+
+        # [6] inventory grid (after /inventory) or prompt history
+        y += ch_h
+        if self.show_inv:
+            self.put(y, 2, " Inventory  (/explain {code} for details) ", self.pairs["good"] | bold)
+            cw = W // GRID_COLS
+            for i in range(GRID_COLS * GRID_ROWS):
+                r, c = divmod(i, GRID_COLS)
+                cx, cy = c * cw, y + 1 + r * 4
+                filled = i < len(st["inventory"])
+                self.box(cy, cx, 4, cw, st["inventory"][i][2] if filled else "")  # the item's {code}, as /explain takes it
+                if filled:
+                    name, qty, _ = st["inventory"][i]
+                    label = (f"{qty}x " if qty > 1 else "") + name
+                    for j, ln in enumerate(textwrap.wrap(label, cw - 2)[:2]):
+                        self.put(cy + 1 + j, cx + 1, ln, bold)
+        else:
+            self.box(y, 0, grid_h, W, "Prompts and game log  (/inventory shows items here)")
+            self.log_in(y + 1, 2, grid_h - 2, W - 4, self.sys, "sys")
+
+        # [7-11] hands and belt
+        y += grid_h
+        bw = W // 5
+        for i, (title, val) in enumerate([("Left hand", st["left"]), ("Right hand", st["right"])]
+                                         + [(f"Belt {n + 1}", b) for n, b in enumerate(st["belt"])]):
+            self.box(y, i * bw, hands_h, bw - 1, title)
+            for j, ln in enumerate((val or "- empty -").split("\n")[: hands_h - 2]):
+                self.put(y + 1 + j, i * bw + 2, ln[: bw - 4], bold if j == 0 and val else self.pairs["dim"])
+
+        # [12] input
+        y += hands_h
+        self.box(y, 0, input_h, W, "Action  (<command> <prompt>, e.g. /say hello, /do climb the wall, /explain {PH})", self.pairs["you"])
+        prompt = f"[{st['talking']}] > " if st["talking"] else "> "
+        if waiting:
+            self.put(y + 1, 2, waiting, self.pairs["dim"] | curses.A_BLINK)
+        else:
+            self.put(y + 1, 2, prompt + (self.buf + (self.pending or ""))[-(W - len(prompt) - 6):], bold)
+            if self.hint:
+                self.put(y + 1, 4 + len(prompt) + len(self.buf), self.hint, self.pairs["dim"])
+                self.s.move(y + 1, min(W - 2, 2 + len(prompt) + len(self.buf)))
+        if self.overlay:
+            self.imgs = []  # images under the overlay would paint on top of it
+            self.draw_overlay(H, W)
+        self.flush_images()
+
+    def draw_overlay(self, H, W):
+        ov = self.overlay
+        if ov["kind"] == "full":  # /map, /scene: whole screen
+            for yy in range(H):
+                self.put(yy, 0, " " * (W - 1))
+            self.box(0, 0, H, W, ov["title"], self.pairs["good"])
+            self.art_in(1, 1, H - 4, W - 2, ov["art"])
+            if ov.get("caption"):
+                self.put(H - 3, 2, ov["caption"], self.pairs["good"] | curses.A_BOLD)
+            self.put(H - 2, 2, "Press any key to close", self.pairs["dim"])
+            return
+        lines = ov["lines"]  # /help: centred window, scrollable
+        ww = min(W - 4, max(len(t) for t, _ in lines) + 4)
+        wh = min(H - 2, len(lines) + 3)
+        vis = wh - 3
+        self.ov_scroll = max(0, min(self.ov_scroll, len(lines) - vis))
+        wy, wx = (H - wh) // 2, (W - ww) // 2
+        for yy in range(wh):
+            self.put(wy + yy, wx, " " * ww)
+        self.box(wy, wx, wh, ww, ov["title"], self.pairs["good"])
+        for i, (t, st) in enumerate(lines[self.ov_scroll: self.ov_scroll + vis]):
+            self.put(wy + 1 + i, wx + 2, t[: ww - 4], self.attr(st) | (curses.A_BOLD if t.startswith("/") else 0))
+        more = "  Up/Down to scroll" if len(lines) > vis else ""
+        self.put(wy + wh - 2, wx + 2, f"Any other key closes{more}"[: ww - 4], self.pairs["dim"])
+
+    def wait(self, fn, label):
+        """Run fn on a worker thread; animate the input line and let Esc cancel a Claude Code call.
+        Only the input line is redrawn meanwhile, so the UI never reads game state the worker is changing."""
+        res = {}
+        t = threading.Thread(target=lambda: res.update(v=fn()), daemon=True)
+        self.draw(waiting=label)
+        t.start()
+        H, W = self.s.getmaxyx()
+        self.s.timeout(150)
+        start, spin = time.time(), 0
+        while t.is_alive():
+            spin += 1
+            self.put(H - 2, 2, f"{SPIN[spin % 4]} {label} {int(time.time() - start)}s   (Esc to cancel)".ljust(W - 4), self.pairs["dim"])
+            self.s.refresh()
+            try:
+                if self.s.get_wch() == "\x1b" and self.g.llm and hasattr(self.g.llm, "cancel"):
+                    self.g.llm.cancel()
+            except curses.error:
+                pass
+        self.s.timeout(-1)
+        return res.get("v")
+
+    def toggle_voice(self):
+        v = self.voice
+        v.on = not v.on
+        cfg = load_cfg()
+        cfg["voice"] = v.on
+        save_cfg(cfg)
+        msg = ("Voice off." if not v.on else "Voice on (eSpeak NG)." if v.exe
+               else "Voice on, but eSpeak NG isn't installed: sudo apt install espeak-ng")
+        v.stop()
+        self.sys = (self.sys + [("» /voice", "you"), (msg, "good" if v.exe or not v.on else "err")])[-400:]
+        self.type_out([("sys", len(self.sys) - 1)])
+
+    def speak(self, out, scene_changed):
+        """The DM's story lines always (place descriptions only when the scene or its people changed), then the
+        characters' lines; never the player's."""
+        g, clips = self.g, []
+        dm = ("narr", "react") + (("place", "event") if scene_changed else ())
+        clips += [(voice.clean(t), voice.DM_VOICE) for t, s in out if s in dm]
+        names = sorted(((c["name"], cid) for cid, c in g.chars.items() if cid != "player"), key=lambda x: -len(x[0]))
+        for t, s in out:
+            if not s.startswith("npc:"):
+                continue
+            t = re.sub(r"\s+:", ":", voice.TOKEN.sub("", t), count=1)  # "Wick (WIC): ..." - lines are cited before we see them
+            cid = next((cid for n, cid in names if t.startswith(n + ":")), None)
+            if cid:
+                if cid not in self.voices:  # summons and other newcomers
+                    self.voices = voice.assign(g.chars)
+                clips.append((voice.clean(t.split(":", 1)[1]), self.voices[cid]))
+        self.voice.play([c for c in clips if c[0]])
+
+    def run(self, cmd):
+        self.voice.stop()  # a new prompt cuts the last one's audio
+        if cmd.strip().lower() == "/voice":
+            return self.toggle_voice()
+        before = dice.COUNT
+        scene = (self.g.loc_id(), frozenset(self.g.here()))
+        out = self.wait(lambda: self.g.handle(cmd), "thinking...") if self.g.llm else self.g.handle(cmd)
+        out = [(self.g.cite(t) if s != "map" else t, s) for t, s in out or []]
+        if self.voice.on:
+            self.speak(out, scene != (self.g.loc_id(), frozenset(self.g.here())))
+        n = min(dice.COUNT - before, len(dice.ROLLS))
+        new = dice.ROLLS[-n:] if n else []
+        word = cmd.lstrip("/").split(" ")[0].lower()
+        # only a real command opens the grid ("i want to..." said to an NPC must not)
+        self.show_inv = (cmd.startswith("/") or " " not in cmd) and word in ("inventory", "inv", "i", "explain")
+        if self.show_inv and word != "explain":
+            out = [m for m in out if m[1] == "err"]  # the grid shows the items; don't leave a text copy in the log
+        last = next((t for t, st in reversed(self.dm) if st == "place"), None)
+        # nothing changed (a repeat /look, or the /look every start runs): don't describe the same place again
+        out = [m for m in out if not (m[1] == "place" and m[0] == last)]
+        self.dm = (self.dm + [m for m in out if pane_of(m[1]) == "dm"])[-400:]
+        self.dlg = (self.dlg + [m for m in out if pane_of(m[1]) == "dlg"])[-400:]
+        self.sys = (self.sys + [(f"» {cmd}", "you")] + [m for m in out if pane_of(m[1]) == "sys"])[-400:]
+        self.scroll = {"dm": 0, "dlg": 0, "sys": 0}
+        self.overlay, self.ov_scroll = self.g.overlay, 0
+        if new:
+            self.roll_dice(new)
+        if not self.overlay:
+            pos = {k: len(getattr(self, k)) - sum(1 for m in out if pane_of(m[1]) == k) for k in ("dm", "dlg", "sys")}
+            items = []
+            for m in out:  # in the order the game said them
+                k = pane_of(m[1])
+                items.append((k, pos[k]))
+                pos[k] += 1
+            self.type_out(items)
+
+    def type_out(self, items, redraw=True):
+        """Reveal the given log lines [(pane, index)] character by character, like typing. Any key shows the rest at once
+        (and still counts as input)."""
+        if not items:
+            return
+        full = {ki: getattr(self, ki[0])[ki[1]] for ki in items}
+        for k, i in items:
+            getattr(self, k)[i] = ("", full[(k, i)][1])
+        if redraw:
+            self.draw()
+        self.s.timeout(0)
+        skip = False
+        for k, i in items:
+            text, style = full[(k, i)]
+            if not skip and k in self.rects:
+                for n in range(1, len(text) + 1, 1 if style != "map" else 8):
+                    getattr(self, k)[i] = (text[:n], style)
+                    self.paint_log(k)
+                    time.sleep(TYPE_DELAY)
+                    try:
+                        ch = self.s.get_wch()
+                        curses.unget_wch(ch)
+                        skip = True
+                        break
+                    except curses.error:
+                        pass
+            getattr(self, k)[i] = (text, style)
+            self.paint_log(k)
+        self.s.timeout(-1)
+
+    def paint_log(self, key):
+        """Repaint one log box's text only (images elsewhere on screen are left alone)."""
+        if key not in self.rects:
+            return
+        y, x, h, w = self.rects[key]
+        for r in range(h):
+            self.put(y + r, x, " " * w)
+        self.log_in(y, x, h, w, getattr(self, key), key)
+        self.s.refresh()
+
+    def loop(self):
+        curses.curs_set(1)
+        curses.raw()  # so Ctrl+Q reaches us instead of the terminal's flow control
+        self.s.clearok(True)  # wipe any setup-screen pictures
+        self.s.keypad(True)
+        if not self.dm:
+            sc = self.g.state["scenario"]
+            self.dm += [("Welcome to the Vale of Vellmoor. Type /help for commands.", "good"),
+                        (self.g.cite(sc["background"]), "narr"), (self.g.cite("Mission: " + sc["mission"]), "sys")]
+            self.type_out([("dm", i) for i in range(len(self.dm))])
+        self.run("/look")
+        while True:
+            self.draw()
+            try:
+                ch = self.s.get_wch()
+            except KeyboardInterrupt:
+                break
+            except curses.error:
+                continue
+            if self.overlay:
+                if ch == curses.KEY_UP:
+                    self.ov_scroll -= 1
+                elif ch in (curses.KEY_DOWN, curses.KEY_NPAGE):
+                    self.ov_scroll += 1 if ch == curses.KEY_DOWN else 10
+                elif ch == curses.KEY_PPAGE:
+                    self.ov_scroll -= 10
+                elif ch != curses.KEY_RESIZE:
+                    self.overlay = None
+                continue
+            if self.scroll_mode and ch in (curses.KEY_UP, curses.KEY_DOWN):
+                k = self.scroll_mode
+                self.scroll[k] = max(0, self.scroll[k] + (1 if ch == curses.KEY_UP else -1))
+                self.pending = None  # the D/N was a scroll prefix, not typing
+                continue
+            self.buf += self.pending or ""
+            self.pending = self.scroll_mode = None
+            if isinstance(ch, str) and ch.lower() in SCROLL_KEYS:
+                self.pending, self.scroll_mode = ch, SCROLL_KEYS[ch.lower()]
+                continue
+            if ch == "\x03":  # Ctrl+C in raw mode
+                break
+            if ch == "\x11":  # Ctrl+Q
+                self.overlay, self.ov_scroll = self.g.quest_window(), 0
+                continue
+            if ch == "\t":
+                self.buf, self.hint, self.cycle = complete(self.buf, self.cycle, self.g)
+                continue
+            self.hint, self.cycle = "", None
+            if ch in ("\n", "\r", curses.KEY_ENTER):
+                cmd, self.buf = self.buf.strip(), ""
+                if not cmd:
+                    continue
+                self.hist.append(cmd)
+                self.hpos = len(self.hist)
+                if cmd.lstrip("/").lower() in ("quit", "exit", "q"):
+                    break
+                self.run(cmd)
+                if self.g.state.get("dead"):
+                    self.draw()
+                    self.s.get_wch()
+                    break
+            elif ch in (curses.KEY_BACKSPACE, "\x7f", "\b"):
+                self.buf = self.buf[:-1]
+            elif ch == curses.KEY_BTAB:  # Shift+Tab
+                self.pane = "dlg" if self.pane == "dm" else "dm"
+            elif ch == curses.KEY_PPAGE:
+                self.scroll[self.pane] += 5
+            elif ch == curses.KEY_NPAGE:
+                self.scroll[self.pane] = max(0, self.scroll[self.pane] - 5)
+            elif ch == curses.KEY_UP and self.hist:
+                self.hpos = max(0, self.hpos - 1)
+                self.buf = self.hist[self.hpos]
+            elif ch == curses.KEY_DOWN and self.hist:
+                self.hpos = min(len(self.hist), self.hpos + 1)
+                self.buf = self.hist[self.hpos] if self.hpos < len(self.hist) else ""
+            elif isinstance(ch, str) and ch.isprintable():
+                self.buf += ch
+        self.g.save()
+
+class SetupUI(TUI):
+    """Boxed menus and text prompts for the start-up flow, sharing the game's drawing helpers and image painter."""
+    def __init__(self, scr):
+        self.s, self.msgs, self.scroll, self.rects = scr, [], {"msgs": 0}, {}
+        self.init_colors()
+        curses.curs_set(0)
+        self.s.keypad(True)
+
+    def frame(self, step, question):
+        """Outer box + question line + message box; returns (top, height) of the free area."""
+        self.s.erase()
+        self.imgs = []
+        H, W = self.s.getmaxyx()
+        self.box(0, 0, H, W, f"VELLMOOR  -  {step}", self.pairs["good"])
+        self.put(1, 2, question, self.pairs["you"] | curses.A_BOLD)
+        mh = 5
+        self.box(H - mh - 1, 1, mh, W - 2, "Messages")
+        self.log_in(H - mh, 3, mh - 2, W - 6, self.msgs, "msgs")
+        return 3, H - mh - 4
+
+    def say(self, text, style="sys"):
+        self.msgs.append((text, style))
+        self.frame("Working", "Please wait...")
+        self.flush_images()
+        self.type_out([("msgs", len(self.msgs) - 1)], redraw=False)
+
+    def menu(self, step, question, options, previews=None):
+        """Arrow keys / number keys + Enter. previews[i] = {"image": path or None, "lines": [(text, style)]}."""
+        sel, top = 0, 0
+        while True:
+            y0, h = self.frame(step, question)
+            H, W = self.s.getmaxyx()
+            lw = min(max(24, max(len(o) for o in options) + 8), W // 3) if previews else W - 4
+            rows = h - 2
+            top = min(max(top, sel - rows + 1), sel)
+            more = f" {top + 1}-{min(len(options), top + rows)}/{len(options)} ↕" if len(options) > rows else f" ({len(options)})"
+            self.box(y0, 2, h, lw, "Choose" + more)
+            for i, o in enumerate(options[top: top + rows]):
+                n = top + i
+                label = f" {n + 1:>2}. {o}"[: lw - 3].ljust(lw - 3)
+                self.put(y0 + 1 + i, 3, label, (self.pairs["good"] | curses.A_REVERSE | curses.A_BOLD) if n == sel else 0)
+            if previews:
+                pv, px, pw = previews[sel], 2 + lw + 1, W - lw - 5
+                self.box(y0, px, h, pw, options[sel][: pw - 6])
+                lines = [(ln, st) for text, st in pv.get("lines", []) for ln in textwrap.wrap(text, pw - 4) or [""]]
+                img_h = h - 3 - len(lines) if pv.get("image") else 0
+                if img_h >= 6:
+                    self.image_in(y0 + 1, px + 1, img_h, pw - 2, pv["image"])
+                ty = y0 + 1 + (img_h + 1 if img_h >= 6 else 0)
+                for i, (ln, st) in enumerate(lines[: y0 + h - 1 - ty]):
+                    self.put(ty + i, px + 2, ln, self.attr(st) | (curses.A_BOLD if i == 0 else 0))
+            self.put(H - 1, 3, " Up/Down choose   Enter select   1-9 jump ", self.pairs["dim"])
+            self.flush_images()
+            ch = self.s.get_wch()
+            if ch == curses.KEY_UP:
+                sel = (sel - 1) % len(options)
+            elif ch == curses.KEY_DOWN:
+                sel = (sel + 1) % len(options)
+            elif ch in ("\n", "\r", curses.KEY_ENTER):
+                return sel
+            elif isinstance(ch, str) and ch.isdigit() and 1 <= int(ch) <= len(options):
+                sel = int(ch) - 1
+
+    def ask(self, step, question, default="", secret=False):
+        buf = ""
+        curses.curs_set(1)
+        while True:
+            y0, _ = self.frame(step, question)
+            H, W = self.s.getmaxyx()
+            self.box(y0, 2, 3, W - 4, "Type, then Enter" + (f"  (empty = {default})" if default else ""))
+            shown = ("*" * len(buf)) if secret else buf
+            self.put(y0 + 1, 4, "> " + shown[-(W - 12):], curses.A_BOLD)
+            self.s.move(y0 + 1, min(W - 3, 6 + len(shown[-(W - 12):])))
+            self.flush_images()
+            ch = self.s.get_wch()
+            if ch in ("\n", "\r", curses.KEY_ENTER):
+                curses.curs_set(0)
+                return buf.strip() or default
+            if ch in (curses.KEY_BACKSPACE, "\x7f", "\b"):
+                buf = buf[:-1]
+            elif isinstance(ch, str) and ch.isprintable():
+                buf += ch
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except (KeyboardInterrupt, EOFError):
+        print("\nBye.")

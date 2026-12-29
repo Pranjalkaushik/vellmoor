@@ -1,0 +1,4 @@
+langchain-core>=1.9
+langchain-anthropic
+langchain-openai
+langchain-google-genai
