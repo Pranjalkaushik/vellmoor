@@ -356,6 +356,13 @@ class TUI:
             except curses.error:
                 pass
 
+    def cursor(self, y, x):
+        """Move the text cursor; off-screen (a tiny or just-resized phone terminal) is ignored instead of crashing."""
+        try:
+            self.s.move(y, x)
+        except curses.error:
+            pass
+
     def box(self, y, x, h, w, title="", attr=None):
         a = self.pairs["dim"] if attr is None else attr
         self.put(y, x, "┌" + "─" * (w - 2) + "┐", a)
@@ -707,7 +714,7 @@ class TUI:
             self.put(y + 1, 2, prompt + (self.buf + (self.pending or ""))[-(W - len(prompt) - 6):], bold)
             if self.hint:
                 self.put(y + 1, 4 + len(prompt) + len(self.buf), self.hint, self.pairs["dim"])
-                self.s.move(y + 1, min(W - 2, 2 + len(prompt) + len(self.buf)))
+                self.cursor(y + 1, min(W - 2, 2 + len(prompt) + len(self.buf)))
         if self.overlay:
             self.imgs = []  # images under the overlay would paint on top of it
             self.draw_overlay(H, W)
@@ -1045,7 +1052,7 @@ class SetupUI(TUI):
             self.box(y0, 2, 3, W - 4, "Type, then Enter" + (f"  (empty = {default})" if default else ""))
             shown = ("*" * len(buf)) if secret else buf
             self.put(y0 + 1, 4, "> " + shown[-(W - 12):], curses.A_BOLD)
-            self.s.move(y0 + 1, min(W - 3, 6 + len(shown[-(W - 12):])))
+            self.cursor(y0 + 1, min(W - 3, 6 + len(shown[-(W - 12):])))
             self.flush_images()
             ch = self.s.get_wch()
             if ch in ("\n", "\r", curses.KEY_ENTER):

@@ -24,8 +24,8 @@ Play in landscape with a small font (pinch to zoom out) so the screen is at leas
 without it the game runs but shows no pictures.
 
 ```
-pkg install python git golang
-go install github.com/makew0rld/didder@latest   # pictures
+pkg install python git golang rust binutils
+go install github.com/makeworld-the-better-one/didder@latest   # pictures
 echo 'export PATH=$PATH:~/go/bin' >> ~/.bashrc   # then open a new session
 pip install git+https://github.com/Pranjalkaushik/vellmoor.git
 ```

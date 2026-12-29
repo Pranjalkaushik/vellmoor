@@ -12,7 +12,7 @@ from pathlib import Path
 
 HERE = Path(__file__).parent
 DIDDER = HERE / "vendor" / "didder" / "didder"  # bundled build is linux x86-64
-if platform.machine() not in ("x86_64", "AMD64"):  # e.g. Termux on ARM: `go install github.com/makew0rld/didder@latest`
+if platform.machine() not in ("x86_64", "AMD64"):  # e.g. Termux on ARM: `go install github.com/makeworld-the-better-one/didder@latest`
     DIDDER = shutil.which("didder") or DIDDER
 CACHE = HERE / ".cache" / "img"
 LEVELS = [0, 95, 135, 175, 215, 255]
