@@ -219,7 +219,8 @@ CHAR_CLASS = {**dict.fromkeys("~", "c"), **dict.fromkeys(",;\"'", "g"), **dict.f
               **dict.fromkeys("=", "o"), **dict.fromkeys("|-+_", "n"), **dict.fromkeys("@", "r"), **dict.fromkeys("*%", "y"),
               **dict.fromkeys("#", "k"), **dict.fromkeys("o0O8", "y"), **dict.fromkeys(".:`", "k"), **dict.fromkeys("[]()", "w")}
 MIN_W, MIN_H = 90, 34  # full layout; below this the compact one (phones in landscape)
-TINY_W, TINY_H = 60, 20  # compact floor
+TINY_W, TINY_H = 60, 20  # compact floor; below it (phone in portrait, or keyboard up) the phone layout
+PHONE_W, PHONE_H = 30, 12  # phone layout floor
 SPIN = "|/-\\"
 DICE = engine.HERE / "assets" / "dice" / "frames"  # CC0 d20 animation, see assets/dice/README.md
 DICE_ROLLS, DICE_FRAMES = 20, 12
@@ -609,11 +610,12 @@ class TUI:
         self.s.erase()
         self.imgs, self.rects = [], {}
         H, W = self.s.getmaxyx()
-        if H < TINY_H or W < TINY_W:
-            self.put(0, 0, f"Terminal too small: {W}x{H}. Please resize to at least {TINY_W}x{TINY_H} (landscape, smaller font).", curses.A_BOLD)
+        if H < PHONE_H or W < PHONE_W:
+            self.put(0, 0, f"Terminal too small: {W}x{H}. Please resize to at least {PHONE_W}x{PHONE_H}.", curses.A_BOLD)
             self.s.refresh()
             return
         st, bold = self.g.status(), curses.A_BOLD
+        phone = H < TINY_H or W < TINY_W  # stacked: DM, dialogue, game log, input; stats via /sheet, no pictures
         small = H < MIN_H or W < MIN_W  # compact: no "You" picture, 1-line hands/time bar, shorter log, narrower portrait
         port_w = min(PORT_W, W // 3) if small else PORT_W
         grid_h, hands_h, input_h = (5 if H < 26 else 7, 1, 3) if small else (1 + GRID_ROWS * 4, 5, 3)
@@ -622,92 +624,116 @@ class TUI:
         dm_h = max(rest - ch_h, min(10, rest - 6))  # the DM row (and your 2x2 panel) gets the freed rows, at least 10
         ch_h = rest - dm_h
 
-        # [1] DM text, [2] you: stats | portrait / effects | time of day (2x2)
-        y = 0
         act = lambda k: self.pairs["good"] if (self.scroll_mode or self.pane) == k else None
-        aw = W * 2 // 5  # DM text 60%, your panel 40%
-        self.box(y, 0, dm_h, W - aw, "Dungeon Master" + (f" (scrolled {self.scroll['dm']})" if self.scroll["dm"] else ""), act("dm"))
-        self.log_in(y + 1, 2, dm_h - 2, W - aw - 4, self.dm, "dm")
-        lx = W - aw - 3 - sum(len(v) + 4 for v in DM_LEGEND.values())  # colour legend on the top border, right-aligned
-        if lx > 30:
-            for k, v in DM_LEGEND.items():
-                self.put(y, lx, f" ■ {v} ", self.attr(k))
-                lx += len(v) + 4
-        px, top_h = W - aw, max(dm_h // 2, dm_h - 5)  # bottom row (effects, time) keeps 3 lines; the rest goes to stats + portrait
-        lw = aw * 3 // 5  # stats and effects get the wider column
-        if small:  # stats only; time and effects move to the bar above the input
-            self.stats_panel(y, px, dm_h, aw, st)
+        if phone:
+            input_h, hands_h = 3, 0
+            rest = H - input_h
+            dm_h, dlg_h = rest * 7 // 20, rest * 3 // 10
+            log_h = rest - dm_h - dlg_h
+            self.box(0, 0, dm_h, W, "Dungeon Master" + (f" ({self.scroll['dm']})" if self.scroll["dm"] else ""), act("dm"))
+            self.log_in(1, 2, dm_h - 2, W - 4, self.dm, "dm")
+            fc = self.g.chars.get(st["focus"])
+            who = f" {fc['name']} {fc['attitude']:+d}" if fc else ""
+            self.box(dm_h, 0, dlg_h, W, ("Dialogue" + (f" with {st['talking']}" if st["talking"] else who))[: W - 6]
+                     + (f" ({self.scroll['dlg']})" if self.scroll["dlg"] else ""), act("dlg"))
+            self.log_in(dm_h + 1, 2, dlg_h - 2, W - 4, self.dlg, "dlg")
+            y = dm_h + dlg_h
+            if self.show_inv:
+                self.box(y, 0, log_h, W, "Inventory", self.pairs["good"])
+                text = "   ".join(f"{c} " + (f"{q}x " if q > 1 else "") + n for n, q, c in st["inventory"]) or "- empty -"
+                for j, ln in enumerate(textwrap.wrap(text, W - 4)[: log_h - 2]):
+                    self.put(y + 1 + j, 2, ln, bold)
+            else:
+                self.box(y, 0, log_h, W, "Game log  (/sheet, /help)", act("sys"))
+                self.log_in(y + 1, 2, log_h - 2, W - 4, self.sys, "sys")
+            y += log_h
         else:
-            self.stats_panel(y, px, top_h, lw, st)
-            self.box(y, px + lw, top_h, aw - lw, "You")
-            me = class_portrait(self.g.player.get("class_id")) or self.g.portrait("player", generate=False)["image"]
-            self.image_in(y + 1, px + lw + 1, top_h - 2, aw - lw - 2, me)
-            self.effects_panel(y + top_h, px, dm_h - top_h, lw, st)
-            self.time_panel(y + top_h, px + lw, dm_h - top_h, aw - lw, st)
+            # [1] DM text, [2] you: stats | portrait / effects | time of day (2x2)
+            y = 0
+            act = lambda k: self.pairs["good"] if (self.scroll_mode or self.pane) == k else None
+            aw = W * 2 // 5  # DM text 60%, your panel 40%
+            self.box(y, 0, dm_h, W - aw, "Dungeon Master" + (f" (scrolled {self.scroll['dm']})" if self.scroll["dm"] else ""), act("dm"))
+            self.log_in(y + 1, 2, dm_h - 2, W - aw - 4, self.dm, "dm")
+            lx = W - aw - 3 - sum(len(v) + 4 for v in DM_LEGEND.values())  # colour legend on the top border, right-aligned
+            if lx > 30:
+                for k, v in DM_LEGEND.items():
+                    self.put(y, lx, f" ■ {v} ", self.attr(k))
+                    lx += len(v) + 4
+            px, top_h = W - aw, max(dm_h // 2, dm_h - 5)  # bottom row (effects, time) keeps 3 lines; the rest goes to stats + portrait
+            lw = aw * 3 // 5  # stats and effects get the wider column
+            if small:  # stats only; time and effects move to the bar above the input
+                self.stats_panel(y, px, dm_h, aw, st)
+            else:
+                self.stats_panel(y, px, top_h, lw, st)
+                self.box(y, px + lw, top_h, aw - lw, "You")
+                me = class_portrait(self.g.player.get("class_id")) or self.g.portrait("player", generate=False)["image"]
+                self.image_in(y + 1, px + lw + 1, top_h - 2, aw - lw - 2, me)
+                self.effects_panel(y + top_h, px, dm_h - top_h, lw, st)
+                self.time_panel(y + top_h, px + lw, dm_h - top_h, aw - lw, st)
 
-        # [4] portrait, [5] dialogue
-        y += dm_h
-        fid = st["focus"] if st["focus"] in self.g.chars else None
-        fc = self.g.chars[fid] if fid else None
-        self.box(y, 0, ch_h, port_w, fc["name"] if fc else self.g.loc()["name"], self.attr(f"npc:{fc['attitude']}") if fc else None)
-        if not fc:
-            self.map_zoom(y + 1, 1, ch_h - 2, port_w - 2, self.g.loc()["name"])
-        if fc:
-            fighting = bool(self.g.combat) and fid in self.g.combat["order"]
-            self.art_in(y + 1, 1, ch_h - (4 if fighting else 3), port_w - 2, self.g.portrait(fid, generate=False))
-            if fighting:  # HP bar along the bottom of the portrait
-                hp = f" {max(0, fc['hp'])}/{fc['max_hp']}"
-                self.put(y + ch_h - 3, 2, "HP", self.pairs["combat"] | curses.A_BOLD)
-                self.bar(y + ch_h - 3, 5, max(0, fc["hp"]), fc["max_hp"], port_w - 7 - len(hp), ("bar_g", "bar_y", "bar_r"))
-                self.put(y + ch_h - 3, port_w - 2 - len(hp), hp, curses.A_BOLD)
-            self.put(y + ch_h - 2, 2, f"{engine.attitude_label(fc['attitude'])} {fc['attitude']:+d}"
-                     + ("" if fc["alive"] else "  (dead)"), self.attr(f"npc:{fc['attitude']}"))
-        self.box(y, port_w, ch_h, W - port_w, "Dialogue" + (f" with {st['talking']}" if st["talking"] else "")
-                 + (f" (scrolled {self.scroll['dlg']})" if self.scroll["dlg"] else ""), act("dlg"))
-        self.log_in(y + 1, port_w + 2, ch_h - 2, W - port_w - 4, self.dlg, "dlg")
+            # [4] portrait, [5] dialogue
+            y += dm_h
+            fid = st["focus"] if st["focus"] in self.g.chars else None
+            fc = self.g.chars[fid] if fid else None
+            self.box(y, 0, ch_h, port_w, fc["name"] if fc else self.g.loc()["name"], self.attr(f"npc:{fc['attitude']}") if fc else None)
+            if not fc:
+                self.map_zoom(y + 1, 1, ch_h - 2, port_w - 2, self.g.loc()["name"])
+            if fc:
+                fighting = bool(self.g.combat) and fid in self.g.combat["order"]
+                self.art_in(y + 1, 1, ch_h - (4 if fighting else 3), port_w - 2, self.g.portrait(fid, generate=False))
+                if fighting:  # HP bar along the bottom of the portrait
+                    hp = f" {max(0, fc['hp'])}/{fc['max_hp']}"
+                    self.put(y + ch_h - 3, 2, "HP", self.pairs["combat"] | curses.A_BOLD)
+                    self.bar(y + ch_h - 3, 5, max(0, fc["hp"]), fc["max_hp"], port_w - 7 - len(hp), ("bar_g", "bar_y", "bar_r"))
+                    self.put(y + ch_h - 3, port_w - 2 - len(hp), hp, curses.A_BOLD)
+                self.put(y + ch_h - 2, 2, f"{engine.attitude_label(fc['attitude'])} {fc['attitude']:+d}"
+                         + ("" if fc["alive"] else "  (dead)"), self.attr(f"npc:{fc['attitude']}"))
+            self.box(y, port_w, ch_h, W - port_w, "Dialogue" + (f" with {st['talking']}" if st["talking"] else "")
+                     + (f" (scrolled {self.scroll['dlg']})" if self.scroll["dlg"] else ""), act("dlg"))
+            self.log_in(y + 1, port_w + 2, ch_h - 2, W - port_w - 4, self.dlg, "dlg")
 
-        # [6] inventory grid (after /inventory) or prompt history
-        y += ch_h
-        if self.show_inv and small:  # no room for the grid: a wrapped list
-            self.box(y, 0, grid_h, W, "Inventory  (/explain {code} for details)", self.pairs["good"])
-            text = "   ".join(f"{c} " + (f"{q}x " if q > 1 else "") + n for n, q, c in st["inventory"]) or "- empty -"
-            for j, ln in enumerate(textwrap.wrap(text, W - 4)[: grid_h - 2]):
-                self.put(y + 1 + j, 2, ln, bold)
-        elif self.show_inv:
-            self.put(y, 2, " Inventory  (/explain {code} for details) ", self.pairs["good"] | bold)
-            cw = W // GRID_COLS
-            for i in range(GRID_COLS * GRID_ROWS):
-                r, c = divmod(i, GRID_COLS)
-                cx, cy = c * cw, y + 1 + r * 4
-                filled = i < len(st["inventory"])
-                self.box(cy, cx, 4, cw, st["inventory"][i][2] if filled else "")  # the item's {code}, as /explain takes it
-                if filled:
-                    name, qty, _ = st["inventory"][i]
-                    label = (f"{qty}x " if qty > 1 else "") + name
-                    for j, ln in enumerate(textwrap.wrap(label, cw - 2)[:2]):
-                        self.put(cy + 1 + j, cx + 1, ln, bold)
-        else:
-            self.box(y, 0, grid_h, W, "Game log  (/help, D/N/G + Up/Down scroll)" if small
-                     else "Prompts and game log  (/inventory shows items here, /help, Ctrl+Q quests, D/N/G + Up/Down scroll DM/NPC/log)", act("sys"))
-            self.log_in(y + 1, 2, grid_h - 2, W - 4, self.sys, "sys")
+            # [6] inventory grid (after /inventory) or prompt history
+            y += ch_h
+            if self.show_inv and small:  # no room for the grid: a wrapped list
+                self.box(y, 0, grid_h, W, "Inventory  (/explain {code} for details)", self.pairs["good"])
+                text = "   ".join(f"{c} " + (f"{q}x " if q > 1 else "") + n for n, q, c in st["inventory"]) or "- empty -"
+                for j, ln in enumerate(textwrap.wrap(text, W - 4)[: grid_h - 2]):
+                    self.put(y + 1 + j, 2, ln, bold)
+            elif self.show_inv:
+                self.put(y, 2, " Inventory  (/explain {code} for details) ", self.pairs["good"] | bold)
+                cw = W // GRID_COLS
+                for i in range(GRID_COLS * GRID_ROWS):
+                    r, c = divmod(i, GRID_COLS)
+                    cx, cy = c * cw, y + 1 + r * 4
+                    filled = i < len(st["inventory"])
+                    self.box(cy, cx, 4, cw, st["inventory"][i][2] if filled else "")  # the item's {code}, as /explain takes it
+                    if filled:
+                        name, qty, _ = st["inventory"][i]
+                        label = (f"{qty}x " if qty > 1 else "") + name
+                        for j, ln in enumerate(textwrap.wrap(label, cw - 2)[:2]):
+                            self.put(cy + 1 + j, cx + 1, ln, bold)
+            else:
+                self.box(y, 0, grid_h, W, "Game log  (/help, D/N/G + Up/Down scroll)" if small
+                         else "Prompts and game log  (/inventory shows items here, /help, Ctrl+Q quests, D/N/G + Up/Down scroll DM/NPC/log)", act("sys"))
+                self.log_in(y + 1, 2, grid_h - 2, W - 4, self.sys, "sys")
 
-        # [7-11] hands and belt
-        y += grid_h
-        bw = W // 5
-        if small:  # one line: time, hands, belt, effects
-            first = lambda v: (v or "-").split("\n")[0]
-            bits = [f"{st['clock'].rpartition(' ')[2]} {st['period']}", f"L: {first(st['left'])}", f"R: {first(st['right'])}",
-                    "Belt: " + ", ".join(first(b) for b in st["belt"])] + ([f"Fx: {', '.join(st['effects'])}"] if st["effects"] else [])
-            self.put(y, 1, "  |  ".join(bits)[: W - 2], self.pairs["map"])
-        for i, (title, val) in enumerate([] if small else [("Left hand", st["left"]), ("Right hand", st["right"])]
-                                         + [(f"Belt {n + 1}", b) for n, b in enumerate(st["belt"])]):
-            self.box(y, i * bw, hands_h, bw - 1, title)
-            for j, ln in enumerate((val or "- empty -").split("\n")[: hands_h - 2]):
-                self.put(y + 1 + j, i * bw + 2, ln[: bw - 4], bold if j == 0 and val else self.pairs["dim"])
+            # [7-11] hands and belt
+            y += grid_h
+            bw = W // 5
+            if small:  # one line: time, hands, belt, effects
+                first = lambda v: (v or "-").split("\n")[0]
+                bits = [f"{st['clock'].rpartition(' ')[2]} {st['period']}", f"L: {first(st['left'])}", f"R: {first(st['right'])}",
+                        "Belt: " + ", ".join(first(b) for b in st["belt"])] + ([f"Fx: {', '.join(st['effects'])}"] if st["effects"] else [])
+                self.put(y, 1, "  |  ".join(bits)[: W - 2], self.pairs["map"])
+            for i, (title, val) in enumerate([] if small else [("Left hand", st["left"]), ("Right hand", st["right"])]
+                                             + [(f"Belt {n + 1}", b) for n, b in enumerate(st["belt"])]):
+                self.box(y, i * bw, hands_h, bw - 1, title)
+                for j, ln in enumerate((val or "- empty -").split("\n")[: hands_h - 2]):
+                    self.put(y + 1 + j, i * bw + 2, ln[: bw - 4], bold if j == 0 and val else self.pairs["dim"])
 
         # [12] input
         y += hands_h
-        self.box(y, 0, input_h, W, "Action" if small else "Action  (<command> <prompt>, e.g. /say hello, /do climb the wall, /explain {PH})", self.pairs["you"])
+        self.box(y, 0, input_h, W, "Action" if small or phone else "Action  (<command> <prompt>, e.g. /say hello, /do climb the wall, /explain {PH})", self.pairs["you"])
         prompt = f"[{st['talking']}] > " if st["talking"] else "> "
         if waiting:
             self.put(y + 1, 2, waiting, self.pairs["dim"] | curses.A_BLINK)

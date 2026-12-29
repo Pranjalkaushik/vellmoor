@@ -1726,6 +1726,9 @@ Nobody moves, fights or hands anything over."""
             self.say(f"  Effect: {e['name']} ({e['rounds']} rounds left)" if e["rounds"] > 0 else f"  Effect: {e['name']}", "sys")
         a = self.player_attack()
         self.say(f"  Attack: {a['name']} {a['to_hit']:+d} to hit, {a['damage']} dmg, range {a['range']} ft", "sys")
+        st, first = self.status(), lambda v: (v or "-").split("\n")[0]
+        self.say(f"  {st['clock']} {st['period']} @ {st['location']}", "sys")
+        self.say(f"  Left hand: {first(st['left'])}   Right hand: {first(st['right'])}   Belt: {', '.join(first(b) for b in st['belt'])}", "sys")
         self.say(f"  Background: {p['background']}", "narr")
 
     def cmd_mission(self, arg=""):
