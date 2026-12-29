@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vellmoor"
+version = "0.1.0"
+description = "Terminal fantasy RPG with LLM-voiced NPCs"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "langchain-core>=1.9",
+    "langchain-anthropic",
+    "langchain-openai",
+    "langchain-google-genai",
+]
+
+[project.scripts]
+vellmoor = "vellmoor_game.cli:main"
+
+# The repo root is installed as one package so engine.HERE (Path(__file__).parent) still finds data/, assets/ etc.
+[tool.setuptools]
+packages = ["vellmoor_game"]
+package-dir = { vellmoor_game = "." }
+include-package-data = false
+
+[tool.setuptools.package-data]
+vellmoor_game = [
+    "data/*.json",
+    "*.png",
+    "assets/**/*",
+    "character-images/**/*.png",
+    "map/*.png",
+    "vendor/didder/*",
+]
