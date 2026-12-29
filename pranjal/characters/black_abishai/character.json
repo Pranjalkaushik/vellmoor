@@ -1,0 +1,80 @@
+{
+  "level": 1,
+  "speed": 30,
+  "inventory": [
+    {
+      "id": "scimitar",
+      "qty": 2
+    }
+  ],
+  "attacks": [
+    {
+      "name": "Scimitar",
+      "to_hit": 6,
+      "damage": "1d6+3",
+      "range": 5
+    },
+    {
+      "name": "Bite",
+      "to_hit": 6,
+      "damage": "1d10+3",
+      "range": 5
+    }
+  ],
+  "equipped": {
+    "main_hand": null,
+    "off_hand": null,
+    "armor": null,
+    "belt": []
+  },
+  "attitude": -60,
+  "talkable": true,
+  "aggressive": true,
+  "alive": true,
+  "greeting": "Another offering walks into the Dragon Queen's house.",
+  "hostile_line": "Your blood for the Queen of Five Heads!",
+  "fixed": {
+    "temperament": "zealous, cruel, patient",
+    "values": {
+      "volatility": 6,
+      "power": 7,
+      "courage": 7,
+      "greed": 8,
+      "honesty": 2,
+      "loyalty": 9,
+      "trust": 1
+    },
+    "speech": "Hissing, liturgical, speaks of sacrifice as sacrament; addresses mortals as 'offering'.",
+    "secrets": [
+      "The temple's priests survived the curse through Tiamat's idol. They are not allied with Vargo and want only a way off the cube, and sacrifices for their queen.",
+      "Bathing in the burning oil pool cures the pixelating curse, but burns anyone who is not an abishai.",
+      "If anyone damages the idol or prises out its gem eyes, an eidolon rises from the pool and animates the statue."
+    ],
+    "type": "monster"
+  },
+  "name": "Black Abishai High Priest",
+  "kind": "monster",
+  "race": "Devil",
+  "class": "Black Abishai",
+  "location": "tiamat_temple",
+  "description": "A black-scaled, bat-winged dragon-devil with curling horns, a curved blade in each claw, breathing acrid smoke beside the burning pool. Seven white abishai cling to the ceiling above.",
+  "abilities": {
+    "str": 17,
+    "dex": 14,
+    "con": 17,
+    "int": 13,
+    "wis": 16,
+    "cha": 11
+  },
+  "ac": 15,
+  "max_hp": 58,
+  "start_distance": 20,
+  "multiattack": 3,
+  "short": "BAHP",
+  "skills": {
+    "insight": 3
+  },
+  "id": "black_abishai",
+  "hp": 58,
+  "home": "tiamat_temple"
+}

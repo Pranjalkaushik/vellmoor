@@ -1,0 +1,102 @@
+{
+  "level": 3,
+  "speed": 30,
+  "inventory": [
+    {
+      "id": "longsword",
+      "qty": 1
+    },
+    {
+      "id": "potion_healing",
+      "qty": 1
+    },
+    {
+      "id": "breastplate",
+      "qty": 1
+    },
+    {
+      "id": "gold",
+      "qty": 20
+    }
+  ],
+  "attacks": [
+    {
+      "name": "Longsword",
+      "to_hit": 5,
+      "damage": "1d8+3",
+      "range": 5,
+      "long": 5
+    }
+  ],
+  "equipped": {
+    "main_hand": null,
+    "off_hand": null,
+    "armor": null,
+    "belt": []
+  },
+  "attitude": 0,
+  "talkable": true,
+  "aggressive": false,
+  "alive": true,
+  "greeting": "State your business.",
+  "hostile_line": "Draw steel in my town and you'll hang.",
+  "fixed": {
+    "temperament": "blunt, impatient, fair",
+    "values": {
+      "volatility": 6,
+      "power": 6,
+      "courage": 8,
+      "greed": 2,
+      "honesty": 8,
+      "loyalty": 7,
+      "trust": 4
+    },
+    "ideal": "Law keeps people alive.",
+    "bond": "Her twelve under-paid guards.",
+    "flaw": "Assumes the worst of outsiders.",
+    "speech": "Clipped, military, no small talk.",
+    "secrets": [
+      "She suspects a thief, not magic, took the tithe, but has no proof."
+    ],
+    "type": "guard",
+    "combat_class": "fighter",
+    "level": 3
+  },
+  "name": "Captain Ilsa Varn",
+  "kind": "npc",
+  "race": "Human",
+  "class": "Guard Captain",
+  "location": "harrowgate_square",
+  "description": "A scarred, square-jawed woman in a dented breastplate, hand never far from her sword.",
+  "abilities": {
+    "str": 16,
+    "dex": 12,
+    "con": 14,
+    "int": 10,
+    "wis": 11,
+    "cha": 12
+  },
+  "ac": 15,
+  "max_hp": 28,
+  "schedule": [
+    {
+      "at": "12:00",
+      "to": "temple_of_dawn",
+      "why": "I walk to the temple at noon to check on Sister Maren."
+    },
+    {
+      "at": "13:00",
+      "to": "harrowgate_square",
+      "why": "I go back to my post in the square."
+    }
+  ],
+  "short": "CIV",
+  "skills": {
+    "insight": 2
+  },
+  "id": "captain_varn",
+  "proficiency": 2,
+  "class_stats": "fighter",
+  "hp": 28,
+  "home": "harrowgate_square"
+}

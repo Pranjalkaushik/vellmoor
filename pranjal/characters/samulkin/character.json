@@ -1,0 +1,99 @@
+{
+  "level": 6,
+  "speed": 30,
+  "inventory": [
+    {
+      "id": "quarterstaff",
+      "qty": 1
+    },
+    {
+      "id": "spellbook",
+      "qty": 1
+    },
+    {
+      "id": "potion_healing",
+      "qty": 1
+    },
+    {
+      "id": "gold",
+      "qty": 25
+    }
+  ],
+  "attacks": [
+    {
+      "name": "Quarterstaff",
+      "to_hit": 2,
+      "damage": "1d6-1",
+      "range": 5,
+      "long": 5
+    },
+    {
+      "name": "Fire Bolt",
+      "to_hit": 6,
+      "damage": "2d10",
+      "range": 120,
+      "long": 120
+    }
+  ],
+  "equipped": {
+    "main_hand": null,
+    "off_hand": null,
+    "armor": null,
+    "belt": []
+  },
+  "attitude": 0,
+  "talkable": true,
+  "aggressive": false,
+  "alive": true,
+  "greeting": "Ah! Fellow seekers of... antiquities. Let us be civil. A fair split, perhaps?",
+  "hostile_line": "You think you see me? Look again.",
+  "fixed": {
+    "temperament": "boastful, quick, nervous under the swagger",
+    "values": {
+      "volatility": 6,
+      "power": 6,
+      "courage": 4,
+      "greed": 8,
+      "honesty": 5,
+      "loyalty": 6,
+      "trust": 4
+    },
+    "ideal": "The dead do not need their gold; the living do.",
+    "bond": "His band, the Grave Robbers, though he would never say so.",
+    "flaw": "Covers fear with bravado and talks when he should run.",
+    "speech": "Florid, theatrical, insists on being called a mage, never a rogue.",
+    "secrets": [
+      "The band broke the seals themselves while looting, and loosed the dead from the crypts.",
+      "Their cleric, Orrin, died in the chapel when his rope snapped; they grabbed his pack and fled rather than face the zombies.",
+      "He cannot open the warded door; he guesses the brazier here feeds its magic but has no rod to light it."
+    ],
+    "type": "criminal",
+    "combat_class": "wizard",
+    "level": 6
+  },
+  "name": "Samulkin Farcaster",
+  "short": "SF",
+  "kind": "npc",
+  "race": "Tiefling",
+  "class": "Illusionist (Grave Robber leader)",
+  "location": "warded_chamber",
+  "description": "A lean tiefling in a frayed violet coat, curled horns and a too-wide grin, fingers always twitching with half-cast tricks.",
+  "abilities": {
+    "str": 9,
+    "dex": 14,
+    "con": 13,
+    "int": 16,
+    "wis": 11,
+    "cha": 12
+  },
+  "ac": 12,
+  "max_hp": 32,
+  "skills": {
+    "insight": 0
+  },
+  "id": "samulkin",
+  "proficiency": 3,
+  "class_stats": "wizard",
+  "hp": 32,
+  "home": "warded_chamber"
+}

@@ -1,0 +1,73 @@
+{
+  "level": 1,
+  "speed": 30,
+  "inventory": [],
+  "attacks": [
+    {
+      "name": "Bite",
+      "to_hit": 12,
+      "damage": "4d12+6",
+      "range": 5
+    },
+    {
+      "name": "Claw",
+      "to_hit": 12,
+      "damage": "2d6+6",
+      "range": 5
+    }
+  ],
+  "equipped": {
+    "main_hand": null,
+    "off_hand": null,
+    "armor": null,
+    "belt": []
+  },
+  "attitude": -20,
+  "talkable": false,
+  "aggressive": false,
+  "alive": true,
+  "greeting": "(a low, grinding growl)",
+  "hostile_line": "(a roar)",
+  "fixed": {
+    "temperament": "devoted, savage",
+    "values": {
+      "volatility": 8,
+      "power": 2,
+      "courage": 9,
+      "greed": 0,
+      "honesty": 5,
+      "loyalty": 10,
+      "trust": 1
+    },
+    "speech": "Growls.",
+    "secrets": [
+      "Pixelated: lawful neutral, telepathic only with other pixelated creatures, serves Vargo and the Archquadrone.",
+      "Fully pixelated. Attacks anyone who threatens Avnas."
+    ],
+    "type": "monster"
+  },
+  "name": "Moxon",
+  "kind": "monster",
+  "race": "Gray Render",
+  "class": "Gray Render",
+  "location": "avnas_lair",
+  "description": "A hulking, eyeless grey beast of pixelated hide and huge jaws, curled at Avnas's feet like a dog.",
+  "abilities": {
+    "str": 19,
+    "dex": 13,
+    "con": 20,
+    "int": 3,
+    "wis": 6,
+    "cha": 8
+  },
+  "ac": 19,
+  "max_hp": 189,
+  "multiattack": 3,
+  "short": "MOX",
+  "skills": {
+    "insight": -2
+  },
+  "id": "moxon",
+  "hp": 189,
+  "home": "avnas_lair"
+}

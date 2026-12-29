@@ -1,0 +1,72 @@
+{
+  "level": 1,
+  "speed": 30,
+  "inventory": [
+    {
+      "id": "tithe_coffer",
+      "qty": 1
+    }
+  ],
+  "attacks": [
+    {
+      "name": "Claws",
+      "to_hit": 4,
+      "damage": "2d4+2",
+      "range": 5
+    }
+  ],
+  "equipped": {
+    "main_hand": null,
+    "off_hand": null,
+    "armor": null,
+    "belt": []
+  },
+  "attitude": -90,
+  "talkable": true,
+  "aggressive": true,
+  "alive": true,
+  "greeting": "Mortgrim's silver... Mortgrim's...",
+  "hostile_line": "Meat comes for Mortgrim's silver? Mortgrim eats!",
+  "fixed": {
+    "temperament": "ravenous, greedy, spiteful",
+    "values": {
+      "volatility": 9,
+      "power": 4,
+      "courage": 6,
+      "greed": 10,
+      "honesty": 1,
+      "loyalty": 0,
+      "trust": 0
+    },
+    "speech": "Rasping, broken sentences, refers to itself as 'Mortgrim'.",
+    "secrets": [
+      "Was once Mort Grimsby, a Harrowgate moneylender buried with his debts unpaid.",
+      "Thinks the tithe silver is rightfully his."
+    ],
+    "type": "monster"
+  },
+  "name": "Mortgrim the Hungry",
+  "kind": "monster",
+  "race": "Undead",
+  "class": "Ghoul",
+  "location": "tithe_crypt",
+  "description": "A grey, hairless ghoul with long black nails, hunched over a nest of bones. It hugs an iron coffer to its chest.",
+  "abilities": {
+    "str": 13,
+    "dex": 15,
+    "con": 10,
+    "int": 7,
+    "wis": 10,
+    "cha": 6
+  },
+  "ac": 12,
+  "max_hp": 22,
+  "start_distance": 30,
+  "short": "MH",
+  "skills": {
+    "insight": 0
+  },
+  "id": "ghoul_mortgrim",
+  "hp": 22,
+  "home": "tithe_crypt"
+}

@@ -1,0 +1,233 @@
+{
+  "player": {
+    "moxon": -20,
+    "soulhearth": 10,
+    "marta_reedcutter": 10,
+    "vargo": 0,
+    "skeleton_guard": -100,
+    "samulkin": 0,
+    "pixel_guards": 0,
+    "cailyassa": 0,
+    "grandfather_pike": 10,
+    "hollow_armor": -40,
+    "nessa": 10,
+    "captain_varn": 0,
+    "sladek": -10,
+    "skrill": -10,
+    "chief_gulpmaw": -40,
+    "mire_warrior": -40,
+    "widow_hesk": 15,
+    "aldric_pretender": 0,
+    "fern": -10,
+    "astilbe": 0,
+    "brannoc": 10,
+    "oswin": 15,
+    "chapel_skeletons": -100,
+    "nameless_monodrone": 0,
+    "hob_carter": 10,
+    "sister_maren": 5,
+    "steel_predator": -60,
+    "bulezaus": -40,
+    "chapel_zombies": -100,
+    "pell": 0,
+    "crypt_zombies": -100,
+    "ghoul_mortgrim": -90,
+    "malika_tahoun": -10,
+    "lady_ysolde": -50,
+    "crypt_wight": -100,
+    "avnas": -20,
+    "saberhagen": 10,
+    "granny_wenna": 15,
+    "wolf_spiders": -100,
+    "bunch": 0,
+    "black_abishai": -60,
+    "wick": 10,
+    "hydroloths": -20,
+    "tobble": 5,
+    "simak": 0,
+    "giant_frog": -100,
+    "raging_zombie": -100,
+    "vargo_merregon": 0,
+    "lady_corvina": 0,
+    "grey_maid": 5,
+    "flameskull": -100,
+    "tamsin": 10,
+    "guardsman_brisk": 5,
+    "lem": 15,
+    "gromlik": -10,
+    "elder_fennick": 50
+  },
+  "npcs": {
+    "brannoc": {
+      "captain_varn": 60,
+      "pell": -10,
+      "sister_maren": 20
+    },
+    "pell": {
+      "brannoc": -10,
+      "captain_varn": -40,
+      "chief_gulpmaw": 15,
+      "ghoul_mortgrim": -70
+    },
+    "sister_maren": {
+      "oswin": 30,
+      "captain_varn": 20,
+      "lady_ysolde": -50
+    },
+    "captain_varn": {
+      "brannoc": 55,
+      "pell": -30,
+      "chief_gulpmaw": -20,
+      "guardsman_brisk": 40
+    },
+    "oswin": {
+      "sister_maren": 40,
+      "pell": -20
+    },
+    "ghoul_mortgrim": {
+      "pell": -60
+    },
+    "widow_hesk": {
+      "elder_fennick": 80,
+      "tamsin": 40,
+      "lady_ysolde": -40,
+      "sister_maren": 20
+    },
+    "tamsin": {
+      "lady_ysolde": -60,
+      "hollow_armor": -30
+    },
+    "lady_ysolde": {
+      "tamsin": -20,
+      "hollow_armor": 50,
+      "sister_maren": -20
+    },
+    "hollow_armor": {
+      "lady_ysolde": 100
+    },
+    "elder_fennick": {
+      "widow_hesk": 80,
+      "nessa": 60,
+      "pell": 30,
+      "chief_gulpmaw": -70,
+      "marta_reedcutter": 40,
+      "grandfather_pike": 40
+    },
+    "nessa": {
+      "elder_fennick": 60,
+      "chief_gulpmaw": -80,
+      "skrill": -60
+    },
+    "skrill": {
+      "chief_gulpmaw": 30,
+      "nessa": -60,
+      "mire_warrior": 40
+    },
+    "chief_gulpmaw": {
+      "pell": 30,
+      "elder_fennick": -40,
+      "mire_warrior": 50,
+      "giant_frog": 60,
+      "skrill": 20
+    },
+    "mire_warrior": {
+      "chief_gulpmaw": 60,
+      "skrill": 30
+    },
+    "giant_frog": {
+      "chief_gulpmaw": 50
+    },
+    "saberhagen": {
+      "sladek": 60,
+      "lem": 40
+    },
+    "lem": {
+      "saberhagen": 30,
+      "soulhearth": 50
+    },
+    "fern": {
+      "astilbe": 90
+    },
+    "astilbe": {
+      "fern": 20,
+      "vargo": 50
+    },
+    "bunch": {
+      "vargo": 50
+    },
+    "sladek": {
+      "vargo": 70,
+      "saberhagen": -10
+    },
+    "malika_tahoun": {
+      "vargo": -20
+    },
+    "simak": {
+      "vargo": -40,
+      "malika_tahoun": -50
+    },
+    "avnas": {
+      "moxon": 90,
+      "vargo": -30
+    },
+    "moxon": {
+      "avnas": 100
+    },
+    "vargo": {
+      "sladek": 50,
+      "bunch": 30,
+      "simak": 10,
+      "malika_tahoun": 10,
+      "vargo_merregon": 30,
+      "astilbe": 30
+    },
+    "vargo_merregon": {
+      "vargo": 80
+    },
+    "black_abishai": {
+      "vargo": -60
+    },
+    "aldric_pretender": {
+      "lady_corvina": 70,
+      "tobble": 30
+    },
+    "lady_corvina": {
+      "aldric_pretender": 50,
+      "tobble": -10
+    },
+    "tobble": {
+      "aldric_pretender": 40,
+      "lady_corvina": 20
+    },
+    "guardsman_brisk": {
+      "captain_varn": 60
+    },
+    "marta_reedcutter": {
+      "elder_fennick": 50,
+      "grandfather_pike": 70
+    },
+    "grandfather_pike": {
+      "marta_reedcutter": 70,
+      "elder_fennick": 50
+    },
+    "soulhearth": {
+      "lem": 50,
+      "samulkin": -40,
+      "gromlik": -40,
+      "cailyassa": -40
+    },
+    "samulkin": {
+      "gromlik": 50,
+      "cailyassa": 40,
+      "soulhearth": -20
+    },
+    "gromlik": {
+      "samulkin": 70,
+      "cailyassa": 40
+    },
+    "cailyassa": {
+      "samulkin": 10,
+      "gromlik": 30
+    }
+  }
+}

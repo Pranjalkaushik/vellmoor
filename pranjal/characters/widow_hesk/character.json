@@ -1,0 +1,102 @@
+{
+  "level": 2,
+  "speed": 30,
+  "inventory": [
+    {
+      "id": "quarterstaff",
+      "qty": 1
+    },
+    {
+      "id": "potion_healing",
+      "qty": 3
+    },
+    {
+      "id": "druidic_focus",
+      "qty": 1
+    },
+    {
+      "id": "gold",
+      "qty": 5
+    }
+  ],
+  "attacks": [
+    {
+      "name": "Quarterstaff",
+      "to_hit": 0,
+      "damage": "1d6-2",
+      "range": 5,
+      "long": 5
+    },
+    {
+      "name": "Produce Flame",
+      "to_hit": 5,
+      "damage": "1d8",
+      "range": 5,
+      "long": 5
+    }
+  ],
+  "equipped": {
+    "main_hand": null,
+    "off_hand": null,
+    "armor": null,
+    "belt": []
+  },
+  "attitude": 15,
+  "talkable": true,
+  "aggressive": false,
+  "alive": true,
+  "greeting": "Mist on your boots and questions in your mouth, duckling. Come, sit. Hesk listens.",
+  "hostile_line": "The mist remembers what you do, duckling.",
+  "fixed": {
+    "temperament": "cryptic, warm, mischievous",
+    "values": {
+      "volatility": 2,
+      "power": 4,
+      "courage": 7,
+      "greed": 2,
+      "honesty": 8,
+      "loyalty": 7,
+      "trust": 6
+    },
+    "ideal": "Everyone deserves a warning.",
+    "bond": "Her brother Fennick, the elder of Reedwater.",
+    "flaw": "Never gives a straight answer.",
+    "speech": "Riddles, old proverbs, calls people 'duckling'.",
+    "secrets": [
+      "She knows the heart-locket in the cellar can only be broken by Hollow blood, and that Ysolde wants to possess the last heir's body."
+    ],
+    "type": "mystic",
+    "combat_class": "druid",
+    "level": 2
+  },
+  "name": "Old Hesk",
+  "kind": "npc",
+  "race": "Human",
+  "class": "Hedge Seer",
+  "location": "greymist_road",
+  "description": "A tiny, ancient woman in a shawl of many patches, with one milky eye that seems to see more than the clear one.",
+  "abilities": {
+    "str": 6,
+    "dex": 10,
+    "con": 10,
+    "int": 14,
+    "wis": 17,
+    "cha": 12
+  },
+  "ac": 10,
+  "max_hp": 13,
+  "shop": {
+    "potion_healing": 40,
+    "druidic_focus": 5
+  },
+  "short": "OH",
+  "skills": {
+    "insight": 5
+  },
+  "id": "widow_hesk",
+  "proficiency": 2,
+  "class_stats": "druid",
+  "hp": 13,
+  "home": "greymist_road",
+  "shop_stocked": true
+}

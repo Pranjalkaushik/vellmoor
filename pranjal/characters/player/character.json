@@ -1,0 +1,122 @@
+{
+  "level": 1,
+  "speed": 30,
+  "inventory": [
+    {
+      "id": "quarterstaff",
+      "qty": 1
+    },
+    {
+      "id": "dagger",
+      "qty": 1
+    },
+    {
+      "id": "leather_armor",
+      "qty": 1
+    },
+    {
+      "id": "pact_tome",
+      "qty": 1
+    },
+    {
+      "id": "potion_healing",
+      "qty": 2
+    },
+    {
+      "id": "gold",
+      "qty": 10
+    },
+    {
+      "id": "reed_token",
+      "qty": 1
+    }
+  ],
+  "attacks": [],
+  "equipped": {
+    "main_hand": "quarterstaff",
+    "off_hand": null,
+    "armor": "leather_armor",
+    "belt": [
+      "potion_healing",
+      "dagger"
+    ]
+  },
+  "attitude": 100,
+  "talkable": true,
+  "aggressive": false,
+  "alive": true,
+  "greeting": "...",
+  "hostile_line": "Leave.",
+  "fixed": {
+    "note": "Set at character creation; never changed by the game or the LLM.",
+    "race": "Half-Orc",
+    "class": "Warlock",
+    "base_abilities": [
+      15,
+      14,
+      13,
+      12,
+      10,
+      8
+    ]
+  },
+  "id": "player",
+  "name": "pranjal",
+  "kind": "player",
+  "race": "Half-Orc",
+  "class": "Warlock",
+  "race_id": "half_orc",
+  "class_id": "warlock",
+  "abilities": {
+    "str": 10,
+    "dex": 13,
+    "con": 15,
+    "int": 10,
+    "wis": 12,
+    "cha": 15
+  },
+  "max_hp": 10,
+  "hp": 10,
+  "xp": 0,
+  "slots": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "effects": [],
+  "temp_hp": 0,
+  "hit_dice": 1,
+  "conc": null,
+  "reaction": null,
+  "proficiency": 2,
+  "weapon_prof": [
+    "simple"
+  ],
+  "skills": [
+    "arcana",
+    "deception"
+  ],
+  "spells": [
+    "eldritch_blast",
+    "witch_bolt"
+  ],
+  "cast_ability": "cha",
+  "location": "reedwater",
+  "background": "You are a wandering scout and tracker. Two summers ago you pulled Elder Fennick's son Arlo out of a flood. Last week a heron brought you a blessed reed token and a plea: the Mirefolk have stolen Reedwater's Jade Toad and the marsh is swallowing the village.",
+  "short": "PRAS",
+  "true_abilities": {
+    "str": 10,
+    "dex": 13,
+    "con": 15,
+    "int": 10,
+    "wis": 12,
+    "cha": 15
+  },
+  "felt_effects": []
+}

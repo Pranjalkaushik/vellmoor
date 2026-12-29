@@ -1,0 +1,73 @@
+{
+  "level": 1,
+  "speed": 30,
+  "inventory": [],
+  "attacks": [
+    {
+      "name": "Longsword",
+      "to_hit": 4,
+      "damage": "1d8+2",
+      "range": 5
+    },
+    {
+      "name": "Life Drain",
+      "to_hit": 4,
+      "damage": "1d6+2",
+      "range": 5
+    }
+  ],
+  "equipped": {
+    "main_hand": null,
+    "off_hand": null,
+    "armor": null,
+    "belt": []
+  },
+  "attitude": -100,
+  "talkable": true,
+  "aggressive": false,
+  "alive": true,
+  "greeting": "*a dry rattle in the dark*",
+  "hostile_line": "*the dead surge forward*",
+  "fixed": {
+    "temperament": "proud, cruel, hungry for life",
+    "values": {
+      "volatility": 6,
+      "power": 7,
+      "courage": 9,
+      "greed": 5,
+      "honesty": 2,
+      "loyalty": 3,
+      "trust": 0
+    },
+    "speech": "A hoarse whisper of an old knight's courtesy, twisted.",
+    "secrets": [
+      "The wards in its tomb weaken it; outside them it would be far stronger."
+    ],
+    "type": "monster"
+  },
+  "name": "Tomb Wight",
+  "short": "TW",
+  "kind": "monster",
+  "race": "Undead",
+  "class": "Wight",
+  "location": "wight_tomb",
+  "description": "A tall corpse in gleaming knight's armour, eyes burning cold, longsword drawn as it rises from the sarcophagus.",
+  "abilities": {
+    "str": 15,
+    "dex": 14,
+    "con": 16,
+    "int": 10,
+    "wis": 13,
+    "cha": 15
+  },
+  "ac": 14,
+  "max_hp": 35,
+  "multiattack": 2,
+  "bound": "Bound to its tomb by the wards.",
+  "skills": {
+    "insight": 1
+  },
+  "id": "crypt_wight",
+  "hp": 35,
+  "home": "wight_tomb"
+}

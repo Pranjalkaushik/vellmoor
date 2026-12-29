@@ -763,7 +763,9 @@ def test_spell_slots_levels_and_rest():
     g, _ = new_game("jadetoad", "wizard")
     p = g.player
     assert p["slots"][:2] == [2, 0] and "mana" not in p
-    g.handle("/learn shield")
+    g.handle("/learn shield")  # a wizard writes it into the spellbook first...
+    assert "shield" in p["spellbook"] and "shield" not in p["spells"]
+    g.handle("/learn shield")  # ...then prepares it
     assert "shield" in p["spells"]
     g.player["location"] = "frogmire"
     g.handle("/look")  # the aggressive giant frog starts a fight
@@ -782,6 +784,54 @@ def test_spell_slots_levels_and_rest():
     g.handle("/cast magic missile at 3 frog")
     assert "No level 3 spell slot" in texts(g.out)
     assert engine.kill_xp({"max_hp": 135}) == 1800 and engine.kill_xp({"max_hp": 5}) == 10
+
+
+def test_spell_learning_follows_5e():
+    def walk(g):  # one step along any road: travelling ends the after-rest window
+        here = g.player["location"]
+        g.move("player", next(c for c in g.world["connections"][here] if c != "frogmire"))  # not into the giant frog
+
+    # prepared caster: changes only after a long rest, until they travel or fight
+    g, _ = new_game("jadetoad", "cleric")
+    p = g.player
+    assert p["prep_open"]
+    g.handle("/learn bless")
+    assert "bless" in p["spells"]
+    walk(g)
+    g.handle("/forget bless")
+    g.handle("/learn healing word")
+    assert "bless" in p["spells"] and "healing_word" not in p["spells"]
+    g.handle("/forget sacred flame")  # cantrips never swap
+    assert "sacred_flame" in p["spells"]
+    g.handle("/rest long")
+    g.handle("/forget bless")
+    assert "bless" not in p["spells"]
+
+    # known caster: one swap per level-up
+    g, _ = new_game("jadetoad", "sorcerer")
+    p = g.player
+    g.handle("/forget thunderwave")
+    assert "thunderwave" in p["spells"]
+    g.gain_xp(300)
+    g.handle("/forget thunderwave")
+    assert "thunderwave" not in p["spells"] and p["swaps"] == 0
+    g.handle("/learn magic missile")
+    g.handle("/forget magic missile")
+    assert "magic_missile" in p["spells"]
+
+    # wizard: 6 spells in the book at level 1, +2 a level, scrolls copied for gold and time
+    g, _ = new_game("jadetoad", "wizard")
+    p = g.player
+    assert p["spellbook"] == ["magic_missile"] and p["book_picks"] == 5
+    g.gain_xp(300)
+    assert p["book_picks"] == 7
+    g.items["scroll_shield"] = {"name": "Spell Scroll of Shield", "short": "SSSH", "type": "scroll", "spell": "shield", "magic": True, "value": 50}
+    g.add_item(p, "scroll_shield")
+    g.add_item(p, "gold", 50 - g.gold(p))
+    clock = g.state["clock"]
+    g.handle("/copy spell scroll of shield")
+    assert "shield" in p["spellbook"] and g.gold(p) == 0 and g.state["clock"] == clock + 120
+    assert not any(e["id"] == "scroll_shield" for e in p["inventory"])
 
 
 def test_conditions_and_concentration():
@@ -1073,7 +1123,8 @@ def test_relationships_ripple_to_friends_and_foes():
     g.hurt("chief_gulpmaw", 999)
     assert g.chars["nessa"]["attitude"] > nessa and g.chars["elder_fennick"]["attitude"] > fennick  # his foes warm to you
     assert g.chars["mire_warrior"]["attitude"] < warrior  # his own people don't
-    assert "Word spreads about Chief Gulpmaw" in texts(g.out)
+    assert "Word spreads" not in texts(g.out)  # silent: nessa remembers why, and can say so if asked
+    assert any("Chief Gulpmaw" in m and "better" in m for m in g.read_memories("nessa", "characters", "player"))
     g.save()
     g2 = engine.Game(d)
     assert g2.chars["nessa"]["attitude"] == g.chars["nessa"]["attitude"]
@@ -1102,6 +1153,23 @@ def test_sell_needs_goodwill_and_agreement():
     g.handle("no")
     b["attitude"] = -10
     assert "won't trade with you" in texts(g.handle("/sell longsword to brannoc"))
+
+
+def test_spells_and_item_magic_have_codes():
+    import vellmoor
+    g, _ = new_game("jadetoad", "wizard")
+    fb, mm, shield = (g.short("magic", s) for s in ("fire_bolt", "magic_missile", "shield"))
+    assert g.cite("You hurl a Fire Bolt at it.") == f"You hurl a Fire Bolt <{fb}> at it."
+    assert g.cite("Light spills in.") == "Light spills in."  # a one-word spell name opening a sentence is just a word
+    assert f"<{shield}>" in g.cite("You cast Shield.") and "<" not in g.cite("You raise your Shield.")
+    assert g.find_spell(f"<{mm}> frog", g.player["spells"]) == ("magic_missile", "frog")
+    assert vellmoor.complete("/cast <Fire B", game=g)[0] == f"/cast <{fb}> "
+    # item magic: an enchantment you've felt completes; a curse you haven't stays hidden
+    rot = g.short("magic", "fx:mummy_rot")
+    assert not any(c == rot for c, _ in g.candidates("<"))
+    g.player["felt_effects"] = ["cursed_ring:mummy_rot"]
+    assert any(c == rot for c, _ in g.candidates("<"))
+    assert f"<{fb}> = cantrip" in g.facts(f"teach me <{fb}>") and "does NOT exist" in g.facts("teach me <ZZZZ>")
 
 
 def test_typed_codes_work_as_names():

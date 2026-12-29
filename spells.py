@@ -88,9 +88,22 @@ class Spellcasting:
 
     def learnable(self, p=None):
         p = p or self.player
-        top = self.max_spell_level(p)
+        top, book = self.max_spell_level(p), p.get("spellbook")  # a wizard prepares levelled spells only from their book
         return [s for s, sp in self.spells.items() if p["class_id"] in sp["classes"] and sp["level"] <= top
-                and (sp["level"] or self.caps(p)[0])]
+                and (sp["level"] or self.caps(p)[0]) and (not sp["level"] or book is None or s in book)]
+
+    def spell_rules(self):
+        """5e spell learning state (also brings older saves up to date):
+        prep_open - prepared casters may change prepared spells (after a long rest, until they travel or fight);
+        swaps     - known casters may replace one known spell (granted at each level-up);
+        spellbook / book_picks - a wizard's book and the free spells still to write in (6 at level 1, +2 a level)."""
+        p = self.player
+        if "prep_open" in p:
+            return
+        p["prep_open"], p["swaps"] = True, 0
+        if p["class_id"] == "wizard":
+            p["spellbook"] = [s for s in p["spells"] if self.spells[s]["level"]]
+            p["book_picks"] = max(0, 6 - len(p["spellbook"])) + 2 * (p["level"] - 1)
 
     def migrate_player(self):
         """Saves from before spell slots: mana -> slots, add XP/effects."""
@@ -111,10 +124,17 @@ class Spellcasting:
         while p["level"] < 20 and p["xp"] >= XP_LEVELS[p["level"]]:
             self.level_up()
 
+    def swings(self, p=None):
+        """Weapon attacks per /attack from class and level (Extra Attack)."""
+        p = p or self.player
+        lv = p["level"]
+        return 1 + max(self.prog(p)["extra_attacks"][lv - 1], int(p["class_id"] in MARTIAL_EXTRA and lv >= 5))
+
     def level_up(self):
+        """Raise a level and tell the player, in the game log, everything it unlocked."""
         p, c = self.player, self.seed["classes"][self.player["class_id"]]
-        old = self.max_slots()
-        old_caps = self.caps()
+        old, old_caps, old_top, old_prof, old_swings = self.max_slots(), self.caps(), self.max_spell_level(), p["proficiency"], self.swings()
+        old_pool = set(self.learnable())
         p["level"] += 1
         gain = max(1, c["hit_die"] // 2 + 1 + mod(p["abilities"]["con"]))
         p["max_hp"] += gain
@@ -123,12 +143,37 @@ class Spellcasting:
         p["proficiency"] = self.prog()["prof"][p["level"] - 1]
         new = self.max_slots()
         p["slots"] = [min(n, s + max(0, n - o)) for s, o, n in zip(p["slots"], old, new)]
-        caps = self.caps()
-        self.say(f"*** LEVEL UP! You are now a level {p['level']} {p['class']}. +{gain} max HP, proficiency +{p['proficiency']}. ***", "good")
-        if new != old:
-            self.say("  Spell slots: " + self.slot_text(), "good")
-        if caps != old_caps:
-            self.say(f"  You may know {caps[0]} cantrips and {caps[1]} spells. /spells all to see them, /learn <spell>.", "good")
+        caps, top = self.caps(), self.max_spell_level()
+        say = lambda t: self.say("  + " + t, "good")
+        self.say(f"*** LEVEL UP! You are now a level {p['level']} {p['class']}. ***  Unlocked:", "good")
+        say(f"Max HP +{gain} (now {p['max_hp']}), and +1 hit die for short rests ({p['hit_dice']}).")
+        if p["proficiency"] != old_prof:
+            say(f"Proficiency bonus +{p['proficiency']}: better attacks, skill checks, saves and spell DCs.")
+        if self.swings() > old_swings:
+            say(f"Extra Attack: each /attack now strikes {self.swings()} times.")
+        if top > old_top:
+            fresh = sorted(self.spells[s]["name"] for s in self.learnable() if self.spells[s]["level"] == top) if p["class_id"] != "wizard" else []
+            say(f"Level {top} spells: you can now cast them" + (f" - {len(fresh)} new on your list, e.g. {', '.join(fresh[:4])}." if fresh else "."))
+        if new != old and any(n < o for o, n in zip(old, new)):  # warlock pact slots all move up a level
+            say(f"Pact Magic: your spell slots are now level {top} ({self.slot_text()}); a short rest refills them.")
+        elif new != old:
+            more = ", ".join(f"+{n - o} level {i + 1}" for i, (o, n) in enumerate(zip(old, new)) if n > o)
+            say(f"Spell slots: {more} (now {self.slot_text()}).")
+        if caps[0] > old_caps[0]:
+            say(f"Cantrips: you may know {caps[0]} (+{caps[0] - old_caps[0]}): /learn <cantrip>.")
+        if caps[1] > old_caps[1]:
+            say(f"Spells: you may {'prepare' if p['class_id'] in PREPARED else 'know'} {caps[1]} (+{caps[1] - old_caps[1]}): /learn <spell>"
+                + (" after a long rest." if p["class_id"] in PREPARED else "."))
+        if self.prog()["known"] and top and any(self.spells[s]["level"] for s in p["spells"]):  # nothing to swap yet otherwise
+            p["swaps"] = 1  # unused swaps don't carry over: 5e lets you replace one spell "when you gain a level"
+            say("Swap one known spell: /forget it, then /learn another (this level only).")
+        if p["class_id"] == "wizard":
+            p["book_picks"] = p.get("book_picks", 0) + 2
+            say(f"Two new spells for your spellbook ({p['book_picks']} free): /spells all, then /learn <spell>.")
+        elif top and set(self.learnable()) - old_pool and top == old_top:
+            say(f"New spells on your list: {', '.join(sorted(self.spells[s]['name'] for s in set(self.learnable()) - old_pool)[:4])}.")
+        if p["level"] < 20:
+            self.say(f"  Next level at {XP_LEVELS[p['level']]} XP.", "dim")
 
     def slot_text(self):
         p, mx = self.player, self.max_slots()
@@ -427,6 +472,9 @@ class Spellcasting:
 
     # ---------- spell resolution ----------
     def find_spell(self, text, ids):
+        m = re.match(r"\s*<([A-Z][A-Z0-9]{1,4})>\s*", text)  # a typed code: /cast <FB> (OH)
+        if m and self.codes()["<"].get(m.group(1)) in ids:
+            return self.codes()["<"][m.group(1)], text[m.end():].strip()
         t = norm(text)
         best = None
         for s in ids:
@@ -475,24 +523,76 @@ class Spellcasting:
             return
         cn, ln = self.caps()
         known = sorted(p["spells"], key=lambda s: (self.spells[s]["level"], s))
-        lines = [(f"Slots: {self.slot_text()}   Cantrips {sum(1 for s in known if not self.spells[s]['level'])}/{cn}   "
-                  f"Spells {sum(1 for s in known if self.spells[s]['level'])}/{ln}", "good")]
+        lines = []
         if p.get("conc"):
-            lines.append((f"Concentrating on {self.spells[p['conc']['spell']]['name']}", "combat"))
-        lines += [(f"  {'C' if not self.spells[s]['level'] else self.spells[s]['level']}  {self.spells[s]['name']:<28} {self.spells[s].get('short', '')}", "sys")
-                  for s in known]
+            lines.append((f"Concentrating on {self.spells[p['conc']['spell']]['name']} (casting another concentration spell ends it)", "combat"))
+
+        def row(sid):
+            sp = self.spells[sid]
+            ct = sp["casting_time"] if isinstance(sp["casting_time"], str) else f"{sp['casting_time']} min"
+            ct = {"bonus": "bonus action"}.get(ct, ct)
+            how = f"{ct}, {sp['range']} ft" if sp["range"] else f"{ct}, self"
+            return f"  {sp['name']:<26} {how + (', conc.' if sp.get('concentration') else ''):<26} {sp.get('short', '')}"
+        cants, lvl = [s for s in known if not self.spells[s]["level"]], [s for s in known if self.spells[s]["level"]]
+        lines += [("", "sys")] * bool(lines) + [(f"Cantrips - free, cast as often as you like   ({len(cants)} of {cn} known)", "good")]
+        lines += [(row(s), "sys") for s in cants] or [("  none", "dim")]
+        lines += [("", "sys"), (f"Spells - each cast uses a slot of its level or higher   ({len(lvl)} of {ln} known)", "good")]
+        for lv in sorted({self.spells[s]["level"] for s in lvl}):
+            lines.append((f" Level {lv}", "sys"))
+            lines += [(row(s), "sys") for s in lvl if self.spells[s]["level"] == lv]
+        if not lvl:
+            lines.append(("  none", "dim"))
+        ex = self.spells[known[0]]["name"].lower() if known else "<spell>"
+        lines += [("", "sys"), (f"Cast: /cast <spell> <target>, e.g. /cast {ex}    Details: /spells <name>", "dim")]
+        # what this class may change, and when (5e)
+        cid = p["class_id"]
+        if cid == "wizard":
+            lines.append((f"Spellbook: {len(p['spellbook'])} spells, {p.get('book_picks', 0)} free to write in (2 more each level; "
+                          "/copy <scroll> adds more for 2 h and 50 gp per level)", "sys"))
+        if cid in PREPARED:
+            lines.append(("You may change prepared spells now (/learn, /forget) - until you travel or fight." if p.get("prep_open")
+                          else "Prepared spells change after a long rest (/rest long).", "combat" if p.get("prep_open") else "sys"))
+        elif self.prog()["known"]:
+            lines.append((f"You may replace {p.get('swaps', 0)} known spell now (/forget, then /learn)." if p.get("swaps")
+                          else "You can replace one known spell each time you gain a level.", "sys"))
+        lines.append(("Cantrips can't be swapped once learned.", "dim"))
+        if not a:
+            lines.append(("Learn new ones: /spells all (or /spells <level>)", "dim"))
         if a:
             lv = int(a) if a.isdigit() else None
-            pool = [s for s in self.learnable() if s not in known and (lv is None or self.spells[s]["level"] == lv)]
-            lines += [("", "sys"), (f"Can learn ({len(pool)}): /learn <spell>, /spells <name> for details", "good")]
-            lines += [(f"  {'C' if not self.spells[s]['level'] else self.spells[s]['level']}  {self.spells[s]['name']:<28} {self.spells[s].get('short', '')}", "dim")
-                      for s in sorted(pool, key=lambda s: (self.spells[s]["level"], s))]
-        else:
-            lines.append(("/spells all (or /spells <level>) lists what you can learn.", "dim"))
+            want = lambda s: lv is None or self.spells[s]["level"] == lv
+
+            def group(title, pool):
+                nonlocal lines
+                lines += [("", "sys"), (title, "good")]
+                for l in sorted({self.spells[s]["level"] for s in pool}):
+                    lines.append((" Cantrips" if not l else f" Level {l}", "sys"))
+                    lines += [(row(s), "dim") for s in sorted(pool) if self.spells[s]["level"] == l]
+            pool = [s for s in self.learnable() if s not in known and want(s)]
+            verb = "learn (cantrips) or prepare" if cid in PREPARED else "learn"
+            group(f"Can {verb} ({len(pool)}): /learn <spell>, /spells <name> for details", pool)
+            if cid == "wizard":
+                top = self.max_spell_level()
+                new = [s for s, sp in self.spells.items() if "wizard" in sp["classes"] and 0 < sp["level"] <= top
+                       and s not in p["spellbook"] and want(s)]
+                group(f"Can write into your spellbook ({p.get('book_picks', 0)} free): /learn <spell>", new)
         self.overlay = {"kind": "window", "title": "Spells", "lines": lines}
 
     def cmd_learn(self, arg):
         p = self.player
+        if p["class_id"] == "wizard":  # a wizard first writes a new spell into the spellbook
+            top = self.max_spell_level()
+            new, _ = self.find_spell(arg, [s for s, sp in self.spells.items() if "wizard" in sp["classes"] and 0 < sp["level"] <= top
+                                           and s not in p["spellbook"]])
+            if new and new not in self.learnable():
+                if p.get("book_picks", 0) <= 0:
+                    self.say("No free spells left for your spellbook: you gain 2 each level, or /copy a spell scroll into it.", "err")
+                    return
+                p["spellbook"].append(new)
+                p["book_picks"] -= 1
+                self.say(f"You write {self.spells[new]['name']} into your spellbook ({p['book_picks']} free left). "
+                         "/learn it again to prepare it.", "good")
+                return
         sid, _ = self.find_spell(arg, self.learnable())
         if not sid:
             self.say("You can't learn that (not on your class list, or too high level). /spells all", "err")
@@ -502,6 +602,9 @@ class Spellcasting:
             return
         cn, ln = self.caps()
         lv = self.spells[sid]["level"]
+        if lv and p["class_id"] in PREPARED and not p.get("prep_open"):
+            self.say("You change your prepared spells after a long rest (/rest long), before you travel or fight.", "err")
+            return
         have = sum(1 for s in p["spells"] if bool(self.spells[s]["level"]) == bool(lv))
         if have >= (ln if lv else cn):
             self.say(f"You already know as many {'spells' if lv else 'cantrips'} as you can ({have}). /forget one first.", "err")
@@ -515,8 +618,50 @@ class Spellcasting:
         if not sid:
             self.say("You don't know that spell.", "err")
             return
-        p["spells"].remove(sid)  # shortcut: 5e limits swaps to level-ups (known casters) or long rests (prepared); we allow any time out of combat
-        self.say(f"You put {self.spells[sid]['name']} out of mind.", "sys")
+        if not self.spells[sid]["level"]:
+            self.say("A cantrip, once learned, stays with you: it can't be swapped.", "err")
+            return
+        if p["class_id"] in PREPARED:
+            if not p.get("prep_open"):
+                self.say("You change your prepared spells after a long rest (/rest long), before you travel or fight.", "err")
+                return
+        elif p.get("swaps", 0) <= 0:
+            self.say("You can replace a known spell only when you gain a level (one per level).", "err")
+            return
+        else:
+            p["swaps"] -= 1
+        p["spells"].remove(sid)
+        self.say(f"You {'unprepare' if p['class_id'] in PREPARED else 'put out of mind'} {self.spells[sid]['name']}"
+                 + (" (it stays in your spellbook)." if p["class_id"] == "wizard" else "."), "sys")
+
+    def cmd_copy(self, arg):
+        """Wizard: copy a spell scroll into the spellbook - 2 hours and 50 gp per spell level; the scroll is used up."""
+        p = self.player
+        if p["class_id"] != "wizard":
+            self.say("Only wizards keep a spellbook to copy spells into.", "err")
+            return
+        iid = next((x["id"] for x in p["inventory"] if self.items[x["id"]].get("type") == "scroll"
+                    and norm(arg) in (norm(self.items[x["id"]]["name"]), norm(self.items[x["id"]].get("short", "")), norm(x["id"]))), None)
+        if not iid:
+            self.say("Copy which spell scroll? (/copy <scroll>)", "err")
+            return
+        sid = self.items[iid]["spell"]
+        sp = self.spells[sid]
+        if "wizard" not in sp["classes"]:
+            self.say(f"{sp['name']} is not a wizard spell: it can't go in your book.", "err")
+        elif sp["level"] == 0 or sp["level"] > self.max_spell_level():
+            self.say(f"You can only copy spells of a level you can cast (up to {self.max_spell_level()}).", "err")
+        elif sid in p["spellbook"]:
+            self.say(f"{sp['name']} is already in your spellbook.", "err")
+        elif self.gold(p) < 50 * sp["level"]:
+            self.say(f"Copying {sp['name']} needs {50 * sp['level']} gp of rare inks; you have {self.gold(p)}.", "err")
+        else:
+            self.remove_item(p, "gold", 50 * sp["level"])
+            self.remove_item(p, iid)
+            p["spellbook"].append(sid)
+            self.state["clock"] += 120 * sp["level"]
+            self.say(f"You spend {2 * sp['level']} hours and {50 * sp['level']} gp copying {sp['name']} into your spellbook; "
+                     f"the scroll is used up. It is now {self.clock_str()}.", "good")
 
     def cmd_cast(self, arg):
         p = self.player

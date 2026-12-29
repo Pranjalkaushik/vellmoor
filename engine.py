@@ -18,7 +18,7 @@ from dice import d20, double_dice, roll
 from enchant import BERSERK_OK, ItemEffects
 from refs import References
 import voice
-from spells import MARTIAL_EXTRA, XP_LEVELS, Spellcasting, kill_xp
+from spells import PREPARED, XP_LEVELS, Spellcasting, kill_xp
 
 HERE = Path(__file__).parent
 SEED = HERE / "data" / "seed.json"
@@ -292,7 +292,9 @@ HELP = [
     ("/attack [target]", "weapon attack (starts combat); no name = the focused opponent"),
     ("/focus [name]", "switch the portrait to another opponent (no name = next one)"), ("/cast <spell> [at N] [target]", "cast a spell (at N = higher slot; 'ritual' = no slot, +10 min)"),
     ("/spells [all|N|name]", "your spells and slots; 'all' = what you can learn; a name = full description"),
-    ("/learn <spell>", "learn/prepare a spell from your class list"), ("/forget <spell>", "drop a known spell"),
+    ("/learn <spell>", "learn a spell (known casters, as you level) or prepare one (after a long rest); wizards write it in their book first"),
+    ("/forget <spell>", "replace a known spell (once per level-up) or unprepare one (after a long rest); never cantrips"),
+    ("/copy <scroll>", "wizard: copy a spell scroll into your spellbook (2 h and 50 gp per spell level)"),
     ("/approach <target> [ft]", "combat: move toward a target"), ("/retreat [ft]", "combat: move away from enemies"),
     ("/dash", "combat: double movement (action)"), ("/disengage", "combat: no opportunity attacks (action)"),
     ("/dodge", "combat: attacks against you have disadvantage (ends turn)"), ("/end", "combat: end your turn"),
@@ -352,6 +354,7 @@ class Game(Spellcasting, ItemEffects, References):
                         self.add_item(ch, e["id"], e.get("qty", 1) - have)
                 ch["shop_stocked"] = True
         self.migrate_player()
+        self.spell_rules()
         self.sync_world()
 
     # ---------- persistence ----------
@@ -407,6 +410,8 @@ class Game(Spellcasting, ItemEffects, References):
         if to not in self.world.get("connections", {}).get(here, []):
             raise ValueError(f"{self.chars[cid]['name']} can't go from {here} to {to}: not connected.")
         self.chars[cid]["location"] = to
+        if cid == "player":
+            self.player["prep_open"] = False  # 5e: prepared spells are chosen at the end of a long rest, not on the road
         self.locs[here]["characters"] = [c for c in self.locs[here].get("characters", []) if c != cid]
         self.locs[to].setdefault("characters", []).append(cid)
         name = self.player["name"] if cid == "player" else self.chars[cid]["name"]
@@ -638,8 +643,8 @@ class Game(Spellcasting, ItemEffects, References):
 
     def ripple(self, cid, delta, what):
         """The player changed how `cid` feels (delta). NPCs tied to cid shift too: friends the same way, foes the other way,
-        scaled by how strongly they feel about cid (half strength at most)."""
-        moved = []
+        scaled by how strongly they feel about cid (half strength at most). Silent: each remembers what they heard, so
+        they can explain the change in conversation when it comes up."""
         for oid, ties in self.rel["npcs"].items():
             r = ties.get(cid)
             o = self.chars.get(oid)
@@ -649,10 +654,8 @@ class Game(Spellcasting, ItemEffects, References):
             if d:
                 o["attitude"] = max(-100, min(100, o["attitude"] + d))
                 self.add_memory(oid, "characters", "player",
-                                f"I heard {self.player['name']} {what} {self.chars[cid]['name']}, who is {'dear to' if r > 0 else 'no friend of'} me.")
-                moved.append(f"{o['name']} {'warmer' if d > 0 else 'colder'}")
-        if moved:
-            self.say(self.cite(f"(Word spreads about {self.chars[cid]['name']}: {', '.join(moved)} toward you.)"), "dim")
+                                f"I heard {self.player['name']} {what} {self.chars[cid]['name']}, who is {'dear to' if r > 0 else 'no friend of'} me,"
+                                f" and I think {'better' if d > 0 else 'worse'} of them for it.")
 
     def add_memory(self, cid, cat, key, text):
         if cid not in self.chars:
@@ -832,7 +835,30 @@ class Game(Spellcasting, ItemEffects, References):
                 "inventory": [(self.item_name(e["id"]), e["qty"], self.token("items", e["id"])) for e in p["inventory"]],
                 "prompts": self.state.get("prompts", []),
                 "talking": self.chars[self.talking]["name"] if self.talking else None,
-                "combat": self.combat_line(), "mission": sc.get("title", ""), "completed": self.state.get("completed")}
+                "combat": self.combat_line(), "mission": sc.get("title", ""), "completed": self.state.get("completed"),
+                "effects": self.active_effects(), "period": self.day_period(),
+                "teams": ([p["name"]] + [self.chars[c]["name"] for c in self.combat.get("allies", []) if self.chars[c]["alive"]],
+                          [self.chars[c]["name"] for c in self.foes()]) if self.combat else None}
+
+    def active_effects(self):
+        """What is on the player right now, for the effects panel: spells and conditions, concentration, and the
+        magic of items they've felt (curses show only once they've bitten)."""
+        p, out = self.player, []
+        for e in p.get("effects", []):
+            out.append(e["name"] + (f" ({e['condition']})" if e.get("condition") else "")
+                       + (f" - {e['rounds']} rds" if e.get("rounds", 0) > 1 else ""))
+        if p.get("conc"):
+            out.append(f"Concentrating: {self.spells[p['conc']['spell']]['name']}")
+        felt = set(p.get("felt_effects", []))
+        for m in self.item_mods(p):
+            if f"{m['item']}:{m['id']}" in felt:
+                out.append(f"{m['name']} ({self.item_name(m['item'])})" + (" CURSE" if m["kind"] == "curse" else ""))
+        return out
+
+    def day_period(self):
+        h = self.state.get("clock", 0) % 1440 // 60
+        return next(n for end, n in ((5, "Night"), (7, "Dawn"), (12, "Morning"), (14, "Midday"), (18, "Afternoon"),
+                                     (21, "Evening"), (24, "Night")) if h < end)
 
     # ---------- command dispatch ----------
     def handle(self, line):
@@ -1671,6 +1697,9 @@ Nobody moves, fights or hands anything over."""
         p["hit_dice"] = min(p["level"], p.get("hit_dice", 0) + max(1, p["level"] // 2))
         self.state["clock"] += 480
         self.say(f"You take a long rest. HP and spell slots restored. It is now {self.clock_str()}.", "good")
+        if p["class_id"] in PREPARED:
+            p["prep_open"] = True
+            self.say("You may change your prepared spells (/learn, /forget) before you travel or fight.", "good")
 
     def cmd_roll(self, arg):
         try:
@@ -1971,8 +2000,9 @@ LYING HERE: {', '.join(f"{tok('items', e['id'])} {self.item_name(e['id'])}" for 
 {self.facts(text, cid)}
 {self.code_lists()}
 RULES:
-- REFERENCES: every place, character and object has a shorthand code. Write the code right after each name in your speech:
-  (CODE) characters, [CODE] places, {{CODE}} objects - e.g. "Ask Lem (LEM) at the Saltmere Docks [SD] for a Potion of Healing {{PH}}".
+- REFERENCES: every place, character, object, spell and item magic has a shorthand code. Write the code right after each name:
+  (CODE) characters, [CODE] places, {{CODE}} objects, <CODE> spells, enchantments and curses - e.g. "Ask Lem (LEM) at the Saltmere
+  Docks [SD] for a Potion of Healing {{PH}}, or cast Cure Wounds <CW>".
   Use only codes listed in this prompt; never invent a place, person or object. In the structured fields use bare codes.
 - Reply with 1-4 sentences of in-character speech; brief actions in *asterisks*. Never speak or act for the player.
 {LOCAL_RULE if c.get('generic') else ''}
@@ -2001,6 +2031,9 @@ PERSUASION THIS TURN (decided by the game's rules - obey it): {self.persuasion_t
         chars = ", ".join(f"({self.short('chars', k)}) {v['name']}" for k, v in self.chars.items() if k != "player")
         places = ", ".join(f"[{self.short('locs', k)}] {v['name']}" for k, v in self.locs.items())
         out = [f"CHARACTERS: {chars}", f"PLACES: {places}"]
+        mine = [s for s in self.player.get("spells", []) if s in self.spells]
+        if mine:
+            out.append("THE PLAYER'S SPELLS: " + ", ".join(f"{self.token('magic', s)} {self.spells[s]['name']}" for s in mine))
         if items:
             out.append("OBJECTS: " + ", ".join("{" + self.short("items", k) + "} " + self.item_name(k) for k in self.items))
         return "\n".join(out)
@@ -2261,6 +2294,7 @@ PERSUASION THIS TURN (decided by the game's rules - obey it): {self.persuasion_t
         return f"COMBAT r{self.combat['round']} [{who}, move left {self.combat['move']}ft] " + " | ".join(parts)
 
     def start_combat(self, ids, dist=None, by=None):
+        self.player["prep_open"] = False  # a fight ends the after-rest window for changing prepared spells
         allies = [c for c in self.here(True) if self.chars[c].get("following") and self.chars[c]["attacks"] and c not in ids]
         joiners = [c for c in self.here(True) if self.chars[c]["attitude"] <= -30 and self.chars[c]["attacks"] and c not in allies]
         ids = list(dict.fromkeys(list(ids) + joiners))
@@ -2563,9 +2597,8 @@ PERSUASION THIS TURN (decided by the game's rules - obey it): {self.persuasion_t
         if d > a["long"]:
             self.say(f"{self.chars[cid]['name']} is {d} ft away - out of range ({a['range']} ft). /approach first.", "err")
             return
-        p, lv = self.player, self.player["level"]
-        swings = 1 + max(self.prog()["extra_attacks"][lv - 1], int(p["class_id"] in MARTIAL_EXTRA and lv >= 5)) \
-            + len(self.buffs(p, "haste")) + sum(self.buffs(p, "extra_attack"))
+        p = self.player
+        swings = self.swings() + len(self.buffs(p, "haste")) + sum(self.buffs(p, "extra_attack"))
         for _ in range(swings):
             if not self.combat or not self.chars[cid]["alive"]:
                 break

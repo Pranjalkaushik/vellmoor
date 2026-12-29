@@ -2,7 +2,7 @@
 and Claude Code (`claude -p`, wrapped as a LangChain chat model).
 structured() gives the model the conversation memory as LangChain messages plus a Pydantic output schema, and returns a
 validated dict - so the game parses fields, never free text. References to places, characters and objects are always
-shorthand codes: [SD] place, (SAB) character, {PH} object."""
+shorthand codes: [SD] place, (SAB) character, {PH} object, <FB> spell or item magic."""
 import subprocess
 import tempfile
 from typing import Any, Optional
@@ -64,7 +64,7 @@ class Trade(BaseModel):
 class NpcReply(BaseModel):
     narration: str = Field("", description="third-person line for the narrator; only for events, else empty")
     speech: str = Field(description="1-4 sentences of in-character speech, brief actions in *asterisks*; put the shorthand "
-                                    "token right after every name: (SAB) characters, [SD] places, {PH} objects")
+                                    "token right after every name: (SAB) characters, [SD] places, {PH} objects, <FB> spells and item magic")
     refs: Refs = Field(default_factory=Refs)
     attitude: int = Field(0, ge=-10, le=10, description="how this exchange changed your feelings toward the player")
     remember: str = Field("", description="one short first-person sentence you will remember about this exchange")
@@ -85,7 +85,7 @@ class NpcReply(BaseModel):
 
 
 class Narration(BaseModel):
-    text: str = Field(description="2-3 vivid sentences; shorthand token right after every name: (SAB) [SD] {PH}")
+    text: str = Field(description="2-3 vivid sentences; shorthand token right after every name: (SAB) [SD] {PH} <FB>")
     refs: Refs = Field(default_factory=Refs)
 
 

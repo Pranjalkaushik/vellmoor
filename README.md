@@ -9,12 +9,25 @@ fully offline.
 
 ## Install
 
-Needs Linux (x86-64), Python 3.10+ and a 256-colour terminal at least 90x34.
+Needs Linux (x86-64), Python 3.10+ and a 256-colour terminal at least 90x34 (smaller screens, down to 60x20, get a
+compact layout).
 
 ```
 sudo apt install pipx
 pipx ensurepath          # then open a new terminal
 pipx install git+https://github.com/Pranjalkaushik/vellmoor.git
+```
+
+### Android (Termux)
+
+Play in landscape with a small font (pinch to zoom out) so the screen is at least 60x20. Building `didder` is optional:
+without it the game runs but shows no pictures.
+
+```
+pkg install python git golang
+go install github.com/makew0rld/didder@latest   # pictures
+echo 'export PATH=$PATH:~/go/bin' >> ~/.bashrc   # then open a new session
+pip install git+https://github.com/Pranjalkaushik/vellmoor.git
 ```
 
 ## Run

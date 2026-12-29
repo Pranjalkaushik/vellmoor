@@ -1,0 +1,87 @@
+{
+  "level": 7,
+  "speed": 30,
+  "inventory": [
+    {
+      "id": "quarterstaff",
+      "qty": 1
+    }
+  ],
+  "attacks": [
+    {
+      "name": "Quarterstaff",
+      "to_hit": 2,
+      "damage": "1d6-1",
+      "range": 5,
+      "long": 5
+    },
+    {
+      "name": "Fire Bolt",
+      "to_hit": 6,
+      "damage": "2d10",
+      "range": 120,
+      "long": 120
+    }
+  ],
+  "equipped": {
+    "main_hand": null,
+    "off_hand": null,
+    "armor": null,
+    "belt": []
+  },
+  "attitude": -20,
+  "talkable": true,
+  "aggressive": false,
+  "alive": true,
+  "greeting": "Hm? Hm! Don't touch the dice. Are you undead? You look undead. Help me dig.",
+  "hostile_line": "Moxon! Dinner!",
+  "fixed": {
+    "temperament": "insane; flips between obsessed, homicidal, rude, lucid, desperate and delighted",
+    "values": {
+      "volatility": 10,
+      "power": 4,
+      "courage": 5,
+      "greed": 6,
+      "honesty": 3,
+      "loyalty": 1,
+      "trust": 2
+    },
+    "ideal": "Everything is an experiment.",
+    "bond": "Her machines, her dice, and Moxon.",
+    "flaw": "Sociopathic and self-destructive; cannot truly ally with anyone.",
+    "speech": "Chattering, jumping topics, talks to severed heads as if they were alive.",
+    "secrets": [
+      "She designed Cube 1717. Dreams from the book of patterns, gifted by Earl Andromalius, drove the experiments that turned a quadrone into the Archquadrone and began the pixelating curse.",
+      "She alone (with Vargo) knows the whole story. Only she knows of the secret library behind the main one.",
+      "The severed hobgoblin hand opens the cube's doors."
+    ],
+    "type": "mystic",
+    "combat_class": "sorcerer",
+    "level": 7
+  },
+  "name": "Avnas",
+  "kind": "npc",
+  "race": "Derro",
+  "class": "Derro Savant",
+  "location": "avnas_lair",
+  "description": "A scrawny, deformed dwarf with huge white eyes and tangled grey hair, a pixelated severed hand on a chain round her neck, cubes growing on her chin.",
+  "abilities": {
+    "str": 9,
+    "dex": 14,
+    "con": 12,
+    "int": 11,
+    "wis": 5,
+    "cha": 16
+  },
+  "ac": 12,
+  "max_hp": 37,
+  "short": "AVN",
+  "skills": {
+    "insight": 0
+  },
+  "id": "avnas",
+  "proficiency": 3,
+  "class_stats": "sorcerer",
+  "hp": 37,
+  "home": "avnas_lair"
+}

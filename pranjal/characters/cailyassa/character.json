@@ -1,0 +1,101 @@
+{
+  "level": 3,
+  "speed": 30,
+  "inventory": [
+    {
+      "id": "shortsword",
+      "qty": 1
+    },
+    {
+      "id": "shortbow",
+      "qty": 1
+    },
+    {
+      "id": "leather_armor",
+      "qty": 1
+    },
+    {
+      "id": "potion_healing",
+      "qty": 1
+    },
+    {
+      "id": "gold",
+      "qty": 8
+    }
+  ],
+  "attacks": [
+    {
+      "name": "Shortsword",
+      "to_hit": 5,
+      "damage": "1d6+3",
+      "range": 5,
+      "long": 5
+    },
+    {
+      "name": "Shortbow",
+      "to_hit": 5,
+      "damage": "1d6+3",
+      "range": 80,
+      "long": 320
+    }
+  ],
+  "equipped": {
+    "main_hand": null,
+    "off_hand": null,
+    "armor": null,
+    "belt": []
+  },
+  "attitude": 0,
+  "talkable": true,
+  "aggressive": false,
+  "alive": true,
+  "greeting": "We have company. Hands where I can see them.",
+  "hostile_line": "I told you. Hands where I can see them.",
+  "fixed": {
+    "temperament": "sharp, short-tempered, practical",
+    "values": {
+      "volatility": 7,
+      "power": 4,
+      "courage": 6,
+      "greed": 6,
+      "honesty": 6,
+      "loyalty": 6,
+      "trust": 3
+    },
+    "ideal": "Get in, get paid, get out alive.",
+    "bond": "Grew up with Orrin, the band's dead cleric.",
+    "flaw": "Snaps first and thinks later.",
+    "speech": "Clipped, sarcastic, quick to point an arrow.",
+    "secrets": [
+      "She wants out of the band after Orrin's death, and would take a fair deal from strangers over Samulkin's schemes."
+    ],
+    "type": "criminal",
+    "combat_class": "rogue",
+    "level": 3
+  },
+  "name": "Cailyassa Forgedawn",
+  "short": "CF",
+  "kind": "npc",
+  "race": "Half-Elf",
+  "class": "Scout (Grave Robber)",
+  "location": "warded_chamber",
+  "description": "A wiry half-elf woman in scuffed leather, bow already strung, dark hair cropped short and a scowl to match.",
+  "abilities": {
+    "str": 11,
+    "dex": 16,
+    "con": 12,
+    "int": 11,
+    "wis": 13,
+    "cha": 11
+  },
+  "ac": 14,
+  "max_hp": 21,
+  "skills": {
+    "insight": 3
+  },
+  "id": "cailyassa",
+  "proficiency": 2,
+  "class_stats": "rogue",
+  "hp": 21,
+  "home": "warded_chamber"
+}

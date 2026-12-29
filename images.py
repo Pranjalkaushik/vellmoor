@@ -3,13 +3,17 @@ onto the exact xterm-256 palette; the UI then draws two pixels per character cel
 bottom = background). Renders are cached in .cache/img/ per image + size; no LLM involved."""
 import hashlib
 import json
+import platform
+import shutil
 import struct
 import subprocess
 import zlib
 from pathlib import Path
 
 HERE = Path(__file__).parent
-DIDDER = HERE / "vendor" / "didder" / "didder"
+DIDDER = HERE / "vendor" / "didder" / "didder"  # bundled build is linux x86-64
+if platform.machine() not in ("x86_64", "AMD64"):  # e.g. Termux on ARM: `go install github.com/makew0rld/didder@latest`
+    DIDDER = shutil.which("didder") or DIDDER
 CACHE = HERE / ".cache" / "img"
 LEVELS = [0, 95, 135, 175, 215, 255]
 XTERM = {**{(LEVELS[r], LEVELS[g], LEVELS[b]): 16 + 36 * r + 6 * g + b for r in range(6) for g in range(6) for b in range(6)},

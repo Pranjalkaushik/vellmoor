@@ -1,0 +1,204 @@
+{
+  "game": "vellmoor-save",
+  "started": true,
+  "scenario": {
+    "id": "jadetoad",
+    "title": "The Jade Toad",
+    "start": "reedwater",
+    "clock": 420,
+    "background": "You are a wandering scout and tracker. Two summers ago you pulled Elder Fennick's son Arlo out of a flood. Last week a heron brought you a blessed reed token and a plea: the Mirefolk have stolen Reedwater's Jade Toad and the marsh is swallowing the village.",
+    "mission": "Take the Jade Toad from the Sunken Shrine in the Frogmire and give it to Elder Fennick in Reedwater.",
+    "items": [
+      {
+        "id": "reed_token",
+        "qty": 1
+      }
+    ],
+    "goal": {
+      "action": "give",
+      "item": "jade_toad",
+      "target": "elder_fennick"
+    },
+    "ending": "Fennick sets the Jade Toad back in its reed shrine. By dawn the water has drawn back down the stilts, and the children of Reedwater are fishing off the planks again. They carve a little wooden scout and set it beside the Toad.",
+    "attitude": {
+      "elder_fennick": 50,
+      "nessa": 10
+    },
+    "player_memories": {
+      "characters": {
+        "elder_fennick": [
+          "Fennick sent me the blessed reed token. Only its bearer can lift the Toad from the witchlight."
+        ],
+        "chief_gulpmaw": [
+          "Fennick's message says the Mirefolk chief Gulpmaw took the Toad."
+        ]
+      },
+      "locations": {
+        "reedwater": [
+          "The last time I was here the water was a foot lower."
+        ]
+      }
+    },
+    "npc_memories": {
+      "elder_fennick": {
+        "characters": {
+          "player": [
+            "The scout who saved my Arlo has come. I gave them the blessed reed - the witchlight will part for them and no other."
+          ]
+        }
+      },
+      "nessa": {
+        "characters": {
+          "player": [
+            "Fennick's precious outsider. Let's see if they can actually fight."
+          ]
+        }
+      }
+    },
+    "portraits": {
+      "skrill": "character-images/monsters/Gemini_Generated_Image_d99f455b66d5af8d.png"
+    }
+  },
+  "clock": 423,
+  "completed": false,
+  "dead": false,
+  "log": [
+    [
+      "== Reedwater ==  (Day 1 07:00)",
+      "good"
+    ],
+    [
+      "Stilt houses linked by plank walks above brown water. Nets dry on poles. The little reed-thatched shrine at the centre stands empty, and the waterline on the stilts is higher than it should be.",
+      "place"
+    ],
+    [
+      "  Marta Reedcutter (Reed-Cutter) - neutral  [local - ask around]",
+      "tag:10"
+    ],
+    [
+      "  Grandfather Pike (Old Net-Mender) - neutral  [local - ask around]",
+      "tag:10"
+    ],
+    [
+      "  Nessa Reed (Hunter) - neutral",
+      "tag:10"
+    ],
+    [
+      "  Elder Fennick (Village Elder) - friendly",
+      "tag:50"
+    ],
+    [
+      "Exits: harrowgate [HS] (6 mi), greymist [GR] (3 mi), frogmire [FRO] (2 mi), docks [SD] (1 mi)",
+      "sys"
+    ],
+    [
+      "== Reedwater ==  (Day 1 07:00)",
+      "good"
+    ],
+    [
+      "Stilt houses linked by plank walks above brown water. Nets dry on poles. The little reed-thatched shrine at the centre stands empty, and the waterline on the stilts is higher than it should be.",
+      "place"
+    ],
+    [
+      "  Marta Reedcutter (Reed-Cutter) - neutral  [local - ask around]",
+      "tag:10"
+    ],
+    [
+      "  Grandfather Pike (Old Net-Mender) - neutral  [local - ask around]",
+      "tag:10"
+    ],
+    [
+      "  Nessa Reed (Hunter) - neutral",
+      "tag:10"
+    ],
+    [
+      "  Elder Fennick (Village Elder) - friendly",
+      "tag:50"
+    ],
+    [
+      "Exits: harrowgate [HS] (6 mi), greymist [GR] (3 mi), frogmire [FRO] (2 mi), docks [SD] (1 mi)",
+      "sys"
+    ],
+    [
+      "Marta Reedcutter: Oh! A visitor - mind the planks, the water's up again. Are you here to help?",
+      "npc:10"
+    ],
+    [
+      "(Type to speak. /bye to stop.)",
+      "dim"
+    ],
+    [
+      "You: \"do i look ugly to you\"",
+      "you"
+    ],
+    [
+      "Marta Reedcutter: Oh, goodness, I wouldn't say that at all, though you certainly look like a half-orc with all those strange bits and bobs in Reedwater [REE]! My two little ones would probably stare, but I'm too busy worrying about the water rising to judge a stranger's face.",
+      "npc:10"
+    ],
+    [
+      "You: \"give me the jade please madam\"",
+      "you"
+    ],
+    [
+      "(Marta Reedcutter (commoner) won't be persuaded: needs relationship +31, you have +10.)",
+      "dim"
+    ],
+    [
+      "Marta Reedcutter: I haven't got any jade, bless you! The Jade Toad was taken from the shrine here in Reedwater [REE], and goodness knows who has it now.",
+      "npc:10"
+    ],
+    [
+      "You: \"madam i have a quest for you\"",
+      "you"
+    ],
+    [
+      "Marta Reedcutter: A quest for me? Oh, goodness, I'm just a simple reed-cutter with two little ones at home, I don't think I'm suited for any grand adventures here in Reedwater [REE]!",
+      "npc:10"
+    ],
+    [
+      "You stop talking to Marta Reedcutter.",
+      "dim"
+    ]
+  ],
+  "npc_clock": 423,
+  "talking": null,
+  "turn": 9,
+  "prompts": [
+    "/look",
+    "/look",
+    "/talk (MR)",
+    "do i look ugly to you",
+    "/quest",
+    "give me the jade please madam",
+    "madam i have a quest for you",
+    "/bye",
+    "/map"
+  ],
+  "convo_clock": 423,
+  "convos": [
+    {
+      "a": "cailyassa",
+      "b": "gromlik",
+      "loc": "warded_chamber",
+      "topic": "whatever is on their minds",
+      "open": false,
+      "until": 444,
+      "said": []
+    }
+  ],
+  "fx_clock": 423,
+  "discussed": {
+    "chars": [],
+    "locs": [
+      "reedwater"
+    ],
+    "items": [
+      "jade_toad"
+    ]
+  },
+  "told": {
+    "marta_reedcutter": [
+      "jade_toad"
+    ]
+  }
+}

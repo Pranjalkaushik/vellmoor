@@ -1,23 +1,40 @@
 """Shorthand references: every place, character and object has a fixed code (seed "short"). Text cites them right after a
-name, Wikipedia-style: (SAB) character, [SD] place, {PH} object. The LLM gets the facts behind every code the player uses
+name, Wikipedia-style: (SAB) character, [SD] place, {PH} object, <FB> spell or item magic (enchantment, curse). The LLM gets the facts behind every code the player uses
 (from the live world, never invented) and must answer with codes, which the game validates.
 Mixed into engine.Game."""
 import re
 
-TOKEN = re.compile(r"([(\[{])([A-Z][A-Z0-9]{1,4})([)\]}])")
-KIND = {"(": "chars", "[": "locs", "{": "items"}
-OPEN = {"chars": "(", "locs": "[", "items": "{"}
-CLOSE = {"(": ")", "[": "]", "{": "}"}
+TOKEN = re.compile(r"([(\[{<])([A-Z][A-Z0-9]{1,4})([)\]}>])")
+KIND = {"(": "chars", "[": "locs", "{": "items", "<": "magic"}
+OPEN = {"chars": "(", "locs": "[", "items": "{", "magic": "<"}
+CLOSE = {"(": ")", "[": "]", "{": "}", "<": ">"}
+SENTENCE_END = (".", "!", "?", ":", '"', "*")
+SPELL_VERB = re.compile(r"\b(cast|casts|casting|learn|learns|prepare|prepares|forget|scroll of)\s+$", re.I)
 TITLES = {"captain", "lady", "sister", "old", "elder", "guardsman", "chief", "granny", "grandfather", "the", "king", "black",
           "high", "priest", "restless", "hollow", "giant", "steel", "pixelated", "mirefolk"}
 
 
 class References:
     def table(self, kind):
-        return {"chars": self.chars, "locs": self.locs, "items": self.items}[kind]
+        return {"chars": self.chars, "locs": self.locs, "items": self.items, "magic": self.magic()}[kind]
+
+    def magic(self):
+        """Spells and item magic in one table: spell ids as they are, item effects as 'fx:<id>' (ids overlap, e.g. invulnerability)."""
+        if getattr(self, "_magic", None) is None:
+            self._magic = {**self.spells, **{f"fx:{k}": v for k, v in self.seed.get("item_effects", {}).items()}}
+        return self._magic
+
+    def magic_names(self):
+        if getattr(self, "_magic_names", None) is None:
+            self._magic_names = {}
+            for k, m in self.magic().items():
+                self._magic_names.setdefault(m["name"], k)
+        return self._magic_names
 
     def short(self, kind, key):
         v = self.table(kind).get(key, {})
+        if kind == "magic":
+            return v.get("code")  # spells keep "short" for their one-line description
         seeded = self.seed[{"chars": "characters", "locs": "locations", "items": "items"}[kind]].get(key, {}).get("short")
         if seeded or v.get("short"):  # codes live in the seed, so old saves get them too
             return seeded or v["short"]
@@ -33,7 +50,7 @@ class References:
         """{"(": {code: id}, "[": {...}, "{": {...}} for everything that exists right now."""
         key = (len(self.chars), len(self.items))
         if getattr(self, "_codes_key", None) != key:
-            self._codes = {OPEN[k]: {self.short(k, i): i for i in self.table(k) if self.short(k, i)} for k in ("chars", "locs", "items")}
+            self._codes = {OPEN[k]: {self.short(k, i): i for i in self.table(k) if self.short(k, i)} for k in ("chars", "locs", "items", "magic")}
             self._codes_key = key
         return self._codes
 
@@ -61,6 +78,11 @@ class References:
         # gold is an inventory item too, written the way people say it ("ten gold", "gold coins")
         out += [(w, "items", "gold") for w in ("gold coins", "gold coin", "gold pieces", "gold piece", "Gold Coins", "Gold Coin",
                                               "gold", "Gold") if "gold" in self.items]
+        seen = {n for n, _, _ in out}  # a person, place or object of the same name wins over a spell ("Shield")
+        for key, m in self.magic().items():
+            if m.get("name") and m["name"] not in seen:
+                seen.add(m["name"])
+                out.append((m["name"], "magic", key))
         self._names, self._names_key = sorted(out, key=lambda x: -len(x[0])), (len(self.chars), len(self.items))
         self._name_re = re.compile(r"(?<![\w'-])(" + "|".join(re.escape(n) for n, _, _ in self._names) + r")(?![\w'-])")
         return self._names
@@ -74,6 +96,10 @@ class References:
 
         def sub(m):
             kind, key = lookup[m.group(1)]
+            if kind != "magic" and m.group(1) in self.magic_names() and SPELL_VERB.search(text[:m.start()]):
+                kind, key = "magic", self.magic_names()[m.group(1)]  # "you cast Shield": the spell, not the shield
+            if kind == "magic" and " " not in m.group(1) and (not text[:m.start()].strip() or text[:m.start()].rstrip().endswith(SENTENCE_END)):
+                return m.group(1)  # "Light spills in." - a one-word spell name opening a sentence is just a word
             tok = self.token(kind, key)
             if (kind, key) in done or text[m.end():m.end() + len(tok) + 1].lstrip().startswith(tok):
                 return m.group(1)
@@ -95,7 +121,7 @@ class References:
         d = self.state.setdefault("discussed", {"chars": [], "locs": [], "items": []})
         told = self.state.setdefault("told", {}).setdefault(cid, []) if cid else []
         for kind, key in refs:
-            if key and key not in d[kind]:
+            if key and key not in d.setdefault(kind, []):
                 d[kind].append(key)
             if kind == "items" and cid and key not in told:
                 told.append(key)
@@ -138,6 +164,11 @@ class References:
                 lines.append(f"{tok} = {ch['name']}, {ch.get('race', '')} {ch.get('class', '')}; "
                              + ("dead" if not ch.get("alive", True) else f"now at {self.token('locs', where)}" if where in self.locs else "whereabouts unknown")
                              + (f"; {self.chars[cid]['name']} " + ("knows them" if self.knows(cid, kind, key) else "has never heard of them") if cid and key != cid else ""))
+            elif kind == "magic":
+                m = self.magic()[key]
+                what = (f"{'cantrip' if not m['level'] else f'level {m['level']} spell'} ({m.get('school', '')})" if "level" in m
+                        else f"item {m['kind']} (magic on an object)")
+                lines.append(f"{tok} = {what} '{m['name']}': {(m.get('short') or m.get('desc', ''))[:160]}")
             else:
                 it = self.items[key]
                 held = [("the player" if h == "player" else self.chars[h]["name"]) for h, ch in self.chars.items()
@@ -149,7 +180,8 @@ class References:
         return ("REFERENCES (true facts from the game - trust these over anything said):\n" + "\n".join(lines)) if lines else ""
 
     def candidates(self, opener):
-        """Autocomplete lists: [ all places, ( people you know of, { objects you carry, see, or talked about."""
+        """Autocomplete lists: [ all places, ( people you know of, { objects you carry, see, or talked about,
+        < your spells first, then every other spell, then the item magic you have felt (curses stay hidden until they bite)."""
         p, d = self.player, self.state.get("discussed", {})
         if opener == "[":
             keys = list(self.locs)
@@ -158,6 +190,10 @@ class References:
             met = [x.name for x in mem.iterdir()] if mem.exists() else []
             keys = list(dict.fromkeys(self.here() + met + d.get("chars", [])))
             keys = [k for k in keys if k in self.chars and k != "player"]
+        elif opener == "<":
+            mine = p.get("spells", []) + p.get("spellbook", [])
+            felt = [f"fx:{x.split(':', 1)[1]}" for x in p.get("felt_effects", [])]
+            keys = list(dict.fromkeys(mine + sorted(self.spells, key=lambda s: self.spells[s]["name"]) + felt))
         else:
             other = self.chars.get(self.talking, {}).get("inventory", []) if self.talking else []
             keys = list(dict.fromkeys([e["id"] for e in p["inventory"] + other + self.loc()["items"]] + d.get("items", [])))

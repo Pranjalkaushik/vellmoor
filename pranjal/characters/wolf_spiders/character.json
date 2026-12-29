@@ -1,0 +1,62 @@
+{
+  "level": 1,
+  "speed": 30,
+  "inventory": [],
+  "attacks": [
+    {
+      "name": "Bite",
+      "to_hit": 3,
+      "damage": "1d6+1",
+      "range": 5
+    }
+  ],
+  "equipped": {
+    "main_hand": null,
+    "off_hand": null,
+    "armor": null,
+    "belt": []
+  },
+  "attitude": -100,
+  "talkable": false,
+  "aggressive": true,
+  "alive": true,
+  "greeting": "*a dry rattle in the dark*",
+  "hostile_line": "*the dead surge forward*",
+  "fixed": {
+    "temperament": "territorial, flee when badly hurt",
+    "values": {
+      "volatility": 9,
+      "power": 3,
+      "courage": 4,
+      "greed": 0,
+      "honesty": 0,
+      "loyalty": 5,
+      "trust": 0
+    },
+    "type": "monster"
+  },
+  "name": "Giant Wolf Spiders",
+  "short": "GWS",
+  "kind": "monster",
+  "race": "Beast",
+  "class": "Giant Wolf Spider (three)",
+  "location": "spider_nest",
+  "description": "Three hairy, pony-sized spiders that drop from the webs all at once.",
+  "abilities": {
+    "str": 12,
+    "dex": 16,
+    "con": 13,
+    "int": 3,
+    "wis": 12,
+    "cha": 4
+  },
+  "ac": 13,
+  "max_hp": 33,
+  "multiattack": 3,
+  "skills": {
+    "insight": 1
+  },
+  "id": "wolf_spiders",
+  "hp": 33,
+  "home": "spider_nest"
+}
