@@ -104,15 +104,7 @@ class QuestCheck(BaseModel):
     quest: Optional[Quest] = Field(None, description="the task the character asked for, or null if none")
 
 
-class ScenarioSpec(BaseModel):
-    title: str
-    start: str = Field(description="place code where the player starts")
-    background: str = Field(description="2-3 sentences, second person")
-    mission: str = Field(description="1-2 sentences")
-    player_memories: dict[str, list[str]] = Field(default_factory=dict, description="character code -> first-person memories")
-
-
-SCHEMAS = {"npc_reply": NpcReply, "narration": Narration, "overheard": Overheard, "quest_check": QuestCheck, "scenario": ScenarioSpec}
+SCHEMAS = {"npc_reply": NpcReply, "narration": Narration, "overheard": Overheard, "quest_check": QuestCheck}
 
 
 # ---------- Claude Code as a LangChain chat model ----------

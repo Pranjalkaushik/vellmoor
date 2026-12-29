@@ -77,7 +77,8 @@
       ],
       "skills": [
         "athletics",
-        "perception"
+        "perception",
+        "intimidation"
       ],
       "spells": [],
       "cast_ability": null,
@@ -419,7 +420,8 @@
       ],
       "skills": [
         "athletics",
-        "survival"
+        "survival",
+        "intimidation"
       ],
       "spells": [],
       "cast_ability": null,
@@ -17036,7 +17038,8 @@
         "gold": 0,
         "text": "Behind a loose stone in the fountain's rim someone has hidden a Potion of Healing."
       },
-      "short": "HS"
+      "short": "HS",
+      "setting": "exterior"
     },
     "rusty_lantern": {
       "name": "The Rusty Lantern",
@@ -17055,7 +17058,8 @@
         "gold": 6,
         "text": "Wedged between two floorboards under a corner table you find 6 silver coins - old tithe silver, stamped with the Dawn sigil."
       },
-      "short": "RL"
+      "short": "RL",
+      "setting": "interior"
     },
     "temple_of_dawn": {
       "name": "Temple of Dawn",
@@ -17069,7 +17073,8 @@
       },
       "items": [],
       "hidden": null,
-      "short": "TD"
+      "short": "TD",
+      "setting": "interior"
     },
     "harrowgate_cemetery": {
       "name": "Harrowgate Cemetery",
@@ -17101,7 +17106,8 @@
         "gold": 0,
         "text": "Half-trodden into the mud by the crypt steps lies a small engraved dagger, the hilt marked 'P.Q.'"
       },
-      "short": "HC"
+      "short": "HC",
+      "setting": "exterior"
     },
     "tithe_crypt": {
       "name": "The Tithe Crypt",
@@ -17125,7 +17131,8 @@
         "gold": 0,
         "text": "In a niche of the crypt wall lies a bundle of embalmed linen."
       },
-      "short": "TC"
+      "short": "TC",
+      "setting": "interior"
     },
     "greymist_road": {
       "name": "The Greymist Road",
@@ -17157,7 +17164,8 @@
         "gold": 0,
         "text": "Half-buried in the ditch by a toppled cart lies a painted shield."
       },
-      "short": "GR"
+      "short": "GR",
+      "setting": "exterior"
     },
     "hollow_house": {
       "name": "Hollow House",
@@ -17189,7 +17197,8 @@
         "gold": 15,
         "text": "In a writing desk you find a diary, a Potion of Healing and 15 gold coins."
       },
-      "short": "HH"
+      "short": "HH",
+      "setting": "exterior"
     },
     "hollow_cellar": {
       "name": "The Cellar Shrine",
@@ -17219,7 +17228,8 @@
         "gold": 0,
         "text": "Behind a loose brick sits a small stone figure, curled as if asleep."
       },
-      "short": "CS"
+      "short": "CS",
+      "setting": "interior"
     },
     "reedwater": {
       "name": "Reedwater",
@@ -17255,7 +17265,8 @@
         "gold": 3,
         "text": "Under the shrine's steps you find offerings: 2 rations and 3 copper-wrapped coins worth 3 gold."
       },
-      "short": "REE"
+      "short": "REE",
+      "setting": "exterior"
     },
     "frogmire": {
       "name": "The Frogmire",
@@ -17283,7 +17294,8 @@
         "gold": 0,
         "text": "Tangled in the roots of a drowned tree hang a pair of huge gauntlets."
       },
-      "short": "FRO"
+      "short": "FRO",
+      "setting": "exterior"
     },
     "sunken_shrine": {
       "name": "The Sunken Shrine",
@@ -17313,7 +17325,8 @@
         "gold": 0,
         "text": "In the silt beneath the altar your fingers close on a smooth stone."
       },
-      "short": "SS"
+      "short": "SS",
+      "setting": "exterior"
     },
     "saltmere_docks": {
       "name": "Saltmere Docks",
@@ -17341,7 +17354,8 @@
         "gold": 3,
         "text": "Under a coil of broken net you find a good length of rope and a few coins."
       },
-      "short": "SD"
+      "short": "SD",
+      "setting": "exterior"
     },
     "styx_sea": {
       "name": "The Styx Sea",
@@ -17367,7 +17381,8 @@
       },
       "items": [],
       "hidden": null,
-      "short": "STS"
+      "short": "STS",
+      "setting": "exterior"
     },
     "drow_galley": {
       "name": "Derelict Drow Galley",
@@ -17404,7 +17419,8 @@
         "gold": 800,
         "text": "In the captain's cabin, behind white puffball-coloured hangings, you find a fine shortsword, a potion and a strongbox of 800 gold."
       },
-      "short": "DDG"
+      "short": "DDG",
+      "setting": "exterior"
     },
     "shadarkai_caravel": {
       "name": "Shadar-kai Caravel",
@@ -17428,7 +17444,8 @@
         "gold": 0,
         "text": "In the stern closet, under wet sailcloth, lies a shirt of fine mail."
       },
-      "short": "SKC"
+      "short": "SKC",
+      "setting": "exterior"
     },
     "changing_island": {
       "name": "The Changing Island",
@@ -17456,7 +17473,8 @@
         "gold": 75,
         "text": "A grey metallic block comes loose from the ground: a silver bracelet once you wipe it. Deeper, at the bottom of a junction shaft, lies a pair of square dark glasses."
       },
-      "short": "CI"
+      "short": "CI",
+      "setting": "exterior"
     },
     "cube_guardroom": {
       "name": "Cube Guardroom",
@@ -17478,7 +17496,9 @@
       },
       "items": [],
       "hidden": null,
-      "short": "CG"
+      "short": "CG",
+      "setting": "interior",
+      "building": "The Iron Cube"
     },
     "cube_reception": {
       "name": "Reception Room",
@@ -17492,7 +17512,9 @@
       },
       "items": [],
       "hidden": null,
-      "short": "RR"
+      "short": "RR",
+      "setting": "interior",
+      "building": "The Iron Cube"
     },
     "cube_barracks": {
       "name": "Upper Barracks",
@@ -17528,7 +17550,9 @@
         "gold": 0,
         "text": "Under pixelated rags beneath a lower bunk in Simak's cell: a drow scimitar and hand crossbow, hidden."
       },
-      "short": "UB"
+      "short": "UB",
+      "setting": "interior",
+      "building": "The Iron Cube"
     },
     "cube_armory": {
       "name": "Acheron's Armory",
@@ -17579,7 +17603,9 @@
         }
       ],
       "hidden": null,
-      "short": "AA"
+      "short": "AA",
+      "setting": "interior",
+      "building": "The Iron Cube"
     },
     "avnas_lair": {
       "name": "Avnas's Lair",
@@ -17608,7 +17634,9 @@
         "gold": 400,
         "text": "Sorting through the dice for half an hour, you pick out the valuable ones: gemstone and roc-egg dice worth a small fortune."
       },
-      "short": "AL"
+      "short": "AL",
+      "setting": "interior",
+      "building": "The Iron Cube"
     },
     "cube_surgery": {
       "name": "Surgery and Laboratory",
@@ -17641,7 +17669,9 @@
         "gold": 0,
         "text": "In a cabinet: a potion of healing among jars of a flesh-dissolving acid."
       },
-      "short": "SL"
+      "short": "SL",
+      "setting": "interior",
+      "building": "The Iron Cube"
     },
     "vargo_chamber": {
       "name": "Vargo's Chamber",
@@ -17665,7 +17695,9 @@
         "gold": 225,
         "text": "Nine silver cups on the three tables, and a musty scroll at the bottom of the sarcophagus too rotten to read."
       },
-      "short": "VC"
+      "short": "VC",
+      "setting": "interior",
+      "building": "The Iron Cube"
     },
     "cube_control_room": {
       "name": "Control Room",
@@ -17679,7 +17711,9 @@
       },
       "items": [],
       "hidden": null,
-      "short": "CR"
+      "short": "CR",
+      "setting": "interior",
+      "building": "The Iron Cube"
     },
     "tiamat_temple": {
       "name": "Temple of Tiamat",
@@ -17703,7 +17737,9 @@
         "gold": 2250,
         "text": "Among the offerings at the idol's feet: heaps of gold and silver, gathered by the abishai from the dead of the cube."
       },
-      "short": "TT"
+      "short": "TT",
+      "setting": "interior",
+      "building": "The Iron Cube"
     },
     "harrow_keep": {
       "name": "Harrow Keep",
@@ -17717,7 +17753,8 @@
       },
       "items": [],
       "hidden": null,
-      "short": "HK"
+      "short": "HK",
+      "setting": "exterior"
     }
   },
   "characters": {
@@ -17838,7 +17875,10 @@
         "torch": 1,
         "rope": 2
       },
-      "short": "BT"
+      "short": "BT",
+      "skills": {
+        "insight": 3
+      }
     },
     "pell": {
       "name": "Pell Quickfinger",
@@ -17931,7 +17971,10 @@
           ]
         }
       },
-      "short": "PQ"
+      "short": "PQ",
+      "skills": {
+        "insight": 2
+      }
     },
     "sister_maren": {
       "name": "Sister Maren",
@@ -18032,7 +18075,10 @@
       "shop": {
         "potion_healing": 50
       },
-      "short": "SM"
+      "short": "SM",
+      "skills": {
+        "insight": 5
+      }
     },
     "captain_varn": {
       "name": "Captain Ilsa Varn",
@@ -18135,7 +18181,10 @@
           "why": "I go back to my post in the square."
         }
       ],
-      "short": "CIV"
+      "short": "CIV",
+      "skills": {
+        "insight": 2
+      }
     },
     "oswin": {
       "name": "Oswin Mudd",
@@ -18229,7 +18278,10 @@
           "why": "I go back to the cemetery to keep the night watch over the graves."
         }
       ],
-      "short": "OM"
+      "short": "OM",
+      "skills": {
+        "insight": 1
+      }
     },
     "skeleton_guard": {
       "name": "Restless Skeleton",
@@ -18293,7 +18345,10 @@
           ]
         }
       },
-      "short": "RS"
+      "short": "RS",
+      "skills": {
+        "insight": -1
+      }
     },
     "ghoul_mortgrim": {
       "name": "Mortgrim the Hungry",
@@ -18362,7 +18417,10 @@
           ]
         }
       },
-      "short": "MH"
+      "short": "MH",
+      "skills": {
+        "insight": 0
+      }
     },
     "widow_hesk": {
       "name": "Old Hesk",
@@ -18460,7 +18518,10 @@
         "potion_healing": 40,
         "druidic_focus": 5
       },
-      "short": "OH"
+      "short": "OH",
+      "skills": {
+        "insight": 5
+      }
     },
     "tamsin": {
       "name": "Tamsin Hollow",
@@ -18524,7 +18585,10 @@
         }
       },
       "bound": "Tamsin's spirit cannot leave Hollow House.",
-      "short": "TH"
+      "short": "TH",
+      "skills": {
+        "insight": 1
+      }
     },
     "hollow_armor": {
       "name": "Hollow Sentinel",
@@ -18580,7 +18644,10 @@
           ]
         }
       },
-      "short": "HOS"
+      "short": "HOS",
+      "skills": {
+        "insight": -4
+      }
     },
     "lady_ysolde": {
       "name": "Lady Ysolde Hollow",
@@ -18650,7 +18717,10 @@
         }
       },
       "bound": "Ysolde's shade is bound to her shrine.",
-      "short": "LYH"
+      "short": "LYH",
+      "skills": {
+        "insight": 2
+      }
     },
     "elder_fennick": {
       "name": "Elder Fennick",
@@ -18740,7 +18810,10 @@
           ]
         }
       },
-      "short": "EF"
+      "short": "EF",
+      "skills": {
+        "insight": 4
+      }
     },
     "nessa": {
       "name": "Nessa Reed",
@@ -18852,7 +18925,10 @@
         "rations": 1,
         "rope": 2
       },
-      "short": "NR"
+      "short": "NR",
+      "skills": {
+        "insight": 3
+      }
     },
     "giant_frog": {
       "name": "Giant Frog",
@@ -18907,7 +18983,10 @@
           ]
         }
       },
-      "short": "GF"
+      "short": "GF",
+      "skills": {
+        "insight": 0
+      }
     },
     "skrill": {
       "name": "Skrill",
@@ -18989,7 +19068,10 @@
           ]
         }
       },
-      "short": "SKR"
+      "short": "SKR",
+      "skills": {
+        "insight": 0
+      }
     },
     "chief_gulpmaw": {
       "name": "Chief Gulpmaw",
@@ -19070,7 +19152,10 @@
           ]
         }
       },
-      "short": "CHG"
+      "short": "CHG",
+      "skills": {
+        "insight": 2
+      }
     },
     "mire_warrior": {
       "name": "Mirefolk Warrior",
@@ -19138,7 +19223,10 @@
           ]
         }
       },
-      "short": "MW"
+      "short": "MW",
+      "skills": {
+        "insight": 2
+      }
     },
     "wick": {
       "name": "Wick",
@@ -19198,7 +19286,10 @@
           ]
         }
       },
-      "short": "WIC"
+      "short": "WIC",
+      "skills": {
+        "insight": 1
+      }
     },
     "guardsman_brisk": {
       "name": "Guardsman Brisk",
@@ -19269,7 +19360,10 @@
           ]
         }
       },
-      "short": "GB"
+      "short": "GB",
+      "skills": {
+        "insight": 2
+      }
     },
     "tobble": {
       "name": "Tobble the Jester",
@@ -19336,7 +19430,10 @@
           ]
         }
       },
-      "short": "TJ"
+      "short": "TJ",
+      "skills": {
+        "insight": 0
+      }
     },
     "hob_carter": {
       "name": "Hob the Carter",
@@ -19401,7 +19498,10 @@
           ]
         }
       },
-      "short": "HOC"
+      "short": "HOC",
+      "skills": {
+        "insight": 0
+      }
     },
     "lady_corvina": {
       "name": "Queen Corvina",
@@ -19468,7 +19568,10 @@
           ]
         }
       },
-      "short": "QC"
+      "short": "QC",
+      "skills": {
+        "insight": 3
+      }
     },
     "granny_wenna": {
       "name": "Granny Wenna",
@@ -19533,7 +19636,10 @@
           ]
         }
       },
-      "short": "GW"
+      "short": "GW",
+      "skills": {
+        "insight": 4
+      }
     },
     "aldric_pretender": {
       "name": "Aldric, King of the Vale",
@@ -19593,7 +19699,10 @@
           ]
         }
       },
-      "short": "AKV"
+      "short": "AKV",
+      "skills": {
+        "insight": 3
+      }
     },
     "grey_maid": {
       "name": "The Grey Maid",
@@ -19654,7 +19763,10 @@
         }
       },
       "bound": "The Grey Maid is bound to Hollow House and cannot leave.",
-      "short": "GM"
+      "short": "GM",
+      "skills": {
+        "insight": 3
+      }
     },
     "marta_reedcutter": {
       "name": "Marta Reedcutter",
@@ -19719,7 +19831,10 @@
           ]
         }
       },
-      "short": "MR"
+      "short": "MR",
+      "skills": {
+        "insight": 1
+      }
     },
     "grandfather_pike": {
       "name": "Grandfather Pike",
@@ -19784,7 +19899,10 @@
           ]
         }
       },
-      "short": "GP"
+      "short": "GP",
+      "skills": {
+        "insight": 2
+      }
     },
     "saberhagen": {
       "name": "Saberhagen",
@@ -19869,7 +19987,10 @@
           ]
         }
       },
-      "short": "SAB"
+      "short": "SAB",
+      "skills": {
+        "insight": 5
+      }
     },
     "lem": {
       "name": "Lem",
@@ -19974,7 +20095,10 @@
         "scroll_lesser_restoration": 150,
         "scroll_revivify": 300
       },
-      "short": "LEM"
+      "short": "LEM",
+      "skills": {
+        "insight": 6
+      }
     },
     "nameless_monodrone": {
       "name": "Nameless",
@@ -20029,7 +20153,10 @@
           ]
         }
       },
-      "short": "NAM"
+      "short": "NAM",
+      "skills": {
+        "insight": 0
+      }
     },
     "hydroloths": {
       "name": "Hydroloths",
@@ -20094,7 +20221,10 @@
       "bound": "Bound by contract to guard the black water.",
       "multiattack": 2,
       "talkable": true,
-      "short": "HYD"
+      "short": "HYD",
+      "skills": {
+        "insight": 0
+      }
     },
     "bulezaus": {
       "name": "Bulezaus",
@@ -20152,7 +20282,10 @@
       "bound": "Trapped inside the chalk pentagram.",
       "multiattack": 3,
       "talkable": true,
-      "short": "BUL"
+      "short": "BUL",
+      "skills": {
+        "insight": -1
+      }
     },
     "fern": {
       "name": "Fern",
@@ -20231,7 +20364,10 @@
           ]
         }
       },
-      "short": "FER"
+      "short": "FER",
+      "skills": {
+        "insight": 4
+      }
     },
     "pixel_guards": {
       "name": "Pixelated Guards",
@@ -20294,7 +20430,10 @@
         }
       },
       "multiattack": 2,
-      "short": "PG"
+      "short": "PG",
+      "skills": {
+        "insight": 1
+      }
     },
     "bunch": {
       "name": "Bunch",
@@ -20363,7 +20502,10 @@
         }
       },
       "multiattack": 2,
-      "short": "BUN"
+      "short": "BUN",
+      "skills": {
+        "insight": 0
+      }
     },
     "sladek": {
       "name": "Sladek the Blue",
@@ -20442,7 +20584,10 @@
           ]
         }
       },
-      "short": "SB"
+      "short": "SB",
+      "skills": {
+        "insight": 5
+      }
     },
     "malika_tahoun": {
       "name": "Malika Tahoun",
@@ -20501,7 +20646,10 @@
       "bound": "Two pixelated merregons never let it leave.",
       "multiattack": 2,
       "talkable": true,
-      "short": "MT"
+      "short": "MT",
+      "skills": {
+        "insight": 3
+      }
     },
     "simak": {
       "name": "Simak",
@@ -20593,7 +20741,10 @@
           ]
         }
       },
-      "short": "SIM"
+      "short": "SIM",
+      "skills": {
+        "insight": 5
+      }
     },
     "avnas": {
       "name": "Avnas",
@@ -20668,7 +20819,10 @@
           ]
         }
       },
-      "short": "AVN"
+      "short": "AVN",
+      "skills": {
+        "insight": 0
+      }
     },
     "moxon": {
       "name": "Moxon",
@@ -20732,7 +20886,10 @@
       },
       "talkable": false,
       "multiattack": 3,
-      "short": "MOX"
+      "short": "MOX",
+      "skills": {
+        "insight": -2
+      }
     },
     "vargo": {
       "name": "Vargo",
@@ -20817,7 +20974,10 @@
       },
       "multiattack": 3,
       "talkable": true,
-      "short": "VAR"
+      "short": "VAR",
+      "skills": {
+        "insight": 3
+      }
     },
     "astilbe": {
       "name": "Astilbe",
@@ -20874,7 +21034,10 @@
         }
       },
       "multiattack": 3,
-      "short": "AST"
+      "short": "AST",
+      "skills": {
+        "insight": 0
+      }
     },
     "vargo_merregon": {
       "name": "Merregon Bodyguard",
@@ -20932,7 +21095,10 @@
       },
       "talkable": false,
       "multiattack": 2,
-      "short": "MB"
+      "short": "MB",
+      "skills": {
+        "insight": 1
+      }
     },
     "steel_predator": {
       "name": "Steel Predator",
@@ -20992,7 +21158,10 @@
       "aggressive": true,
       "multiattack": 3,
       "bound": "Never leaves the Heart Engine.",
-      "short": "SP"
+      "short": "SP",
+      "skills": {
+        "insight": 2
+      }
     },
     "black_abishai": {
       "name": "Black Abishai High Priest",
@@ -21069,7 +21238,10 @@
           ]
         }
       },
-      "short": "BAHP"
+      "short": "BAHP",
+      "skills": {
+        "insight": 3
+      }
     }
   },
   "locks": [

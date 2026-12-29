@@ -1,149 +1,160 @@
 {
   "_note": "Images shown with ascii-view. Paths are relative to the game folder. Characters not listed fall back to LLM ASCII art.",
-  "map": "map/vellmoor_coast.png",
-  "dm": "Gemini_Generated_Image_5d9572a8c6b72ca8.png",
-  "map_labels": [
-    [
-      "Greymist",
-      0.15,
-      0.12
-    ],
-    [
-      "Harrowgate",
-      0.16,
-      0.19
-    ],
-    [
-      "Temple of Dawn",
-      0.21,
-      0.25
-    ],
-    [
-      "Rusty Lantern",
-      0.12,
-      0.3056
-    ],
-    [
-      "Harrowgate Square",
-      0.16,
-      0.4444
-    ],
-    [
-      "Harrow Keep",
-      0.22,
-      0.55
-    ],
-    [
-      "Tithe Crypt",
-      0.09,
-      0.6667
-    ],
-    [
-      "Harrowgate Cemetery",
-      0.2,
-      0.8333
-    ],
-    [
-      "Hollow House",
-      0.38,
-      0.2222
-    ],
-    [
-      "Cellar Shrine",
-      0.43,
-      0.4167
-    ],
-    [
-      "Greymist Road",
-      0.3,
-      0.5278
-    ],
-    [
-      "Saltmere Docks",
-      0.58,
-      0.1944
-    ],
-    [
-      "Reedwater",
-      0.5,
-      0.5278
-    ],
-    [
-      "Frogmire",
-      0.47,
-      0.6389
-    ],
-    [
-      "Sunken Shrine",
-      0.57,
-      0.7778
-    ],
-    [
-      "Shadar-kai Caravel",
-      0.72,
-      0.1111
-    ],
-    [
-      "Changing Island",
-      0.82,
-      0.1667
-    ],
-    [
-      "Styx Sea",
-      0.68,
-      0.4444
-    ],
-    [
-      "Derelict Drow Galley",
-      0.63,
-      0.6667
-    ],
-    [
-      "Cube Guardroom",
-      1.0,
-      0.5556
-    ],
-    [
-      "Reception Room",
-      1.0,
-      0.5833
-    ],
-    [
-      "Upper Barracks",
-      1.0,
-      0.6111
-    ],
-    [
-      "Acheron's Armory",
-      1.0,
-      0.6389
-    ],
-    [
-      "Avnas's Lair",
-      1.0,
-      0.6667
-    ],
-    [
-      "Surgery and Laboratory",
-      1.0,
-      0.6944
-    ],
-    [
-      "Vargo's Chamber",
-      1.0,
-      0.7222
-    ],
-    [
-      "Temple of Tiamat",
-      1.0,
-      0.75
-    ],
-    [
-      "Control Room",
-      1.0,
-      0.7778
-    ]
+  "maps": [
+    {
+      "name": "The Vale",
+      "image": "map/vale.png",
+      "labels": [
+        [
+          "Greymist",
+          0.35,
+          0.12
+        ],
+        [
+          "Harrowgate",
+          0.09,
+          0.4
+        ],
+        [
+          "Temple of Dawn",
+          0.23,
+          0.39
+        ],
+        [
+          "Rusty Lantern",
+          0.29,
+          0.56
+        ],
+        [
+          "Harrowgate Square",
+          0.19,
+          0.51
+        ],
+        [
+          "Harrow Keep",
+          0.14,
+          0.23
+        ],
+        [
+          "Tithe Crypt",
+          0.24,
+          0.87
+        ],
+        [
+          "Harrowgate Cemetery",
+          0.26,
+          0.76
+        ],
+        [
+          "Hollow House",
+          0.57,
+          0.15
+        ],
+        [
+          "Cellar Shrine",
+          0.59,
+          0.24
+        ],
+        [
+          "Greymist Road",
+          0.38,
+          0.33
+        ],
+        [
+          "Saltmere Docks",
+          0.66,
+          0.4
+        ],
+        [
+          "Reedwater",
+          0.51,
+          0.55
+        ],
+        [
+          "Frogmire",
+          0.44,
+          0.7
+        ],
+        [
+          "Sunken Shrine",
+          0.62,
+          0.84
+        ],
+        [
+          "Shadar-kai Caravel",
+          0.91,
+          0.62
+        ],
+        [
+          "Changing Island",
+          0.84,
+          0.5
+        ],
+        [
+          "Styx Sea",
+          0.76,
+          0.27
+        ],
+        [
+          "Derelict Drow Galley",
+          0.79,
+          0.37
+        ]
+      ]
+    },
+    {
+      "name": "The Iron Cube",
+      "image": "map/iron_cube.png",
+      "labels": [
+        [
+          "Cube Guardroom",
+          0.27,
+          0.19
+        ],
+        [
+          "Reception Room",
+          0.54,
+          0.21
+        ],
+        [
+          "Upper Barracks",
+          0.81,
+          0.24
+        ],
+        [
+          "Acheron's Armory",
+          0.37,
+          0.49
+        ],
+        [
+          "Avnas's Lair",
+          0.13,
+          0.46
+        ],
+        [
+          "Surgery and Laboratory",
+          0.19,
+          0.75
+        ],
+        [
+          "Vargo's Chamber",
+          0.48,
+          0.78
+        ],
+        [
+          "Control Room",
+          0.64,
+          0.56
+        ],
+        [
+          "Temple of Tiamat",
+          0.83,
+          0.73
+        ]
+      ]
+    }
   ],
+  "dm": "Gemini_Generated_Image_5d9572a8c6b72ca8.png",
   "characters": {
     "brannoc": "character-images/Gemini_Generated_Image_5e72f4edb20ce681(8).png",
     "pell": "character-images/Gemini_Generated_Image_7e63ad126481d08a(6).png",

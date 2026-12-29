@@ -185,7 +185,7 @@ def test_npcs_move():
     assert "isn't convinced" in texts(g.handle("/say please go"))
     assert "already refused" in texts(g.handle("/say please go"))
     assert pell["location"] == "rusty_lantern" and not pell.get("travel")
-    pell.pop("persuade_cd")
+    pell.pop("locked")
     engine.d20 = lambda adv=0: (20, "d20[20]")
     # trusted + persuaded: walks there stop by stop (tavern -> square -> temple), taking his things and a picked-up object
     pell["attitude"] = 60
@@ -324,6 +324,43 @@ def test_npc_reply_obeys_persuasion_rules():
     llm.chat = lambda system, messages, max_tokens=500, fast=False: seen.append(system) or "Lead on.\n[follow]"
     out = texts(g.handle("/say come with me"))
     assert "you AGREE" in seen[-1] and "Persuasion check: d20[20]" in out and maren["following"]
+
+
+def test_threats_roll_intimidation_against_npc():
+    llm = ScriptLLM()
+    g, _ = new_game("tithe", llm=llm)  # fighter: proficient in intimidation
+    g.player["location"] = "rusty_lantern"
+    brannoc = g.chars["brannoc"]
+    assert all("insight" in c.get("skills", {}) for c in g.seed["characters"].values())
+    seen = []
+    # DC = 10 + insight 3 + (courage 6 - 5) + (power 3 - 5)//2 = 13; a threat skips the relationship gate
+    brannoc["attitude"] = -50
+    engine.d20 = lambda adv=0: (15, "d20[15]")
+    llm.chat = lambda system, messages, max_tokens=500, fast=False: seen.append(system) or "F-fine. Take it.\n[give:rations]"
+    out = texts(g.handle("/talk brannoc give me your rations or else"))
+    assert "Intimidation check: d20[15]" in out and "vs DC 13 - success" in out and "Brannoc Teel is cowed" in out
+    assert "THREATENING you. You are frightened" in seen[-1] and any(e["id"] == "rations" for e in g.player["inventory"])
+    assert brannoc["attitude"] == -55 and out.count("Intimidation check") == 1
+    # a failed threat: refuses, likes you less, and is locked for 1 + (missed by - 1)//4 turns (max 5)
+    engine.d20 = lambda adv=0: (1, "d20[1]")
+    llm.chat = lambda system, messages, max_tokens=500, fast=False: seen.append(system) or "Get out.\n[refuse]"
+    out = texts(g.handle("/say I'll kill you"))
+    assert "- fail" in out and "is not afraid" in out and "it fails" in seen[-1] and brannoc["attitude"] == -65
+    bonus = engine.mod(g.player["abilities"]["cha"]) + g.player["proficiency"]
+    n = min(5, 1 + (13 - (1 + bonus) - 1) // 4)
+    assert f"again for {n} turn(s)" in out
+    for left in range(n, 0, -1):
+        assert f"called your bluff; try again in {left} turn(s)" in texts(g.handle("/say last chance"))
+    assert "Intimidation check" in texts(g.handle("/say last chance"))  # lock over: a new roll
+    # fearless (courage 10) can't be intimidated; plain talk rolls nothing; a request shows the persuasion roll at once
+    g.seed["characters"]["brannoc"]["fixed"]["values"]["courage"] = 10
+    brannoc.pop("locked", None)
+    assert "fearless" in texts(g.handle("/say do it or else"))
+    llm.chat = lambda system, messages, max_tokens=500, fast=False: "Aye."
+    assert "check" not in texts(g.handle("/say nice weather"))
+    brannoc["attitude"] = 90
+    engine.d20 = lambda adv=0: (20, "d20[20]")
+    assert "Persuasion check: d20[20]" in texts(g.handle("/say please come with me"))
 
 
 def test_give_gets_narration_and_reaction():
@@ -840,14 +877,48 @@ def test_map_is_image_without_player():
     chunk = lambda t, b: struct.pack(">I", len(b)) + t + b + struct.pack(">I", zlib.crc32(t + b))
     png = b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", 2, 1, 8, 2, 0, 0, 0)) + chunk(b"IDAT", zlib.compress(raw)) + chunk(b"IEND", b"")
     assert images.decode_png(png) == [[(10, 20, 30), (15, 25, 35)]]
-    # every location has a label on the map; labels never overlap
+    # every location is labelled on exactly one map page; labels never overlap on a page
     import vellmoor
-    names = " ".join(n for n, _, _ in ov["art"]["labels"])
-    assert all(loc["name"].removeprefix("The ") in names for loc in g.world["locations"].values())
-    placed = vellmoor.place_labels(ov["art"]["labels"], 36, 96)
-    assert len(placed) == len(ov["art"]["labels"])
-    spans = [(y, x, x + len(t)) for y, x, t in placed]
-    assert not any(a[0] == b[0] and a[1] <= b[2] and b[1] <= a[2] for i, a in enumerate(spans) for b in spans[i + 1:])
+    pages = engine.PORTRAITS["maps"]
+    for loc in g.world["locations"].values():
+        assert sum(l[0] == loc["name"].removeprefix("The ") for m in pages for l in m["labels"]) == 1, loc["name"]
+    for m in pages:
+        placed = vellmoor.place_labels(m["labels"], 36, 96)
+        assert len(placed) == len(m["labels"])
+        spans = [(y, x, x + len(t)) for y, x, t in placed]
+        assert not any(a[0] == b[0] and a[1] <= b[2] and b[1] <= a[2] for i, a in enumerate(spans) for b in spans[i + 1:])
+    # /map opens the page you're on; inside the Iron Cube that's its own page; pages wrap around; /map <name> jumps
+    assert ov["page"] == 0 and ov["pages"] == len(pages) >= 2
+    g.player["location"] = "cube_armory"
+    g.handle("/map")
+    assert g.overlay["page"] == 1 and "Iron Cube" in g.overlay["title"] and "Acheron's Armory" in str(g.overlay["art"]["labels"])
+    assert g.map_overlay(g.overlay["page"] + 1)["page"] == 2 % len(pages)
+    g.handle("/map vale")
+    assert g.overlay["page"] == 0
+    # map search: by name or code -> the right page with the place highlighted
+    r = g.map_find("armory")
+    assert r["overlay"]["page"] == 1 and r["overlay"]["highlight"] == "Acheron's Armory"
+    code = g.short("locs", "reedwater")
+    assert g.map_find(f"[{code}]")["overlay"]["highlight"] == "Reedwater" and g.map_find(code.lower())["overlay"]["page"] == 0
+    assert g.map_find("iron cube")["overlay"]["page"] == 1  # a page by its name
+    assert "No place" in g.map_find("atlantis")["error"]
+    # the island is the way into the Iron Cube page: ask whether to open that page or find the island
+    ask = g.map_find("changing island")["ask"]
+    assert [o for o, _ in ask] == ["Open the Iron Cube page", "Find The Changing Island on the Vale map"]
+    assert ask[0][1]["page"] == 1 and ask[1][1]["page"] == 0 and ask[1][1]["highlight"] == "Changing Island"
+    # and the TUI keys: type, Enter, pick 2, Esc closes
+    import curses
+    tui = vellmoor.TUI.__new__(vellmoor.TUI)
+    tui.g, tui.overlay = g, g.map_overlay(0)
+    for ch in "changing island\n":
+        tui.map_key(ch)
+    assert tui.overlay.get("ask") and tui.overlay["page"] == 0
+    tui.map_key("2")
+    assert tui.overlay["highlight"] == "Changing Island"
+    tui.map_key(curses.KEY_RIGHT)
+    assert tui.overlay["page"] == 1 and not tui.overlay["highlight"]
+    tui.map_key("\x1b")
+    assert tui.overlay is None
 
 
 def test_portraits_use_images_where_mapped():

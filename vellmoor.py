@@ -127,26 +127,11 @@ def create_character(ui, seed):
             return create_character(ui, seed)
 
 
-def choose_scenario(ui, seed, llm):
+def choose_scenario(ui, seed):
     sc = list(seed["scenarios"].values())
     dm = str(engine.HERE / engine.PORTRAITS["dm"]) if engine.PORTRAITS.get("dm") else None
-    opts = [s["title"] for s in sc]
     previews = [{"image": dm, "lines": [(s["title"], "good"), (s["background"], "narr"), ("Mission: " + s["mission"], "sys")]} for s in sc]
-    if llm:
-        opts.append("Generate a new scenario")
-        previews.append({"image": dm, "lines": [("Ask the LLM for a new scenario", "good"), ("Open-ended, no fixed ending.", "narr")]})
-    while True:
-        i = ui.menu("Choose your scenario", "Where does your story begin?", opts, previews)
-        if i < len(sc):
-            return sc[i]
-        ui.say("Asking the LLM for a scenario...")
-        try:
-            s = engine.generate_scenario(llm, seed)
-            pv = {"image": dm, "lines": [(s["title"], "good"), (s["background"], "narr"), ("Mission: " + s["mission"], "sys")]}
-            if ui.menu("Choose your scenario", "Use this scenario?", ["Yes", "No, choose again"], [pv, pv]) == 0:
-                return s
-        except Exception as e:
-            ui.say(f"Failed: {e}", "err")
+    return sc[ui.menu("Choose your scenario", "Where does your story begin?", [s["title"] for s in sc], previews)]
 
 
 def setup(ui):
@@ -182,7 +167,7 @@ def setup(ui):
         engine.write_json(Path(path) / "characters" / "player" / "character.json", player)
         engine.write_memories(path, "player", {}, "seed")
         game = engine.Game(path, llm)
-        game.start(choose_scenario(ui, seed, llm))
+        game.start(choose_scenario(ui, seed))
     else:
         path = last if (last and i == 1) else os.path.expanduser(ui.ask("Continue", "Save folder"))
         if not engine.is_save_dir(path) or not engine.read_json(Path(path) / "save.json").get("started"):
@@ -424,20 +409,49 @@ class TUI:
                 out += ["\x1b[0m " if t < 0 and b < 0 else f"\x1b[38;5;{b};49m▄" if t < 0  # -1 = transparent
                         else f"\x1b[38;5;{t};{'49' if b < 0 else f'48;5;{b}'}m▀" for t, b in row]
                 out.append("\x1b[0m")
+            hl = f"[{(self.overlay or {}).get('highlight')}]"
             for ly, lx, text in place_labels(labels, len(rows), len(rows[0]) if rows else 0):
-                out.append(f"\x1b[{top + ly + 1};{left + lx + 1}H\x1b[1;97;40m{text}\x1b[0m")
+                style = "1;30;103" if hl.startswith(text) else "1;97;40"  # a searched-for place: black on bright yellow
+                out.append(f"\x1b[{top + ly + 1};{left + lx + 1}H\x1b[{style}m{text}\x1b[0m")
         out.append(f"\x1b[{cy + 1};{cx + 1}H")
         os.write(1, "".join(out).encode())
 
+    def map_key(self, ch):
+        """One key on the map screen. Typing builds a search (place name or code); Enter finds it. When the place is the way
+        into its own page, 1/2... picks: open that page or find the place."""
+        ov = self.overlay
+        ask, q = ov.get("ask"), ov.get("query", "")
+        if ch == "\x1b":  # Esc: drop the question / the search, else close the map
+            if ask or q:
+                ov.update(ask=None, query="", msg="")
+            else:
+                self.overlay = None
+        elif ask:
+            if isinstance(ch, str) and ch.isdigit() and 1 <= int(ch) <= len(ask):
+                self.overlay = ask[int(ch) - 1][1]
+        elif ch in (curses.KEY_LEFT, curses.KEY_RIGHT):
+            self.overlay = self.g.map_overlay(ov["page"] + (1 if ch == curses.KEY_RIGHT else -1))
+        elif ch in ("\n", "\r", curses.KEY_ENTER):
+            r = self.g.map_find(q)
+            if "overlay" in r:
+                self.overlay = r["overlay"]
+            else:
+                ov.update(ask=r.get("ask"), msg=r.get("error", ""))
+        elif ch in (curses.KEY_BACKSPACE, "\x7f", "\b"):
+            ov["query"] = q[:-1]
+        elif isinstance(ch, str) and ch.isprintable():
+            ov.update(query=q + ch, msg="")
+
     def map_zoom(self, y, x, h, w, name):
         """The world map zoomed in on a place: render the map large (cached) and cut out the cells around its label."""
-        lab = next((l for l in engine.PORTRAITS.get("map_labels", []) if l[0] == name.removeprefix("The ")), None)
-        if not lab or not engine.PORTRAITS.get("map") or not 0 < lab[1] < 1:  # not painted on the map
+        page, lab = engine.map_page(name)
+        img = lab and engine.PORTRAITS["maps"][page].get("image")
+        if not img or not (engine.HERE / img).exists() or not 0 < lab[1] < 1:  # its page has no picture yet
             return
         try:
             bw = max(w * 3, 120)  # about a third of the map across the box: the place plus its surroundings
-            if getattr(self, "_map_big", (None,))[0] != bw:  # drawn every frame: keep the big render in memory
-                self._map_big = (bw, images.render(engine.HERE / engine.PORTRAITS["map"], bw, 10 ** 4, smooth=True))
+            if getattr(self, "_map_big", (None,))[0] != (bw, img):  # drawn every frame: keep the big render in memory
+                self._map_big = ((bw, img), images.render(engine.HERE / img, bw, 10 ** 4, smooth=True))
             big = self._map_big[1]
         except Exception as e:
             self.put(y, x, f"(image error: {e})"[:w], self.pairs["err"])
@@ -453,6 +467,11 @@ class TUI:
         """Draw {"image"} via didder, or {"art", "colors"} centred; each char coloured by the LLM's grid or by its type."""
         if "image" in art:
             return self.image_in(y, x, h, w, art["image"], art.get("labels", ()), fill)
+        if "art" not in art:  # a map page with no picture yet: just its labels where the rooms will be
+            hl = f"[{(self.overlay or {}).get('highlight')}]"
+            for ly, lx, text in place_labels(art.get("labels", ()), h, w):
+                self.put(y + ly, x + lx, text, curses.A_BOLD | (self.pairs["event"] | curses.A_REVERSE if hl.startswith(text) else 0))
+            return
         rows = art["art"].split("\n")[:h]
         cols = (art.get("colors") or "").split("\n")
         top = y + max(0, (h - len(rows)) // 2)
@@ -629,6 +648,17 @@ class TUI:
                 self.put(yy, 0, " " * (W - 1))
             self.box(0, 0, H, W, ov["title"], self.pairs["good"])
             self.art_in(1, 1, H - 4, W - 2, ov["art"])
+            if "pages" in ov:  # map: search line, or the open-page / find-place question
+                if ov.get("ask"):
+                    self.put(H - 3, 2, "   ".join(f"{n}. {o}" for n, (o, _) in enumerate(ov["ask"], 1)), self.pairs["good"] | curses.A_BOLD)
+                    self.put(H - 2, 2, f"Press 1-{len(ov['ask'])}   Esc cancel", self.pairs["dim"])
+                else:
+                    self.put(H - 3, 2, f"Find: {ov.get('query', '')}_", curses.A_BOLD)
+                    if ov.get("msg"):
+                        self.put(H - 3, 10 + len(ov.get("query", "")), ov["msg"], self.pairs["err"])
+                    self.put(H - 2, 2, "Type a place name or code + Enter to find it   "
+                             + ("Left/Right other pages   " if ov["pages"] > 1 else "") + "Esc close", self.pairs["dim"])
+                return
             if ov.get("caption"):
                 self.put(H - 3, 2, ov["caption"], self.pairs["good"] | curses.A_BOLD)
             self.put(H - 2, 2, "Press any key to close", self.pairs["dim"])
@@ -793,6 +823,9 @@ class TUI:
             except KeyboardInterrupt:
                 break
             except curses.error:
+                continue
+            if self.overlay and "pages" in self.overlay:  # map screen: type to search, Left/Right pages, Esc closes
+                self.map_key(ch)
                 continue
             if self.overlay:
                 if ch == curses.KEY_UP:

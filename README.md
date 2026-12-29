@@ -42,7 +42,6 @@ Optional: `sudo apt install espeak-ng` lets NPCs speak aloud with `/voice`.
    - **The Hollow Inheritance**: break Lady Ysolde's heart-locket in the cellar shrine.
    - **The Jade Toad**: take the idol from the Mirefolk shrine and bring it to Elder Fennick.
    - **Six Faces of Death**
-   - With an LLM connected, you can also generate a new scenario.
 
    ![Scenario select](docs/screenshots/03-scenario.png)
 
@@ -51,7 +50,7 @@ Optional: `sudo apt install espeak-ng` lets NPCs speak aloud with `/voice`.
 | Command | What it does |
 |---|---|
 | `/help` | all commands |
-| `/look`, `/map` | describe this place, show the world map |
+| `/look`, `/map` | describe this place, open the map (Left/Right for other pages, such as building interiors; type a place's name or code to find it) |
 | `/go <place>` | travel along a road |
 | `/say <words>`, `/do <action>` | talk to NPCs, try anything |
 | `/attack`, `/cast <spell>` | fight (every roll is a shown d20) |
@@ -59,6 +58,11 @@ Optional: `sudo apt install espeak-ng` lets NPCs speak aloud with `/voice`.
 | `/shop`, `/buy`, `/sell` | trade with shopkeepers |
 | `Ctrl+Q` or `/quests` | quest tracker |
 | `/save`, `/quit` | the game also saves after every command |
+
+**Persuade or threaten.** Ask an NPC for something ("please come with me", "give me the key") and you roll Charisma
+(Persuasion). Threaten them ("hand it over or else") and you roll Charisma (Intimidation) against their Insight, courage and
+power. A threat works even on strangers, but it always makes them like you less, and fearless NPCs ignore it. If a roll fails,
+you can't try that again on that NPC for 1-5 turns, longer the worse you missed.
 
 ![World map](docs/screenshots/06-map.png)
 

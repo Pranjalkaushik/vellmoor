@@ -23,6 +23,12 @@ from spells import MARTIAL_EXTRA, XP_LEVELS, Spellcasting, kill_xp
 HERE = Path(__file__).parent
 SEED = HERE / "data" / "seed.json"
 PORTRAITS = json.loads((HERE / "data" / "portraits.json").read_text())  # map + character images (never touched by new game)
+
+
+def map_page(name):
+    """(page index, label) of the map page that shows this place; (0, None) when no page labels it."""
+    name = name.removeprefix("The ")
+    return next(((i, l) for i, m in enumerate(PORTRAITS.get("maps", [])) for l in m["labels"] if l[0] == name), (0, None))
 MARK = "vellmoor-save"
 DEFAULTS = {"level": 1, "speed": 30, "inventory": [], "attacks": [],
             "equipped": {"main_hand": None, "off_hand": None, "armor": None, "belt": []}, "attitude": 0,
@@ -34,6 +40,11 @@ LOCAL_RULE = ("- You are a LOCAL with no part in any quest: never ask the player
               "  and say plainly when you don't know.")
 # the player asked for something (then handing it over needs persuasion; a freely offered gift doesn't)
 ASK_RE = re.compile(r"\b(give|hand|lend|spare|sell|can i (have|get)|could i (have|get)|may i have|let me have|i want|i need)\b", re.I)
+# shortcut: keyword lists, so an unusual threat or plea is missed; upgrade to an LLM intent check if players hit that
+PERSUADE_RE = re.compile(ASK_RE.pattern[:-3] + r"|come with me|follow me|join me|go to|convince|persuade|trust me|please|help me)\b", re.I)
+THREAT_RE = re.compile(r"\b(or else|or i('ll| will)|i('ll| will) (kill|hurt|gut|stab|cut|burn|break|end|beat|make you)|"
+                       r"(kill|hurt|gut|stab|cut|burn|beat|break|strangle) you|you('ll| will) (regret|die|pay|bleed|suffer)|"
+                       r"threaten|intimidate|last chance|before i (kill|hurt|cut|break|lose)|don'?t make me)\b", re.I)
 # a reply that sounds like a request: worth checking for a forgotten [quest] tag
 REQUEST_RE = re.compile(r"\b(find|bring|fetch|deliver|retrieve|recover|return|go to|seek|speak (to|with)|talk to|kill|slay|"
                         r"deal with|fulfil+|help me|i need you|would you|could you|will you|you must)\b", re.I)
@@ -260,30 +271,8 @@ def create_player(name, race_id, class_id, scores):
                       "race": r["name"], "class": c["name"], "base_abilities": sorted(scores, reverse=True)}}
 
 
-def generate_scenario(llm, seed=None):
-    """Ask the LLM for a new open-ended starting scenario in this world. No hard goal: it can't finish the 3 fixed ones."""
-    seed = seed or load_seed()
-    lcode = {v["short"]: k for k, v in seed["locations"].items()}
-    ccode = {v["short"]: k for k, v in seed["characters"].items()}
-    locs = ", ".join(f"[{v['short']}] {v['name']}" for v in seed["locations"].values())
-    chars = ", ".join(f"({v['short']}) {v['name']}, {v['class']}" for v in seed["characters"].values())
-    sc = llm.structured("You design starting scenarios for a tabletop RPG set in an existing world. Refer to places and characters "
-                        "only by the shorthand codes listed.", [{"role": "user", "content":
-        f"World: {seed['world']['summary']}\nLore: {' '.join(seed['world']['lore'])}\nPlaces: {locs}\nCharacters: {chars}\n"
-        f"Existing scenarios (do not repeat): {', '.join(s['title'] for s in seed['scenarios'].values())}\n"
-        "Create a new scenario for a level-1 adventurer."}], "scenario", max_tokens=900)
-    code = lambda x: str(x).strip("()[]{} ").upper()
-    pm = {"characters": {ccode[code(k)]: v for k, v in (sc.get("player_memories") or {}).items() if code(k) in ccode}}
-    return {"id": "custom", "title": str(sc.get("title", "A New Road"))[:80],
-            "start": lcode.get(code(sc.get("start")), "harrowgate_square"), "clock": 480,
-            "background": str(sc.get("background", ""))[:1000], "mission": str(sc.get("mission", ""))[:500],
-            "items": [{"id": "potion_healing", "qty": 1}], "goal": None, "ending": "",
-            "player_memories": {"characters": {k: [str(t)[:300] for t in v][:3] for k, v in pm.get("characters", {}).items()
-                                               if k in seed["characters"] and isinstance(v, list)}}}
-
-
 HELP = [
-    ("/help", "this list"), ("/look", "describe where you are"), ("/map", "world map with your location"),
+    ("/help", "this list"), ("/look", "describe where you are"), ("/map [page]", "map page with your location (Left/Right: other pages, e.g. building interiors)"),
     ("/scene", "ASCII picture of the scene (drawn by the LLM, changes every time)"),
     ("/go <exit>", "travel (also /move); in combat this flees"),
     ("/flee <exit>", "get past guards blocking you, or out of a fight (they get opportunity attacks)"), ("/who", "who is here and how they feel about you"),
@@ -460,7 +449,7 @@ class Game(Spellcasting, ItemEffects, References):
     def persuasion_outcome(self, cid):
         """Decided BEFORE the NPC replies, so the LLM can only say what the rules allow.
         Returns {"ok": bool, "why": text for the LLM, "show": [lines to print if the player asked]}.
-        Gate (fixed relationship) -> cooldown after a failed roll -> Charisma (Persuasion) roll vs DC."""
+        Gate (fixed relationship) -> lockout after a failed roll -> Charisma (Persuasion) roll vs DC."""
         c, p = self.chars[cid], self.player
         need, kind = self.persuade_need(cid), self.seed["characters"].get(cid, {}).get("fixed", {}).get("type", "commoner")
         if need is None or need > 100:
@@ -468,22 +457,64 @@ class Game(Spellcasting, ItemEffects, References):
         if c["attitude"] < need:
             return {"ok": False, "why": f"you don't trust them enough yet (relationship {c['attitude']:+d}, you need {need:+d})",
                     "show": [(f"({c['name']} ({kind}) won't be persuaded: needs relationship {need:+d}, you have {c['attitude']:+d}.)", "dim")]}
-        if self.state["clock"] < c.get("persuade_cd", -1):
-            return {"ok": False, "why": "they already failed to convince you within the hour",
-                    "show": [(f"({c['name']} already refused you; give it some time before asking again.)", "dim")]}
+        if self.locked_out(cid, "persuasion"):
+            return {"ok": False, "why": "they just failed to convince you",
+                    "show": [(f"({c['name']} already refused you; try again in {self.locked_out(cid, 'persuasion')} turn(s).)", "dim")]}
         v = self.seed["characters"].get(cid, {}).get("fixed", {}).get("values", {})
         dc = max(5, 10 + (10 - v.get("trust", 5)) // 2 + v.get("power", 5) // 2 - (c["attitude"] - need) // 20)
         bonus = mod(p["abilities"]["cha"]) + (p["proficiency"] if "persuasion" in p.get("skills", []) else 0)
         nat, txt = d20()
         ok = nat + bonus >= dc
         show = [(f"Persuasion check: {txt}{bonus:+d} = {nat + bonus} vs DC {dc} - {'success' if ok else 'fail'}", "dim")]
-        return {"ok": ok, "roll": True, "why": "their words win you over" if ok else "their words don't convince you this time",
+        return {"ok": ok, "roll": True, "kind": "persuasion", "dc": dc, "total": nat + bonus,
+                "why": "their words win you over" if ok else "their words don't convince you this time",
                 "show": show if ok else show + [(f"{c['name']} isn't convinced.", "react")]}
+
+    def intimidation_outcome(self, cid):
+        """A threat: Charisma (Intimidation) vs DC 10 + the NPC's Insight + courage and power above/below 5 (5e-style).
+        No relationship gate - fear works on strangers - but courage 10 means fearless. Success: they comply this turn.
+        Either way they like you less; a failed threat locks threats on them for a few turns (lock_out)."""
+        c, p = self.chars[cid], self.player
+        src = self.seed["characters"].get(cid, {})
+        v = src.get("fixed", {}).get("values", {})
+        if v.get("courage", 5) >= 10:
+            return {"ok": False, "kind": "intimidation", "why": "you fear nothing, least of all them",
+                    "show": [(f"({c['name']} is fearless - threats don't work.)", "dim")]}
+        if self.locked_out(cid, "intimidation"):
+            return {"ok": False, "kind": "intimidation", "why": "they already tried to scare you and failed",
+                    "show": [(f"({c['name']} already called your bluff; try again in {self.locked_out(cid, 'intimidation')} turn(s).)", "dim")]}
+        insight = src.get("skills", {}).get("insight", mod(src.get("abilities", {}).get("wis", 10)))
+        dc = max(5, 10 + insight + (v.get("courage", 5) - 5) + (v.get("power", 5) - 5) // 2)
+        bonus = mod(p["abilities"]["cha"]) + (p["proficiency"] if "intimidation" in p.get("skills", []) else 0)
+        nat, txt = d20()
+        ok = nat + bonus >= dc
+        show = [(f"Intimidation check: {txt}{bonus:+d} = {nat + bonus} vs DC {dc} - {'success' if ok else 'fail'}", "dim")]
+        return {"ok": ok, "roll": True, "kind": "intimidation", "dc": dc, "total": nat + bonus, "why": "their threat frightens you" if ok else "their threat doesn't scare you",
+                "show": show + [(f"{c['name']} {'is cowed' if ok else 'is not afraid'}.", "react")]}
+
+    def locked_out(self, cid, kind):
+        """Turns left before the player may try this social roll (persuasion / intimidation) on this NPC again; 0 = now."""
+        until = self.chars[cid].get("locked", {}).get(kind)
+        return 0 if until is None else max(0, until - self.state.get("turn", 0) + 1)
+
+    def lock_out(self, cid, out):
+        """After a failed social roll the player can't try it on this NPC for 1-5 turns: 1, plus 1 per 4 points it missed by.
+        Combat rolls never lock anything."""
+        if out and not out["ok"] and out.get("roll") and not out.get("locked"):
+            out["locked"] = n = min(5, 1 + (out["dc"] - out["total"] - 1) // 4)
+            self.chars[cid].setdefault("locked", {})[out["kind"]] = self.state.get("turn", 0) + n
+            self.say(f"(You can't try {out['kind']} on {self.chars[cid]['name']} again for {n} turn(s).)", "dim")
 
     def persuasion_text(self, cid):
         out = getattr(self, "_persuasion", None)
         if not out:
             return "no request is possible right now."
+        if out.get("kind") == "intimidation":
+            return (f"The player is THREATENING you. You are frightened ({out['why']}): give in to what they demand - answer their "
+                    "questions, and agree if they ask you to come, go somewhere or hand over an item (add the matching tag) - "
+                    "but show your fear and resentment." if out["ok"] else
+                    f"The player is THREATENING you, and it fails ({out['why']}). Refuse in character - angry, mocking or "
+                    "defiant - do NOT add [go], [follow] or [give], and add [refuse] on its own line.")
         if out["ok"]:
             return (f"If the player asks you to come with them, go somewhere, or hand over an item, you AGREE ({out['why']}) "
                     "and add the matching tag.")
@@ -495,10 +526,9 @@ class Game(Spellcasting, ItemEffects, References):
         """Report the outcome decided before the reply (or decide now if there was none, e.g. scripted callers)."""
         out = getattr(self, "_persuasion", None) or self.persuasion_outcome(cid)
         self._persuasion = None  # one report per reply
-        for line in out["show"]:
+        for line in [] if out.get("shown") else out["show"]:
             self.say(*line)
-        if not out["ok"] and out.get("roll"):
-            self.chars[cid]["persuade_cd"] = self.state["clock"] + 60
+        self.lock_out(cid, out)
         return out["ok"]
 
     def can_leave(self, cid):
@@ -810,6 +840,7 @@ class Game(Spellcasting, ItemEffects, References):
         line = line.strip()
         if not line:
             return []
+        self.state["turn"] = self.state.get("turn", 0) + 1  # one per command: social-roll lockouts count these
         if self.state.get("dead"):
             self.say("You are dead. Start a new game.", "err")
             return self.out
@@ -981,12 +1012,49 @@ Nobody moves, fights or hands anything over."""
         self.add_memory("player", "characters", cv["a"], f"Overheard {a['name']} and {b['name']}: {note}")
 
     def cmd_map(self, arg=""):
-        img = HERE / PORTRAITS["map"]
-        if not img.exists():
-            self.say(f"Map image missing: {img}", "err")
-            return
-        self.overlay = {"kind": "full", "title": "Map of the Vale", "caption": "",
-                        "art": {"image": str(img), "labels": PORTRAITS.get("map_labels", [])}}
+        """/map [page number or name]: the page with your location, or the one asked for. Left/Right flip pages."""
+        pages = PORTRAITS.get("maps", [])
+        if not pages:
+            return self.say("This world has no map.", "err")
+        a = arg.strip().lower()
+        i = (int(a) - 1 if a.isdigit() else next((n for n, m in enumerate(pages) if a and a in m["name"].lower()), None)) if a else None
+        self.overlay = self.map_overlay(map_page(self.loc()["name"])[0] if i is None else max(0, min(i, len(pages) - 1)))
+
+    def map_overlay(self, i, highlight=None):
+        """Map page i as a full-screen overlay (highlight = a label name to mark). A page without a picture yet shows its
+        labels on a blank page."""
+        pages = PORTRAITS["maps"]
+        i %= len(pages)
+        m = pages[i]
+        img = m.get("image") and HERE / m["image"]
+        art = {"image": str(img), "labels": m["labels"]} if img and img.exists() else {"labels": m["labels"]}
+        return {"kind": "full", "title": f"Map: {m['name']}" + (f" (page {i + 1}/{len(pages)})" if len(pages) > 1 else ""),
+                "caption": "", "art": art, "page": i, "pages": len(pages), "highlight": highlight}
+
+    def map_find(self, query):
+        """Map-screen search by place name or shorthand code (or a page's name).
+        -> {"overlay": ...} (the page, place highlighted), {"ask": [(option, overlay), ...]} when the place is the way into
+        a page of its own (open that page, or find the place itself), or {"error": text}."""
+        q = query.strip().strip("[]").lower()
+        if not q:
+            return {"error": "Type a place name or its code."}
+        pages = PORTRAITS.get("maps", [])
+        page = next((n for n, m in enumerate(pages) if q in (m["name"].lower(), m["name"].lower().removeprefix("the "))), None)
+        if page is not None:
+            return {"overlay": self.map_overlay(page)}
+        name = lambda lid: self.locs[lid]["name"]
+        hits = ([l for l in self.locs if self.short("locs", l).lower() == q] or [l for l in self.locs if name(l).lower() in (q, "the " + q)]
+                or [l for l in self.locs if q in name(l).lower()])
+        if not hits:
+            return {"error": f"No place called '{query.strip()}' on the map."}
+        lid = hits[0]
+        here, lab = map_page(name(lid))
+        found = self.map_overlay(here, lab and lab[0])
+        inner = sorted({map_page(name(e["to"]))[0] for e in self.locs[lid]["exits"].values()} - {here})
+        if inner:  # a doorway to another page (e.g. the island over the Iron Cube): which one did they mean?
+            return {"ask": [(f"Open the {pages[p]['name'].removeprefix('The ')} page", self.map_overlay(p)) for p in inner]
+                    + [(f"Find {name(lid)} on the {pages[here]['name'].removeprefix('The ')} map", found)]}
+        return {"overlay": found}
 
     def cmd_scene(self, arg=""):
         if not self.llm:
@@ -1944,13 +2012,25 @@ PERSUASION THIS TURN (decided by the game's rules - obey it): {self.persuasion_t
                     f"how {c['name']} reacts. Put words in speech only if {c['name']} would say something aloud (else leave it empty).")
         else:
             self.say(f'You: "{text}"', "you")
+        threat = not event and bool(THREAT_RE.search(text))
+        asking = not event and bool(PERSUADE_RE.search(text))
+        self._persuasion = (self.intimidation_outcome(cid) if threat else
+                            self.persuasion_outcome(cid) if self.llm or asking else None)
+        if threat or asking:  # the player is trying: show the roll now, before the reply
+            for line in self._persuasion["show"]:
+                self.say(*line)
+            self._persuasion["shown"] = True
+            self.lock_out(cid, self._persuasion)
+        if threat:  # a threat sours them whether it works or not (outside the volatility cap: fear isn't a mood swing)
+            c["attitude"] = max(-100, c["attitude"] - (5 if self._persuasion["ok"] else 10))
+            self.add_memory(cid, "characters", "player", f'{self.player["name"]} threatened me: "{text[:200]}". '
+                            + ("I was afraid and gave in." if self._persuasion["ok"] else "I wasn't scared."))
         if not self.llm:
             reply = (c["greeting"] if c["attitude"] > -20 else c["hostile_line"]) if not event else ""
         else:
             hist = self.history.setdefault(cid, [])
             self.note_refs(cid, self.refs_in(text))
             try:
-                self._persuasion = self.persuasion_outcome(cid)
                 r = self.llm.structured(self.npc_prompt(cid, text), hist[-12:] + [{"role": "user", "content": text}], "npc_reply")
             except Exception as e:
                 self.say(f"(LLM error: {e})", "err")
