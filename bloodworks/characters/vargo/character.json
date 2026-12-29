@@ -1,0 +1,77 @@
+{
+  "level": 1,
+  "speed": 30,
+  "inventory": [
+    {
+      "id": "ioun_stones",
+      "qty": 1
+    }
+  ],
+  "attacks": [
+    {
+      "name": "Bone Staff",
+      "to_hit": 9,
+      "damage": "1d8+3",
+      "range": 5
+    },
+    {
+      "name": "Deathly Ray",
+      "to_hit": 9,
+      "damage": "8d6",
+      "range": 120
+    }
+  ],
+  "equipped": {
+    "main_hand": null,
+    "off_hand": null,
+    "armor": null,
+    "belt": []
+  },
+  "attitude": 0,
+  "talkable": true,
+  "aggressive": false,
+  "alive": true,
+  "greeting": "(two skulls speak) Guests! Real guests. (the third giggles) Please, sit. We are prisoners here too.",
+  "hostile_line": "(all three heads scream) Your skull will serve us better than you ever did.",
+  "fixed": {
+    "temperament": "intelligent, charismatic, patient, megalomaniacal",
+    "values": {
+      "volatility": 3,
+      "power": 10,
+      "courage": 6,
+      "greed": 7,
+      "honesty": 2,
+      "loyalty": 3,
+      "trust": 2
+    },
+    "speech": "Two heads finish each other's sentences, warm and reasonable; the third giggles and slurps.",
+    "secrets": [
+      "Three seditious adventurers fused by Earl Andromalius into one undead and imprisoned for centuries. Freed when the curse took the cube.",
+      "Built the Six-Face Throne and controls the cube with two heads and Sladek. Wants to graft the heads of clever visitors (Int 14+) onto its shoulders, up to six, to awaken the cube, then conquer the land.",
+      "Pretends to be trapped too and asks for help against the yugoloths. Will not mention that anyone can attune to the throne.",
+      "Wears keys to its chamber and the treasury. Carries Sladek's Ioun stones."
+    ],
+    "type": "monster"
+  },
+  "name": "Vargo",
+  "kind": "monster",
+  "race": "Skull Lord",
+  "class": "Skull Lord",
+  "location": "vargo_chamber",
+  "description": "A tall undead in tattered green and gold robes with three skulls on its shoulders. Two speak; the third babbles and sucks Styx water through a straw. Six Ioun stones circle it.",
+  "abilities": {
+    "str": 14,
+    "dex": 16,
+    "con": 17,
+    "int": 18,
+    "wis": 17,
+    "cha": 21
+  },
+  "ac": 19,
+  "max_hp": 105,
+  "multiattack": 3,
+  "short": "VAR",
+  "id": "vargo",
+  "hp": 105,
+  "home": "vargo_chamber"
+}

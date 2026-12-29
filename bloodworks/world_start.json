@@ -1,0 +1,1800 @@
+{
+  "world": {
+    "name": "the Vale of Vellmoor",
+    "summary": "A damp, misty valley of old covenants. Harrowgate is the market town at its heart; the Greymist road climbs west to the abandoned Hollow manor; the marsh road runs south to the fishing village of Reedwater and the Frogmire beyond, where the frog-faced Mirefolk live. Magic is rare and feared, the dead do not always rest, and old debts are always collected.",
+    "lore": [
+      "The Dawn's Covenant: a century ago the priests of Dawn bound Harrowgate's dead to sleep in exchange for a yearly tithe of silver laid on the altar of the crypt beneath the cemetery. If the tithe leaves the altar, the dead wake.",
+      "The Lantern Guild of Harrowgate collects debts and keeps the town's covenants. Its agents carry a brass seal; by covenant law only a sworn Guild agent may return a stolen tithe.",
+      "The Hollow family ruled the valley until Lady Ysolde Hollow, terrified of death, bound her soul into a heart-shaped locket in her cellar shrine. The family died out or fled; the manor has stood empty for forty years, and mist follows the road to it.",
+      "The Jade Toad is Reedwater's holy idol. While it sits in the village shrine the marsh stays in its banks. Reedwater's marsh-witches bound it with witchlight so that only a bearer of their blessed reed can lift it.",
+      "The Mirefolk are frog-faced marsh people. Most trade fish and reeds peacefully; their chief Gulpmaw has grown greedy and bold."
+    ]
+  },
+  "locations": {
+    "harrowgate_square": {
+      "name": "Harrowgate Square",
+      "area": "harrowgate",
+      "description": "Cobbles slick with drizzle ring a dry fountain topped by a bronze lantern-bearer. Shuttered shops lean together and a notice board flutters with bounties. Smoke curls from the Rusty Lantern tavern, the Temple of Dawn's white bell-tower rises behind it, and the cemetery gate creaks at the end of a muddy lane, and a steep cobbled lane climbs to the grey walls of Harrow Keep.",
+      "exits": {
+        "tavern": {
+          "to": "rusty_lantern",
+          "miles": 0.05
+        },
+        "temple": {
+          "to": "temple_of_dawn",
+          "miles": 0.05
+        },
+        "cemetery": {
+          "to": "harrowgate_cemetery",
+          "miles": 0.2
+        },
+        "greymist": {
+          "to": "greymist_road",
+          "miles": 4
+        },
+        "reedwater": {
+          "to": "reedwater",
+          "miles": 6
+        },
+        "keep": {
+          "to": "harrow_keep",
+          "miles": 0.3
+        }
+      },
+      "items": [],
+      "hidden": {
+        "dc": 12,
+        "items": [
+          {
+            "id": "potion_healing",
+            "qty": 1
+          }
+        ],
+        "gold": 0,
+        "text": "Behind a loose stone in the fountain's rim someone has hidden a Potion of Healing."
+      },
+      "short": "HS",
+      "characters": [
+        "captain_varn",
+        "guardsman_brisk",
+        "wick"
+      ],
+      "starting_memories": {
+        "captain_varn": {
+          "characters": {
+            "pell": [
+              "The halfling Pell has been flush with coin lately. Pickpockets are never flush."
+            ],
+            "brannoc": [
+              "Brannoc served with me on the border. Trustworthy, talks too much."
+            ],
+            "chief_gulpmaw": [
+              "Reedwater sent word that the Mirefolk chief Gulpmaw has been raiding their nets. Not my jurisdiction."
+            ]
+          },
+          "locations": {
+            "harrowgate_cemetery": [
+              "My guards refuse to patrol the cemetery at night since the graves started heaving."
+            ],
+            "greymist_road": [
+              "Travellers vanish in the mist on the Greymist road. I don't send patrols past the old hag's hut."
+            ]
+          }
+        },
+        "wick": {
+          "locations": {
+            "harrowgate_square": [
+              "Every kid in Harrowgate knows the rhyme: 'Pay the tithe, the dead lie tight; miss the tithe, they walk at night.'",
+              "Three nights back, past midnight, a little halfling in a big green coat ran past the fountain from the cemetery lane, white as chalk and empty-handed.",
+              "The Guild nails debts to the notice board. When a name gets crossed out in red, nobody sees that person again for a while.",
+              "The bronze lantern-bearer on the fountain went up the year the Lantern Guild signed the covenant. The fountain's been dry ever since."
+            ]
+          }
+        },
+        "guardsman_brisk": {
+          "locations": {
+            "harrowgate_square": [
+              "Captain Varn has doubled the night watch since the cemetery graves started heaving.",
+              "The Dawn priests bound the dead under Harrowgate a century ago. Each season the tithe is carried to the crypt altar to keep the bargain.",
+              "By standing order nobody goes up to Hollow House. That order's older than me - since Lady Ysolde died.",
+              "The marsh road floods worse every week. Reedwater folk come through here begging sandbags."
+            ]
+          }
+        }
+      },
+      "objects": []
+    },
+    "rusty_lantern": {
+      "name": "The Rusty Lantern",
+      "area": "harrowgate",
+      "description": "A low-beamed tavern that smells of peat smoke, spilled ale and wet wool. A dented lantern hangs over the bar, never lit. A few locals hunch over their cups and stop talking when strangers come in.",
+      "exits": {
+        "square": {
+          "to": "harrowgate_square",
+          "miles": 0.05
+        }
+      },
+      "items": [],
+      "hidden": {
+        "dc": 14,
+        "items": [],
+        "gold": 6,
+        "text": "Wedged between two floorboards under a corner table you find 6 silver coins - old tithe silver, stamped with the Dawn sigil."
+      },
+      "short": "RL",
+      "characters": [
+        "brannoc",
+        "hob_carter",
+        "pell"
+      ],
+      "starting_memories": {
+        "brannoc": {
+          "characters": {
+            "pell": [
+              "Pell paid for a round with old tithe silver two nights ago - coins stamped with the Dawn sigil. Then he jumped at every creak of the door.",
+              "Pell owes me eleven copper from last month."
+            ],
+            "sister_maren": [
+              "Sister Maren came in white as chalk this morning and asked whether anyone had seen the tithe coffer. Bad sign."
+            ],
+            "captain_varn": [
+              "Captain Varn and I served together on the border. She's honest but has no patience for fools."
+            ],
+            "elder_fennick": [
+              "Fennick's boy came up from Reedwater last week asking for rope and lamp oil. Said the marsh is rising."
+            ],
+            "widow_hesk": [
+              "Old Hesk on the Greymist road reads fortunes. Folk say she knew the Hollows."
+            ]
+          },
+          "locations": {
+            "rusty_lantern": [
+              "I've run the Lantern for twenty years. The lantern over the bar has never been lit - it's a Guild joke about debts never being paid off."
+            ],
+            "harrowgate_cemetery": [
+              "Oswin swears he heard scratching under the graves. Since the tithe went missing, nobody walks past the cemetery after dark."
+            ],
+            "frogmire": [
+              "Mirefolk traders used to sell eels here. They stopped coming two months ago."
+            ]
+          }
+        },
+        "pell": {
+          "characters": {
+            "ghoul_mortgrim": [
+              "That thing in the crypt - grey skin, long fingers, teeth. It came out of the bone pile when I lifted the coffer. I still dream about it."
+            ],
+            "brannoc": [
+              "Brannoc keeps looking at me funny since I paid with those coins. Shouldn't have spent them here."
+            ],
+            "captain_varn": [
+              "Captain Varn would hang me if she knew. Avoid her."
+            ],
+            "chief_gulpmaw": [
+              "Sold a silver frog brooch to a Mirefolk trader for his chief, Gulpmaw. Frogs love shiny frogs. Good money."
+            ]
+          },
+          "locations": {
+            "tithe_crypt": [
+              "The altar in the crypt held a little iron coffer. Easy job, I thought. No guards. Now I know why - the dead were the guards."
+            ],
+            "harrowgate_cemetery": [
+              "I dropped my dagger somewhere by the crypt steps while running. If anyone finds it, it has my initials."
+            ]
+          }
+        },
+        "hob_carter": {
+          "locations": {
+            "rusty_lantern": [
+              "The Greymist road swallows sound - you can't hear your own cart wheels. I won't pass the dark manor on the ridge after noon.",
+              "There's a widow in a crooked hut at the fork on the Greymist road. Folk pay her to read their fortunes. She's never once been wrong, they say.",
+              "The marsh road to Reedwater floods more each week. The Reedwater nets have come up empty since their shrine idol went missing.",
+              "I've hauled for the Temple: the tithe chest goes down to the crypt on a covered cart, with four priests singing."
+            ]
+          }
+        }
+      },
+      "objects": []
+    },
+    "temple_of_dawn": {
+      "name": "Temple of Dawn",
+      "area": "harrowgate",
+      "description": "A whitewashed hall with tall east windows. Candles gutter before a bare stone altar where the tithe chest is usually displayed before it is carried below. Faded murals show priests binding pale figures into the earth.",
+      "exits": {
+        "square": {
+          "to": "harrowgate_square",
+          "miles": 0.05
+        }
+      },
+      "items": [],
+      "hidden": null,
+      "short": "TD",
+      "characters": [
+        "sister_maren"
+      ],
+      "starting_memories": {
+        "sister_maren": {
+          "characters": {
+            "oswin": [
+              "Oswin the gravekeeper reported scratching beneath the graves the night the coffer vanished."
+            ],
+            "lady_ysolde": [
+              "As an acolyte I served at Hollow House. Lady Ysolde kept black candles that never burned down. I was glad when I was sent away."
+            ],
+            "captain_varn": [
+              "Captain Varn's guards will not go into the crypt. I do not blame them."
+            ]
+          },
+          "locations": {
+            "tithe_crypt": [
+              "The tithe coffer was taken from the crypt altar three nights ago. Since then the dead have begun to wake."
+            ],
+            "temple_of_dawn": [
+              "Every year the town's silver is blessed on this altar and carried down to the crypt. It has never been stolen before."
+            ]
+          }
+        }
+      },
+      "objects": []
+    },
+    "harrowgate_cemetery": {
+      "name": "Harrowgate Cemetery",
+      "area": "harrowgate",
+      "description": "Leaning headstones and sunken graves under black yews. Several graves have been disturbed from below - the soil is pushed up, not dug down. Stone steps lead down to an iron crypt door that hangs open.",
+      "exits": {
+        "square": {
+          "to": "harrowgate_square",
+          "miles": 0.2
+        },
+        "crypt": {
+          "to": "tithe_crypt",
+          "miles": 0.01
+        }
+      },
+      "items": [],
+      "hidden": {
+        "dc": 13,
+        "items": [
+          {
+            "id": "pells_dagger",
+            "qty": 1
+          },
+          {
+            "id": "ring_of_ineptitude",
+            "qty": 1
+          }
+        ],
+        "gold": 0,
+        "text": "Half-trodden into the mud by the crypt steps lies a small engraved dagger, the hilt marked 'P.Q.'"
+      },
+      "short": "HC",
+      "characters": [
+        "granny_wenna",
+        "oswin"
+      ],
+      "starting_memories": {
+        "oswin": {
+          "characters": {
+            "pell": [
+              "Three nights back I saw a little fellow - halfling, green coat - sneak down the crypt steps with a sack. He came running out without it, screaming."
+            ],
+            "sister_maren": [
+              "I told Sister Maren about the scratching. She went pale as milk."
+            ]
+          },
+          "locations": {
+            "harrowgate_cemetery": [
+              "The graves are pushing up from below. Never seen that in forty years of digging."
+            ],
+            "tithe_crypt": [
+              "I won't go down there now. Something moves in the bone corner. Long grey fingers."
+            ]
+          }
+        },
+        "granny_wenna": {
+          "locations": {
+            "harrowgate_cemetery": [
+              "Grave-moss grows best on the old covenant graves by the crypt steps. It's been blackening since the soil started pushing up.",
+              "Mort Grimsby the moneylender was buried here twenty years back with half the town owing him - and him owing the Guild. Folk spat on his grave.",
+              "Oswin's kept these graves forty years. He's never been frightened before. He is now.",
+              "On the night the crypt door was found open, I heard something scraping below, and a man screaming as he ran."
+            ]
+          }
+        }
+      },
+      "objects": []
+    },
+    "tithe_crypt": {
+      "name": "The Tithe Crypt",
+      "area": "harrowgate",
+      "description": "A cold vault of niches and bones. In the centre stands the covenant altar - empty. Scratches cover the walls, and something has dragged bones into a nest in the far corner.",
+      "exits": {
+        "cemetery": {
+          "to": "harrowgate_cemetery",
+          "miles": 0.01
+        }
+      },
+      "items": [],
+      "hidden": {
+        "dc": 14,
+        "items": [
+          {
+            "id": "funeral_wrappings",
+            "qty": 1
+          }
+        ],
+        "gold": 0,
+        "text": "In a niche of the crypt wall lies a bundle of embalmed linen."
+      },
+      "short": "TC",
+      "characters": [
+        "ghoul_mortgrim",
+        "skeleton_guard"
+      ],
+      "starting_memories": {
+        "skeleton_guard": {
+          "characters": {},
+          "locations": {
+            "tithe_crypt": [
+              "The silver was ours. The covenant is broken. Wake. Guard."
+            ]
+          }
+        },
+        "ghoul_mortgrim": {
+          "characters": {
+            "pell": [
+              "A little thief lifted the silver and woke Mortgrim. It dropped Mortgrim's silver and ran. Mortgrim remembers its smell."
+            ]
+          },
+          "locations": {
+            "tithe_crypt": [
+              "Mortgrim slept a hundred years under the covenant. Now the silver is off the altar and Mortgrim is awake and hungry. The silver is Mortgrim's. They owed Mortgrim."
+            ]
+          }
+        }
+      },
+      "objects": []
+    },
+    "greymist_road": {
+      "name": "The Greymist Road",
+      "area": "greymist",
+      "description": "A rutted road climbing between dead birches. Mist pools in the hollows and swallows sound. A crooked hut with a smoking chimney sits by a fork; one way climbs to a dark manor on the ridge, another drops toward the marsh.",
+      "exits": {
+        "harrowgate": {
+          "to": "harrowgate_square",
+          "miles": 4
+        },
+        "manor": {
+          "to": "hollow_house",
+          "miles": 1
+        },
+        "reedwater": {
+          "to": "reedwater",
+          "miles": 3
+        }
+      },
+      "items": [],
+      "hidden": {
+        "dc": 14,
+        "items": [
+          {
+            "id": "shield_of_missile_attraction",
+            "qty": 1
+          }
+        ],
+        "gold": 0,
+        "text": "Half-buried in the ditch by a toppled cart lies a painted shield."
+      },
+      "short": "GR",
+      "characters": [
+        "player",
+        "widow_hesk"
+      ],
+      "starting_memories": {
+        "widow_hesk": {
+          "characters": {
+            "lady_ysolde": [
+              "Lady Ysolde Hollow bound her heart into a locket in her cellar shrine. Her shade walks the house and the mist. She is waiting for her blood to come home."
+            ],
+            "tamsin": [
+              "A little ghost girl, Tamsin Hollow, still plays in the manor. She is not dangerous - she is frightened of her great-grandmother."
+            ],
+            "elder_fennick": [
+              "My brother Fennick is elder in Reedwater. He frets about the Jade Toad stolen by the frog-chief."
+            ],
+            "sister_maren": [
+              "Maren served at the manor as a girl. She saw the black candles too."
+            ]
+          },
+          "locations": {
+            "hollow_house": [
+              "The black armor by the cellar door is no statue. It guards the shrine and moves for no one but a Hollow."
+            ],
+            "greymist_road": [
+              "The mist thickens at dusk. Those who follow lights in it do not come back."
+            ]
+          }
+        }
+      },
+      "objects": []
+    },
+    "hollow_house": {
+      "name": "Hollow House",
+      "area": "greymist",
+      "description": "The grand hall of a rotting manor. Portraits with scratched-out faces line the stairs. Dust lies thick everywhere except on a path of small bare footprints. A suit of black armor stands before the cellar door.",
+      "exits": {
+        "road": {
+          "to": "greymist_road",
+          "miles": 1
+        },
+        "cellar": {
+          "to": "hollow_cellar",
+          "miles": 0.01
+        }
+      },
+      "items": [],
+      "hidden": {
+        "dc": 12,
+        "items": [
+          {
+            "id": "ysolde_diary",
+            "qty": 1
+          },
+          {
+            "id": "potion_healing",
+            "qty": 1
+          }
+        ],
+        "gold": 15,
+        "text": "In a writing desk you find a diary, a Potion of Healing and 15 gold coins."
+      },
+      "short": "HH",
+      "characters": [
+        "grey_maid",
+        "hollow_armor",
+        "tamsin"
+      ],
+      "starting_memories": {
+        "tamsin": {
+          "characters": {
+            "lady_ysolde": [
+              "Grandmother Ysolde is in the cellar. She is cold and she wants to be warm again. She says when family comes home she'll wear them like a new dress."
+            ],
+            "hollow_armor": [
+              "The big black armor won't let anyone into the cellar. It hit a man once. He didn't get up."
+            ]
+          },
+          "locations": {
+            "hollow_house": [
+              "This was my house. I died of fever when I was nine. I'm not allowed to leave."
+            ],
+            "hollow_cellar": [
+              "Grandmother's heart is in a little silver locket in the cellar. It goes thump, thump."
+            ]
+          }
+        },
+        "hollow_armor": {
+          "characters": {},
+          "locations": {
+            "hollow_house": [
+              "Guard the cellar door. Let none pass."
+            ]
+          }
+        },
+        "grey_maid": {
+          "locations": {
+            "hollow_house": [
+              "I served Lady Ysolde. She scratched out the faces of every family portrait that ever defied her.",
+              "The little one still plays on the stairs. Hers are the only footprints in the dust.",
+              "The black armour at the cellar door was the mistress's own guard. It obeys family blood and nothing else.",
+              "In her last nights the mistress went down to the cellar and never let any of us follow."
+            ]
+          }
+        }
+      },
+      "objects": []
+    },
+    "hollow_cellar": {
+      "name": "The Cellar Shrine",
+      "area": "greymist",
+      "description": "A vaulted cellar turned into a shrine. Black candles that never burn down surround a stone basin carved with serpents. The air is so cold your breath hangs still.",
+      "exits": {
+        "house": {
+          "to": "hollow_house",
+          "miles": 0.01
+        }
+      },
+      "items": [
+        {
+          "id": "heart_locket",
+          "qty": 1,
+          "guarded_by": "lady_ysolde"
+        }
+      ],
+      "hidden": {
+        "dc": 14,
+        "items": [
+          {
+            "id": "idol_of_torpor",
+            "qty": 1
+          }
+        ],
+        "gold": 0,
+        "text": "Behind a loose brick sits a small stone figure, curled as if asleep."
+      },
+      "short": "CS",
+      "characters": [
+        "lady_ysolde"
+      ],
+      "starting_memories": {
+        "lady_ysolde": {
+          "characters": {
+            "tamsin": [
+              "My great-granddaughter Tamsin still hides upstairs. Useless child; she died too young to be of use."
+            ],
+            "sister_maren": [
+              "A girl from the Dawn temple once served here. She saw too much and was sent away."
+            ]
+          },
+          "locations": {
+            "hollow_cellar": [
+              "I bound my heart into the locket on this shrine forty years ago. Death cannot take me while it beats.",
+              "Only my own blood could break it. So I wait for my blood to come home, and when it does, I shall be warm again."
+            ]
+          }
+        }
+      },
+      "objects": [
+        "heart_locket"
+      ]
+    },
+    "reedwater": {
+      "name": "Reedwater",
+      "area": "reedwater",
+      "description": "Stilt houses linked by plank walks above brown water. Nets dry on poles. The little reed-thatched shrine at the centre stands empty, and the waterline on the stilts is higher than it should be.",
+      "exits": {
+        "harrowgate": {
+          "to": "harrowgate_square",
+          "miles": 6
+        },
+        "greymist": {
+          "to": "greymist_road",
+          "miles": 3
+        },
+        "frogmire": {
+          "to": "frogmire",
+          "miles": 2
+        },
+        "docks": {
+          "to": "saltmere_docks",
+          "miles": 1
+        }
+      },
+      "items": [],
+      "hidden": {
+        "dc": 11,
+        "items": [
+          {
+            "id": "rations",
+            "qty": 2
+          }
+        ],
+        "gold": 3,
+        "text": "Under the shrine's steps you find offerings: 2 rations and 3 copper-wrapped coins worth 3 gold."
+      },
+      "short": "REE",
+      "characters": [
+        "elder_fennick",
+        "grandfather_pike",
+        "marta_reedcutter",
+        "nessa"
+      ],
+      "starting_memories": {
+        "elder_fennick": {
+          "characters": {
+            "chief_gulpmaw": [
+              "Gulpmaw's warriors stole the Jade Toad from our shrine a month ago. Since then the marsh has risen two feet."
+            ],
+            "nessa": [
+              "Nessa wants to storm the Frogmire alone. Brave girl, foolish plan."
+            ],
+            "widow_hesk": [
+              "My sister Hesk lives on the Greymist road. She sees things."
+            ],
+            "pell": [
+              "A halfling named Pell sends coin to his little sister here every month. Good brother, whatever else he is."
+            ]
+          },
+          "locations": {
+            "reedwater": [
+              "Without the Jade Toad the water creeps up the stilts each night."
+            ],
+            "sunken_shrine": [
+              "The Mirefolk keep the stolen Toad at their sunken shrine. The witchlight still holds it - they cannot carry it further, so they guard it there."
+            ]
+          }
+        },
+        "nessa": {
+          "characters": {
+            "chief_gulpmaw": [
+              "Gulpmaw is fat and slow but his spear isn't. He never leaves the shrine now."
+            ],
+            "skrill": [
+              "There's a Mirefolk scout named Skrill who skulks near the village. I'd have shot it already if Fennick let me."
+            ]
+          },
+          "locations": {
+            "frogmire": [
+              "A giant frog hunts the Frogmire paths. It hides under the water and grabs from below."
+            ]
+          }
+        },
+        "marta_reedcutter": {
+          "locations": {
+            "reedwater": [
+              "The little shrine's stood empty since the Jade Toad was taken. Since then the water climbs the stilts a hand a night.",
+              "The Mirefolk used to trade eels for salt at the jetty, peaceable enough. Since spring they only come with spears.",
+              "Two summers ago Elder Fennick's boy Arlo nearly drowned in the flood. A stranger pulled him out and left before anyone could thank them.",
+              "The Elder sent a heron off with something tied to its leg last week. He's been watching the road ever since."
+            ]
+          }
+        },
+        "grandfather_pike": {
+          "locations": {
+            "reedwater": [
+              "In my grandfather's day Reedwater and the Mirefolk swore the Toad covenant: the Jade Toad in our shrine holds the marsh back.",
+              "The Sunken Shrine in the Frogmire is older than the Mirefolk. Whoever built it worshipped frogs before the frog-folk did.",
+              "Never go into the Frogmire after dark. Something big hunts there, and the croaking stops just before it strikes.",
+              "The Mirefolk chief has always loved shiny frog-shaped things. Bring him one and he'll talk; take one from him and he'll fight."
+            ]
+          }
+        }
+      },
+      "objects": []
+    },
+    "frogmire": {
+      "name": "The Frogmire",
+      "area": "frogmire",
+      "description": "Knee-deep black water, hummocks of sedge, and a ceaseless croaking that stops whenever you move. Reed markers painted with frog sigils point deeper in.",
+      "exits": {
+        "reedwater": {
+          "to": "reedwater",
+          "miles": 2
+        },
+        "shrine": {
+          "to": "sunken_shrine",
+          "miles": 1
+        }
+      },
+      "items": [],
+      "hidden": {
+        "dc": 14,
+        "items": [
+          {
+            "id": "gauntlets_of_ogre_power",
+            "qty": 1
+          }
+        ],
+        "gold": 0,
+        "text": "Tangled in the roots of a drowned tree hang a pair of huge gauntlets."
+      },
+      "short": "FRO",
+      "characters": [
+        "giant_frog",
+        "skrill"
+      ],
+      "starting_memories": {
+        "giant_frog": {
+          "characters": {},
+          "locations": {
+            "frogmire": [
+              "Warm things wade through. Warm things are food."
+            ]
+          }
+        },
+        "skrill": {
+          "characters": {
+            "chief_gulpmaw": [
+              "Chief Gulpmaw got a silver frog from a dry-skin trader and now wants all frog treasures. He took the green Toad from the stilt-village.",
+              "Gulpmaw limps on his left side. Old eel bite."
+            ],
+            "nessa": [
+              "The angry dry-skin with the bow shoots at Skrill. Skrill hides from her."
+            ]
+          },
+          "locations": {
+            "sunken_shrine": [
+              "The green Toad will not move from the slab. Witchlight burns any Mirefolk hand. Gulpmaw sits and guards it."
+            ],
+            "frogmire": [
+              "The big frog eats anything. Even Mirefolk."
+            ]
+          }
+        }
+      },
+      "objects": []
+    },
+    "sunken_shrine": {
+      "name": "The Sunken Shrine",
+      "area": "frogmire",
+      "description": "A half-drowned ring of mossy stone pillars. On a raised slab sits a green idol under a halo of faint witchlight. Mirefolk spears are planted around a throne of driftwood.",
+      "exits": {
+        "frogmire": {
+          "to": "frogmire",
+          "miles": 1
+        }
+      },
+      "items": [
+        {
+          "id": "jade_toad",
+          "qty": 1,
+          "guarded_by": "chief_gulpmaw"
+        }
+      ],
+      "hidden": {
+        "dc": 14,
+        "items": [
+          {
+            "id": "stone_of_good_luck",
+            "qty": 1
+          }
+        ],
+        "gold": 0,
+        "text": "In the silt beneath the altar your fingers close on a smooth stone."
+      },
+      "short": "SS",
+      "characters": [
+        "chief_gulpmaw",
+        "mire_warrior"
+      ],
+      "starting_memories": {
+        "chief_gulpmaw": {
+          "characters": {
+            "pell": [
+              "A dry-skin trader sold Great Gulpmaw a silver frog. Shiny! Great Gulpmaw wants MORE frog treasures."
+            ],
+            "elder_fennick": [
+              "The stilt-village elder begs for his green Toad. Great Gulpmaw laughs."
+            ]
+          },
+          "locations": {
+            "sunken_shrine": [
+              "Great Gulpmaw's warriors brought the green Toad here. It will not move further, so Great Gulpmaw sits on it like an egg. MINE."
+            ]
+          }
+        },
+        "mire_warrior": {
+          "characters": {
+            "chief_gulpmaw": [
+              "Obey the chief or be fed to the big frog."
+            ]
+          },
+          "locations": {
+            "sunken_shrine": [
+              "Guard the green Toad."
+            ]
+          }
+        }
+      },
+      "objects": [
+        "jade_toad"
+      ]
+    },
+    "saltmere_docks": {
+      "name": "Saltmere Docks",
+      "area": "reedwater",
+      "description": "A ragged harbour of tarred pilings where the Reedwater marsh opens into a wide brackish mere and, past it, the sea. Fishers mend nets and argue about the fog bank on the horizon. Nobody who sailed into it has come back.",
+      "exits": {
+        "reedwater": {
+          "to": "reedwater",
+          "miles": 1
+        },
+        "sail": {
+          "to": "styx_sea",
+          "miles": 3
+        }
+      },
+      "items": [],
+      "hidden": {
+        "dc": 12,
+        "items": [
+          {
+            "id": "rope",
+            "qty": 1
+          }
+        ],
+        "gold": 3,
+        "text": "Under a coil of broken net you find a good length of rope and a few coins."
+      },
+      "short": "SD",
+      "characters": [
+        "lem",
+        "nameless_monodrone",
+        "saberhagen"
+      ],
+      "starting_memories": {
+        "saberhagen": {
+          "characters": {
+            "sladek": [
+              "Sladek the Blue, a genasi mage of my order, fascinated by geology. He hired a boat and six sailors and sailed for the new island a week ago. Nothing since."
+            ],
+            "lem": [
+              "Lem the priestess of Kelemvor washes the dead here. She says she has been dreaming of evil on that island."
+            ]
+          },
+          "locations": {
+            "styx_sea": [
+              "The black water around the island steals the memories of anyone who drinks it or goes under."
+            ],
+            "changing_island": [
+              "Two weeks ago the island appeared an hour's sail out. Square, fogbound, and covered in what sailors swear are bodies."
+            ]
+          }
+        },
+        "lem": {
+          "characters": {
+            "saberhagen": [
+              "The diviner from the mage's order has been hiring blades all week. Few accepted."
+            ]
+          },
+          "locations": {
+            "changing_island": [
+              "I dreamed a dark warning about that island. Boats come back empty or not at all."
+            ]
+          }
+        },
+        "nameless_monodrone": {
+          "locations": {
+            "changing_island": [
+              "Six face bad. Big break. Death, death, six six death. Wet up. Bad boss down."
+            ]
+          }
+        }
+      },
+      "objects": []
+    },
+    "styx_sea": {
+      "name": "The Styx Sea",
+      "area": "cube",
+      "description": "The blue-green sea meets a current of silty black water that refuses to mix with it. It rings the island for a quarter mile: fresh, colder than the sea, smelling of cassia, natron and tar. Large shapes move under it, ripples with nothing to make them. Floating timber from scuttled ships drifts in the fog.",
+      "exits": {
+        "docks": {
+          "to": "saltmere_docks",
+          "miles": 3
+        },
+        "galley": {
+          "to": "drow_galley",
+          "miles": 0.1
+        },
+        "caravel": {
+          "to": "shadarkai_caravel",
+          "miles": 0.05
+        },
+        "island": {
+          "to": "changing_island",
+          "miles": 0.1
+        }
+      },
+      "items": [],
+      "hidden": null,
+      "short": "STS",
+      "characters": [
+        "hydroloths"
+      ],
+      "starting_memories": {
+        "hydroloths": {
+          "locations": {
+            "styx_sea": [
+              "Our commander summoned this piece of the Styx to quarantine the cube. He went ashore and never came back."
+            ]
+          }
+        }
+      },
+      "objects": []
+    },
+    "drow_galley": {
+      "name": "Derelict Drow Galley",
+      "area": "cube",
+      "description": "A black and lavender trireme drifting in the fog, sails torn, oars smashed. The deck is gory with drow bones, slime-streaked timber and the prints of huge frog-like feet. Below, a hundred chained galley slaves lie dead at their benches, and an iron cage in the hold has been melted open from the inside.",
+      "exits": {
+        "sea": {
+          "to": "styx_sea",
+          "miles": 0.1
+        }
+      },
+      "items": [
+        {
+          "id": "drow_log",
+          "qty": 1
+        }
+      ],
+      "hidden": {
+        "dc": 14,
+        "items": [
+          {
+            "id": "shortsword",
+            "qty": 1
+          },
+          {
+            "id": "potion_healing",
+            "qty": 1
+          },
+          {
+            "id": "cloak_of_protection",
+            "qty": 1
+          }
+        ],
+        "gold": 800,
+        "text": "In the captain's cabin, behind white puffball-coloured hangings, you find a fine shortsword, a potion and a strongbox of 800 gold."
+      },
+      "short": "DDG",
+      "characters": [
+        "bulezaus"
+      ],
+      "starting_memories": {
+        "bulezaus": {
+          "locations": {
+            "drow_galley": [
+              "The frog-fiends came over the rail and killed everyone. Nobody came back for us."
+            ]
+          }
+        }
+      },
+      "objects": [
+        "drow_log"
+      ]
+    },
+    "shadarkai_caravel": {
+      "name": "Shadar-kai Caravel",
+      "area": "cube",
+      "description": "A grey-and-white caravel carved with pale autumn leaves floats low in the water, sails gone, its anchor chain running taut down into the island. Everything aboard is soaked. Fresh wet footprints lead to a locked closet in the stern.",
+      "exits": {
+        "sea": {
+          "to": "styx_sea",
+          "miles": 0.05
+        }
+      },
+      "items": [],
+      "hidden": {
+        "dc": 14,
+        "items": [
+          {
+            "id": "chain_shirt_plus_1",
+            "qty": 1
+          }
+        ],
+        "gold": 0,
+        "text": "In the stern closet, under wet sailcloth, lies a shirt of fine mail."
+      },
+      "short": "SKC",
+      "characters": [
+        "fern"
+      ],
+      "starting_memories": {
+        "fern": {
+          "characters": {
+            "astilbe": [
+              "Astilbe was my dearest friend. She died. I dreamed she was here, and could be saved."
+            ]
+          },
+          "locations": {
+            "styx_sea": [
+              "There are things in the water. They ate my friends."
+            ]
+          }
+        }
+      },
+      "objects": []
+    },
+    "changing_island": {
+      "name": "The Changing Island",
+      "area": "cube",
+      "description": "A perfectly square island, six hundred feet across, under a red-tinged fog that never lifts. Its terraces of grey, red, black and bronze stone are built of blocks, and they shift and squish underfoot. Where the black waves wash the edge, the 'stone' becomes stacked bodies. Every so often the whole island groans and tilts as a new face of the cube rolls up out of the sea. A round iron hatch with four handprint circles is set in the ground.",
+      "exits": {
+        "sea": {
+          "to": "styx_sea",
+          "miles": 0.1
+        },
+        "hatch": {
+          "to": "cube_guardroom",
+          "miles": 0.02
+        }
+      },
+      "items": [],
+      "hidden": {
+        "dc": 15,
+        "items": [
+          {
+            "id": "pixel_glasses",
+            "qty": 1
+          }
+        ],
+        "gold": 75,
+        "text": "A grey metallic block comes loose from the ground: a silver bracelet once you wipe it. Deeper, at the bottom of a junction shaft, lies a pair of square dark glasses."
+      },
+      "short": "CI",
+      "characters": [],
+      "starting_memories": {},
+      "objects": []
+    },
+    "cube_guardroom": {
+      "name": "Cube Guardroom",
+      "area": "cube",
+      "description": "Four square-runged ladders drop into a blocky chamber lit by soft white wall panels. Grey tables and benches are made of rectangles; block-shaped weapons hang on the walls. Faceless, blocky figures stand along the walls and turn, all together, to look at you.",
+      "exits": {
+        "hatch": {
+          "to": "changing_island",
+          "miles": 0.02
+        },
+        "reception": {
+          "to": "cube_reception",
+          "miles": 0.05
+        },
+        "barracks": {
+          "to": "cube_barracks",
+          "miles": 0.05
+        }
+      },
+      "items": [],
+      "hidden": null,
+      "short": "CG",
+      "characters": [
+        "pixel_guards"
+      ],
+      "starting_memories": {
+        "pixel_guards": {
+          "locations": {
+            "cube_guardroom": [
+              "We guard the doors of the Archquadrone's house. The skull lord is its appointed voice."
+            ]
+          }
+        }
+      },
+      "objects": []
+    },
+    "cube_reception": {
+      "name": "Reception Room",
+      "area": "cube",
+      "description": "Glowing white squares light angular chairs and divans facing a blocky desk on a square dais. Cabinets bulge with Infernal scrolls listing countless names of the dead. Statues of armoured tyrants stand about. This is where new arrivals to Acheron were once welcomed to an afterlife of eternal war.",
+      "exits": {
+        "guardroom": {
+          "to": "cube_guardroom",
+          "miles": 0.05
+        }
+      },
+      "items": [],
+      "hidden": null,
+      "short": "RR",
+      "characters": [
+        "bunch"
+      ],
+      "starting_memories": {
+        "bunch": {
+          "characters": {
+            "vargo": [
+              "The master wants clever heads. I find them. I get the bones."
+            ]
+          },
+          "locations": {
+            "cube_reception": [
+              "Here the bureaucrats sorted new souls for eternal war. Now I keep the desk."
+            ]
+          }
+        }
+      },
+      "objects": []
+    },
+    "cube_barracks": {
+      "name": "Upper Barracks",
+      "area": "cube",
+      "description": "A tall cell block of walkways and black metal doors with square-barred windows. Behind them are identical cells of shelves and blocks. Blocky machines dispense waxed boxes of water and soft cubes of grey meat-paste. White-tiled shower cells erupt with living slime when the tap is turned. Off-duty pixelated soldiers wander the walkways.",
+      "exits": {
+        "guardroom": {
+          "to": "cube_guardroom",
+          "miles": 0.05
+        },
+        "shaft": {
+          "to": "cube_armory",
+          "miles": 0.04
+        }
+      },
+      "items": [],
+      "hidden": {
+        "dc": 16,
+        "items": [
+          {
+            "id": "scimitar",
+            "qty": 1
+          },
+          {
+            "id": "hand_crossbow",
+            "qty": 1
+          },
+          {
+            "id": "flame_tongue",
+            "qty": 1
+          }
+        ],
+        "gold": 0,
+        "text": "Under pixelated rags beneath a lower bunk in Simak's cell: a drow scimitar and hand crossbow, hidden."
+      },
+      "short": "UB",
+      "characters": [
+        "malika_tahoun",
+        "simak"
+      ],
+      "starting_memories": {
+        "malika_tahoun": {
+          "characters": {
+            "vargo": [
+              "The skull lord keeps me as a spare controller for its throne. It cannot take my head. My plagues would infect even its dead flesh."
+            ]
+          }
+        },
+        "simak": {
+          "characters": {
+            "vargo": [
+              "Three heads, one body. It wants clever heads to wear. I am safe while I am stupid."
+            ],
+            "malika_tahoun": [
+              "The plague-fiend can cure the curse with a touch. I would not let it touch me."
+            ]
+          },
+          "locations": {
+            "drow_galley": [
+              "My ship. My crew. All dead. The oracle promised me a weapon."
+            ]
+          }
+        }
+      },
+      "objects": []
+    },
+    "cube_armory": {
+      "name": "Acheron's Armory",
+      "area": "cube",
+      "description": "A cavernous, sweltering forge-hall halfway down the cube. Steel terraces are stacked with blocky weapons and racks of jagged-cube armour, enough to outfit an army. Furnaces vent pixelated flame into pipes that run off towards the heart. Clockwork things rattle near the forges. The deep pulse of the Heart Engine is louder here.",
+      "exits": {
+        "shaft": {
+          "to": "cube_barracks",
+          "miles": 0.04
+        },
+        "lair": {
+          "to": "avnas_lair",
+          "miles": 0.01
+        },
+        "surgery": {
+          "to": "cube_surgery",
+          "miles": 0.05
+        },
+        "vargo": {
+          "to": "vargo_chamber",
+          "miles": 0.05
+        },
+        "control": {
+          "to": "cube_control_room",
+          "miles": 0.05
+        },
+        "temple": {
+          "to": "tiamat_temple",
+          "miles": 0.06
+        }
+      },
+      "items": [
+        {
+          "id": "chain_mail",
+          "qty": 1
+        },
+        {
+          "id": "halberd",
+          "qty": 1
+        },
+        {
+          "id": "longsword",
+          "qty": 1
+        },
+        {
+          "id": "berserker_axe",
+          "qty": 1
+        }
+      ],
+      "hidden": null,
+      "short": "AA",
+      "characters": [],
+      "starting_memories": {},
+      "objects": []
+    },
+    "avnas_lair": {
+      "name": "Avnas's Lair",
+      "area": "cube",
+      "description": "Behind a heap of painted paper 'rubble' and a small handmade hatch daubed with chaos symbols lies a room of curves, ripples and whorls, the only unpixelated place for a hundred feet. A four-poster bed stuffed with bat wings, torture devices, a sausage kitchen, a drafting table, and shelves of glittering polyhedral dice. Blocky severed heads sit about like guests.",
+      "exits": {
+        "armory": {
+          "to": "cube_armory",
+          "miles": 0.01
+        }
+      },
+      "items": [
+        {
+          "id": "cube_plans",
+          "qty": 1
+        }
+      ],
+      "hidden": {
+        "dc": 15,
+        "items": [
+          {
+            "id": "headband_of_intellect",
+            "qty": 1
+          }
+        ],
+        "gold": 400,
+        "text": "Sorting through the dice for half an hour, you pick out the valuable ones: gemstone and roc-egg dice worth a small fortune."
+      },
+      "short": "AL",
+      "characters": [
+        "avnas",
+        "moxon"
+      ],
+      "starting_memories": {
+        "avnas": {
+          "characters": {
+            "moxon": [
+              "My darling Moxon. Eats anyone who frowns at me."
+            ],
+            "vargo": [
+              "The 'new earl'. I pledged at sword point. Boring."
+            ]
+          },
+          "locations": {
+            "cube_control_room": [
+              "The heart. My quadrone's heart. Beautiful, beautiful pump."
+            ]
+          }
+        },
+        "moxon": {
+          "characters": {
+            "avnas": [
+              "(warmth; safety; pack)"
+            ]
+          }
+        }
+      },
+      "objects": [
+        "cube_plans"
+      ]
+    },
+    "cube_surgery": {
+      "name": "Surgery and Laboratory",
+      "area": "cube",
+      "description": "Blue and green tile, kept damp and unpixelated by a hissing Styx-mist pump fed from an iron bucket. Driftglobes light a surgical table and cabinets of knives. One closet is full of severed heads. Next door, alchemical flames burn slow and coloured, and glass tanks hold the twisted results of old experiments.",
+      "exits": {
+        "armory": {
+          "to": "cube_armory",
+          "miles": 0.05
+        }
+      },
+      "items": [
+        {
+          "id": "styx_bucket",
+          "qty": 1
+        },
+        {
+          "id": "vargo_notes",
+          "qty": 1
+        }
+      ],
+      "hidden": {
+        "dc": 14,
+        "items": [
+          {
+            "id": "potion_healing",
+            "qty": 1
+          }
+        ],
+        "gold": 0,
+        "text": "In a cabinet: a potion of healing among jars of a flesh-dissolving acid."
+      },
+      "short": "SL",
+      "characters": [
+        "sladek"
+      ],
+      "starting_memories": {
+        "sladek": {
+          "characters": {
+            "vargo": [
+              "The skull lord is the Archquadrone's appointed voice. I serve gladly."
+            ],
+            "saberhagen": [
+              "Saberhagen of my order. A curved, untidy little man."
+            ]
+          },
+          "locations": {
+            "changing_island": [
+              "I came to study the island's strange geology. I found perfection."
+            ]
+          }
+        }
+      },
+      "objects": [
+        "styx_bucket",
+        "vargo_notes"
+      ]
+    },
+    "vargo_chamber": {
+      "name": "Vargo's Chamber",
+      "area": "cube",
+      "description": "A steel door carved with three skulls opens on a cold, damp room hung with black curtains and kept unpixelated by Styx mist. A black steel sarcophagus lined with red velvet stands at the centre. The room is split into three identical parts: three chairs, three tables, three wine racks. In a glass case rots the head of a devil.",
+      "exits": {
+        "armory": {
+          "to": "cube_armory",
+          "miles": 0.05
+        }
+      },
+      "items": [],
+      "hidden": {
+        "dc": 15,
+        "items": [
+          {
+            "id": "ring_of_protection",
+            "qty": 1
+          }
+        ],
+        "gold": 225,
+        "text": "Nine silver cups on the three tables, and a musty scroll at the bottom of the sarcophagus too rotten to read."
+      },
+      "short": "VC",
+      "characters": [
+        "astilbe",
+        "vargo",
+        "vargo_merregon"
+      ],
+      "starting_memories": {
+        "vargo": {
+          "characters": {
+            "sladek": [
+              "Our blue mage. Loyal now. The third controller of our throne."
+            ],
+            "bunch": [
+              "The berbalang measures minds for us."
+            ],
+            "simak": [
+              "The drow jester. Amusing."
+            ],
+            "malika_tahoun": [
+              "A spare controller, if all else fails."
+            ]
+          },
+          "locations": {
+            "cube_control_room": [
+              "Our Six-Face Throne. With six heads, the cube flies."
+            ]
+          }
+        },
+        "astilbe": {
+          "characters": {
+            "fern": [
+              "...a name. Fern? It slides away."
+            ]
+          }
+        },
+        "vargo_merregon": {
+          "characters": {
+            "vargo": [
+              "Protect."
+            ]
+          }
+        }
+      },
+      "objects": []
+    },
+    "cube_control_room": {
+      "name": "Control Room",
+      "area": "cube",
+      "description": "A vast square chamber at the exact centre of the cube, loud with a heartbeat. Pipes, valves and gears hiss on the walls. The rotting sheet-metal skull of a gigantic limbless modron fills the middle. Through its rents beats the Heart Engine, a ten-foot crystalline cluster of square valves pulsing red over a pit. Above it on a platform: six thrones back to back under a crown of pipes, the Six-Face Throne, beside a glowing cube that hangs in crackling red light.",
+      "exits": {
+        "armory": {
+          "to": "cube_armory",
+          "miles": 0.05
+        }
+      },
+      "items": [],
+      "hidden": null,
+      "short": "CR",
+      "characters": [
+        "steel_predator"
+      ],
+      "starting_memories": {
+        "steel_predator": {
+          "locations": {
+            "cube_control_room": [
+              "Guard. Heart. Guard."
+            ]
+          }
+        }
+      },
+      "objects": []
+    },
+    "tiamat_temple": {
+      "name": "Temple of Tiamat",
+      "area": "cube",
+      "description": "Midway down the corridor the blocks melt back into natural black granite. The vault rises out of sight, lit by human skulls burning with continual flame. A great brass pool of burning oil fills the centre. At the far end a bloodstained obsidian statue of five-headed Tiamat stares with gem eyes over a heap of offerings. It smells of burned meat and incense. This is the one place in the cube the curse cannot touch.",
+      "exits": {
+        "armory": {
+          "to": "cube_armory",
+          "miles": 0.06
+        }
+      },
+      "items": [],
+      "hidden": {
+        "dc": 13,
+        "items": [
+          {
+            "id": "demon_armor",
+            "qty": 1
+          }
+        ],
+        "gold": 2250,
+        "text": "Among the offerings at the idol's feet: heaps of gold and silver, gathered by the abishai from the dead of the cube."
+      },
+      "short": "TT",
+      "characters": [
+        "black_abishai"
+      ],
+      "starting_memories": {
+        "black_abishai": {
+          "characters": {
+            "vargo": [
+              "The three-headed corpse calls itself lord of this cube. It is no lord of ours."
+            ]
+          },
+          "locations": {
+            "tiamat_temple": [
+              "When the square curse swept the cube, the Queen's idol shielded this house. We bathe in her fire and stay whole."
+            ]
+          }
+        }
+      },
+      "objects": []
+    },
+    "harrow_keep": {
+      "name": "Harrow Keep",
+      "area": "harrowgate",
+      "description": "A squat grey castle on the hill above Harrowgate, its banners faded to the colour of dishwater. In the draughty throne hall a few loyal retainers keep the fires lit, and threadbare tapestries of crowned kings look down on a court that rules little more than its own walls.",
+      "exits": {
+        "square": {
+          "to": "harrowgate_square",
+          "miles": 0.3
+        }
+      },
+      "items": [],
+      "hidden": null,
+      "short": "HK",
+      "characters": [
+        "aldric_pretender",
+        "lady_corvina",
+        "tobble"
+      ],
+      "starting_memories": {
+        "tobble": {
+          "locations": {
+            "harrow_keep": [
+              "His Majesty dines alone most nights and talks to the portraits. Tobble plays for the portraits too - they never boo.",
+              "The guard here are three old men and a boy. If the dead ever march on this hill, Tobble will be juggling them.",
+              "The Queen keeps a letter from Lady Ysolde locked away and won't say what it says. Tobble has tried."
+            ],
+            "rusty_lantern": [
+              "On my nights off at the Rusty Lantern I saw someone pay for a whole round in old silver stamped with the Dawn sun, two nights past."
+            ]
+          }
+        },
+        "lady_corvina": {
+          "locations": {
+            "harrow_keep": [
+              "I came to this keep as a bride forty years ago, when there were still dances in the long gallery. Now half the rooms are shut against the damp.",
+              "The old priests who bound the dead under Harrowgate first swore the covenant in this hall, before the King's grandfather. The tithe has been paid every season since.",
+              "Old Father Aubrey, who kept the temple before Sister Maren, told me that if the tithe is ever late the dead come to collect it themselves."
+            ],
+            "hollow_house": [
+              "When I was a girl my family dined at Hollow House. Lady Ysolde lit only black candles and never ate a bite herself."
+            ]
+          }
+        },
+        "aldric_pretender": {
+          "locations": {
+            "harrow_keep": [
+              "Our grandfathers ruled the whole Vale from this hall. Since the covenants, the Lantern Guild collects the debts and the Temple keeps the dead - and the crown keeps its throne.",
+              "The Hollows were once Our sworn vassals. Lady Ysolde stopped coming to court the year her black candles were lit, and no Hollow has knelt here since.",
+              "Mirefolk envoys used to bring a gift of eels each spring to mark the Toad covenant. This spring no envoy came.",
+              "The treasury holds more cobwebs than crowns. We pay the guard in bread and promises."
+            ]
+          }
+        }
+      },
+      "objects": []
+    }
+  },
+  "connections": {
+    "harrowgate_square": [
+      "greymist_road",
+      "harrow_keep",
+      "harrowgate_cemetery",
+      "reedwater",
+      "rusty_lantern",
+      "temple_of_dawn"
+    ],
+    "rusty_lantern": [
+      "harrowgate_square"
+    ],
+    "temple_of_dawn": [
+      "harrowgate_square"
+    ],
+    "harrowgate_cemetery": [
+      "harrowgate_square",
+      "tithe_crypt"
+    ],
+    "tithe_crypt": [
+      "harrowgate_cemetery"
+    ],
+    "greymist_road": [
+      "harrowgate_square",
+      "hollow_house",
+      "reedwater"
+    ],
+    "hollow_house": [
+      "greymist_road",
+      "hollow_cellar"
+    ],
+    "hollow_cellar": [
+      "hollow_house"
+    ],
+    "reedwater": [
+      "frogmire",
+      "greymist_road",
+      "harrowgate_square",
+      "saltmere_docks"
+    ],
+    "frogmire": [
+      "reedwater",
+      "sunken_shrine"
+    ],
+    "sunken_shrine": [
+      "frogmire"
+    ],
+    "saltmere_docks": [
+      "reedwater",
+      "styx_sea"
+    ],
+    "styx_sea": [
+      "changing_island",
+      "drow_galley",
+      "saltmere_docks",
+      "shadarkai_caravel"
+    ],
+    "drow_galley": [
+      "styx_sea"
+    ],
+    "shadarkai_caravel": [
+      "styx_sea"
+    ],
+    "changing_island": [
+      "cube_guardroom",
+      "styx_sea"
+    ],
+    "cube_guardroom": [
+      "changing_island",
+      "cube_barracks",
+      "cube_reception"
+    ],
+    "cube_reception": [
+      "cube_guardroom"
+    ],
+    "cube_barracks": [
+      "cube_armory",
+      "cube_guardroom"
+    ],
+    "cube_armory": [
+      "avnas_lair",
+      "cube_barracks",
+      "cube_control_room",
+      "cube_surgery",
+      "tiamat_temple",
+      "vargo_chamber"
+    ],
+    "avnas_lair": [
+      "cube_armory"
+    ],
+    "cube_surgery": [
+      "cube_armory"
+    ],
+    "vargo_chamber": [
+      "cube_armory"
+    ],
+    "cube_control_room": [
+      "cube_armory"
+    ],
+    "tiamat_temple": [
+      "cube_armory"
+    ],
+    "harrow_keep": [
+      "harrowgate_square"
+    ]
+  },
+  "objects": {
+    "pells_dagger": {
+      "name": "Engraved Dagger",
+      "type": "weapon",
+      "desc": "A small halfling-sized dagger. The hilt is engraved 'P.Q.'",
+      "read": "Engraved on the hilt in tiny letters: 'P.Q.'",
+      "at": [
+        "hidden:harrowgate_cemetery"
+      ]
+    },
+    "holy_symbol": {
+      "name": "Holy Symbol of Dawn",
+      "type": "misc",
+      "read": "Etched on the back: 'Dawn returns to all who wait.'",
+      "at": [
+        "character:sister_maren",
+        "character:lem"
+      ]
+    },
+    "spellbook": {
+      "name": "Spellbook",
+      "type": "misc",
+      "read": "Pages of your own cramped notes: incantations, gestures and the reagents each spell needs.",
+      "at": [
+        "character:sladek"
+      ]
+    },
+    "tithe_coffer": {
+      "name": "Tithe Coffer",
+      "type": "quest",
+      "desc": "A small iron-bound coffer heavy with old silver, sealed with the Lantern Guild's amber wax.",
+      "read": "Pressed into the amber wax: a lantern, and the words 'By Covenant - for the Altar of Dawn'.",
+      "at": [
+        "character:ghoul_mortgrim"
+      ]
+    },
+    "guild_seal": {
+      "name": "Lantern Guild Seal",
+      "type": "quest",
+      "desc": "A brass seal shaped like a lantern. Proof that you are a sworn agent of the Guild.",
+      "read": "Around the rim: 'The Lantern Guild - we light the way.'",
+      "at": []
+    },
+    "hollow_letter": {
+      "name": "Letter to the Hollow Heir",
+      "type": "quest",
+      "desc": "'Blood of Hollow: the house calls you home. Break what she bound, or she will wear you.' Unsigned.",
+      "read": "Blood of Hollow: the house calls you home. Break what she bound, or she will wear you.\n(Unsigned. The paper smells of grave-moss.)",
+      "at": [
+        "character:player"
+      ]
+    },
+    "signet_ring": {
+      "name": "Hollow Signet Ring",
+      "type": "quest",
+      "desc": "A black iron ring with a coiled serpent. Your family's crest.",
+      "read": "Inside the band, worn almost smooth: 'Hollow keeps its own.'",
+      "at": [
+        "character:player"
+      ]
+    },
+    "heart_locket": {
+      "name": "Heart Locket",
+      "type": "quest",
+      "desc": "A silver heart-shaped locket that beats faintly, like something alive.",
+      "use_at": "hollow_cellar",
+      "at": [
+        "location:hollow_cellar"
+      ]
+    },
+    "ysolde_diary": {
+      "name": "Ysolde's Diary",
+      "type": "misc",
+      "read": "The last entry, in a shaking hand: 'I have put my heart where Death cannot reach. Only my own blood could break it, and I have made sure my blood will come home to me.'",
+      "use_text": "The last entry, in a shaking hand: 'I have put my heart where Death cannot reach. Only my own blood could break it, and I have made sure my blood will come home to me.'",
+      "at": [
+        "hidden:hollow_house"
+      ]
+    },
+    "reed_token": {
+      "name": "Blessed Reed Token",
+      "type": "quest",
+      "desc": "A braided marsh reed wound with green thread, blessed by Reedwater's marsh-witches.",
+      "at": []
+    },
+    "jade_toad": {
+      "name": "The Jade Toad",
+      "type": "quest",
+      "desc": "A fist-sized idol of green jade, cool and damp, shaped like a squatting toad.",
+      "at": [
+        "location:sunken_shrine"
+      ]
+    },
+    "silver_frog_brooch": {
+      "name": "Silver Frog Brooch",
+      "type": "misc",
+      "desc": "A pretty silver brooch shaped like a frog. Stamped with a Harrowgate jeweller's mark.",
+      "read": "On the back, a jeweller's stamp: 'Orrin & Daughters, Harrowgate'.",
+      "at": [
+        "character:chief_gulpmaw"
+      ]
+    },
+    "pact_tome": {
+      "name": "Pact Tome",
+      "type": "misc",
+      "desc": "A book bound in something that is not quite leather.",
+      "read": "The pages are blank until you look away. Then, at the edge of sight, a signature that is almost your own.",
+      "at": []
+    },
+    "ioun_stones": {
+      "name": "Sladek's Ioun Stones",
+      "type": "quest",
+      "desc": "Six orbiting gems: a dark blue rhomboid (awareness), an incandescent blue sphere (insight), a scarlet-and-blue sphere (intellect), a pale green prism (mastery), a dusty rose prism (protection) and a vibrant purple prism (reserve). Sladek's order wants them back.",
+      "at": [
+        "character:vargo"
+      ]
+    },
+    "styx_bucket": {
+      "name": "Bucket of Styx Water",
+      "type": "quest",
+      "desc": "An iron bucket of black, ice-cold water that smells of cassia, natron and tar. It feeds the Styx-mist pumps. Styx water undoes the pixelating curse.",
+      "use_at": "cube_control_room",
+      "use_text": "You heave the black water into the Heart Engine's open valves.",
+      "at": [
+        "location:cube_surgery"
+      ]
+    },
+    "drow_log": {
+      "name": "Drow Captain's Log",
+      "type": "quest",
+      "desc": "A logbook in Elvish, bound in spider-silk.",
+      "read": "(Elvish) The log of Simak, head of her house. Two weeks ago our oracle spoke: a great weapon has fallen out of Acheron, from the Nine Hells to the surface world. A battle station, a flying fortress whose cannons can raze cities. I have gathered a secret expedition by the hidden rivers to claim it for the glory of my house. ... LAST ENTRY: We have found it. The weapon is the island. Fog, black water, and that perfect square shore. We go ashore at first light.",
+      "at": [
+        "location:drow_galley"
+      ]
+    },
+    "vargo_notes": {
+      "name": "Surgical Notes",
+      "type": "quest",
+      "desc": "Damp pages in Infernal, in two different hands.",
+      "read": "(Infernal, two handwritings) Trial 14: graft failed. Subject's brain was too dull to take the throne. Faces of the Throne want minds of keen intellect. TO DO: find a better test of intelligence than counting fingers (the berbalang's questions? games from the library?). Capture the subject alive; a dead brain is useless. Room on the shoulders for six. Each new head will be smothered by the existing minds. With six faces active, the cube flies.",
+      "at": [
+        "location:cube_surgery"
+      ]
+    },
+    "cube_plans": {
+      "name": "Avnas's Plans",
+      "type": "quest",
+      "desc": "A canvas scroll of architectural drawings.",
+      "read": "A huge cubic fortress, six faces, each with round iris doors and shafts drawn in. Every room beneath face 6 is outlined but unlabelled. At the dead centre of the cube, a square chamber, circled again and again in red: the heart. In the margins, dream sketches of buildings shaped like seashells, flowers and intestines.",
+      "at": [
+        "location:avnas_lair"
+      ]
+    },
+    "amulet_of_styx": {
+      "name": "Amulet of the Styx",
+      "type": "quest",
+      "desc": "Smoked glass on a platinum chain, holding a drop of Styx water. Its wearer cannot be pixelated, and dreams the lost memories of the dead.",
+      "at": [
+        "character:simak"
+      ]
+    },
+    "pixel_glasses": {
+      "name": "Pixel Glasses",
+      "type": "quest",
+      "desc": "Square lenses of thick dark glass. Through them the pixelated world looks normal and everything normal looks hideously wrong. Cursed: the wearer pixelates more easily.",
+      "at": [
+        "hidden:changing_island"
+      ]
+    },
+    "censer_of_blood": {
+      "name": "Censer of Blood",
+      "type": "quest",
+      "desc": "A brass incense burner covered in fiendish symbols and the names of ancient vampires. A drop of its owner's blood calls forth vampiric mists. The oinoloth Malika lost it on the island.",
+      "at": []
+    }
+  },
+  "on_the_road": {}
+}

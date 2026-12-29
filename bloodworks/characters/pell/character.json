@@ -1,0 +1,86 @@
+{
+  "level": 1,
+  "speed": 30,
+  "inventory": [
+    {
+      "id": "dagger",
+      "qty": 1
+    },
+    {
+      "id": "lockpicks",
+      "qty": 1
+    },
+    {
+      "id": "gold",
+      "qty": 4
+    }
+  ],
+  "attacks": [
+    {
+      "name": "Dagger",
+      "to_hit": 5,
+      "damage": "1d4+3",
+      "range": 5,
+      "long": 5
+    }
+  ],
+  "equipped": {
+    "main_hand": null,
+    "off_hand": null,
+    "armor": null,
+    "belt": []
+  },
+  "attitude": 0,
+  "talkable": true,
+  "aggressive": false,
+  "alive": true,
+  "greeting": "Oh! Hello, hello. Lovely weather for, er, staying indoors. Pell. Pell's the name. Did you want something?",
+  "hostile_line": "I didn't do anything! Stay back!",
+  "fixed": {
+    "temperament": "nervous, charming when cornered, quick to lie",
+    "values": {
+      "volatility": 6,
+      "power": 2,
+      "courage": 2,
+      "greed": 8,
+      "honesty": 2,
+      "loyalty": 3,
+      "trust": 3
+    },
+    "ideal": "Look after yourself; nobody else will.",
+    "bond": "His little sister in Reedwater, whom he sends money to.",
+    "flaw": "Lies first and thinks later.",
+    "speech": "Fast, chatty, overly friendly, changes the subject.",
+    "secrets": [
+      "He stole the tithe coffer from the crypt altar three nights ago.",
+      "When he lifted it the dead woke; a ghoul grabbed for him, he dropped the coffer and fled, losing his dagger by the crypt steps.",
+      "He only kept a handful of coins he had pocketed first.",
+      "He sold a silver frog brooch he stole to a Mirefolk trader for Chief Gulpmaw."
+    ],
+    "type": "criminal",
+    "combat_class": "rogue",
+    "level": 1
+  },
+  "name": "Pell Quickfinger",
+  "kind": "npc",
+  "race": "Halfling",
+  "class": "Rogue (pickpocket)",
+  "location": "rusty_lantern",
+  "description": "A wiry halfling in a too-big green coat, fingers always moving, eyes always on the door.",
+  "abilities": {
+    "str": 8,
+    "dex": 16,
+    "con": 12,
+    "int": 12,
+    "wis": 10,
+    "cha": 14
+  },
+  "ac": 13,
+  "max_hp": 9,
+  "short": "PQ",
+  "id": "pell",
+  "proficiency": 2,
+  "class_stats": "rogue",
+  "hp": 9,
+  "home": "rusty_lantern"
+}

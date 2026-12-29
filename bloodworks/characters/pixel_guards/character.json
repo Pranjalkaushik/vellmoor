@@ -1,0 +1,70 @@
+{
+  "level": 1,
+  "speed": 30,
+  "inventory": [],
+  "attacks": [
+    {
+      "name": "Halberd",
+      "to_hit": 6,
+      "damage": "1d10+4",
+      "range": 10
+    },
+    {
+      "name": "Longsword",
+      "to_hit": 5,
+      "damage": "1d8+3",
+      "range": 5
+    }
+  ],
+  "equipped": {
+    "main_hand": null,
+    "off_hand": null,
+    "armor": null,
+    "belt": []
+  },
+  "attitude": 0,
+  "talkable": true,
+  "aggressive": false,
+  "alive": true,
+  "greeting": "(six heads turn as one) Welcome. You will be escorted.",
+  "hostile_line": "Mutants. Correct them.",
+  "fixed": {
+    "temperament": "rigid, fanatical, polite to the point of menace",
+    "values": {
+      "volatility": 1,
+      "power": 5,
+      "courage": 10,
+      "greed": 0,
+      "honesty": 6,
+      "loyalty": 10,
+      "trust": 1
+    },
+    "speech": "Rarely speaks aloud; when it does, in flat unison. Calls unpixelated folk 'mutants'.",
+    "secrets": [
+      "Pixelated: lawful neutral, telepathic only with other pixelated creatures, serves Vargo and the Archquadrone.",
+      "Offers non-threatening visitors an escort to the reception room. Never lets anyone wander the cube unescorted. If attacked, five fight and one runs to warn Vargo."
+    ],
+    "type": "monster"
+  },
+  "name": "Pixelated Guards",
+  "kind": "monster",
+  "race": "Merregon and Veteran",
+  "class": "Pixelated Guard Squad",
+  "location": "cube_guardroom",
+  "description": "Three blocky, faceless devils with halberds and three blocky human veterans with swords, all perfectly still.",
+  "abilities": {
+    "str": 18,
+    "dex": 14,
+    "con": 17,
+    "int": 6,
+    "wis": 12,
+    "cha": 8
+  },
+  "ac": 16,
+  "max_hp": 45,
+  "multiattack": 2,
+  "short": "PG",
+  "id": "pixel_guards",
+  "hp": 45,
+  "home": "cube_guardroom"
+}

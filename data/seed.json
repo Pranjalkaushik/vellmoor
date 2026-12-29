@@ -1453,6 +1453,108 @@
       "value": 1,
       "desc": "A gold piece of the vale. Everything has its price in these.",
       "short": "GC"
+    },
+    "broken_seal": {
+      "name": "Broken Seal",
+      "short": "BS",
+      "type": "quest",
+      "value": 0,
+      "desc": "A four-pound disc of carved marble bearing the scales of Kelemvor, cracked through. Statues once held these to keep the crypt's dead at rest. Soulhearth can mend them."
+    },
+    "keystone_seal": {
+      "name": "Keystone Seal",
+      "short": "KS",
+      "type": "quest",
+      "value": 0,
+      "desc": "The broken seal of the deepest crypt, larger than the others and veined with grey. The lesser seals were cut to answer to this one; once it is mended, Soulhearth can rebind them all.",
+      "read": "Around the rim, in old Kelemvorite script: \"The scales hold while the keystone holds.\""
+    },
+    "striking_rod": {
+      "name": "Striking Rod and Stone",
+      "short": "RSS",
+      "type": "quest",
+      "value": 1,
+      "desc": "A dagger-length steel rod and a heavy flint. Only their spark lights a brazier of balance, whose blue-white fire burns the undead. Keep it on your belt (/equip striking rod belt) to use it in a fight.",
+      "use_text": "You rasp the rod down the stone. Sparks skitter across the floor and die: there is no brazier of balance here."
+    },
+    "soulhearth_writ": {
+      "name": "Soulhearth's Writ",
+      "short": "SW",
+      "type": "misc",
+      "value": 0,
+      "read": "By my hand, Doomguide of Kelemvor at Ebon Downs: the bearer is anointed to enter the crypts beneath the temple, relight the braziers of balance and bring back the broken seals, the keystone above all. Whatever coin the dead left behind is theirs to keep. The scales hold."
+    },
+    "scroll_prayer_of_healing": {
+      "name": "Spell Scroll (Prayer of Healing)",
+      "short": "SSPH",
+      "type": "scroll",
+      "spell": "prayer_of_healing",
+      "magic": true,
+      "value": 120,
+      "desc": "A spell scroll of Prayer of Healing: up to six creatures regain 2d8 + spellcasting modifier hit points (10 minutes to cast). Usable by: cleric. Crumbles when read."
+    },
+    "drow_shortsword": {
+      "name": "Drow Shortsword",
+      "short": "DSS",
+      "type": "weapon",
+      "category": "martial",
+      "damage": "1d6",
+      "props": [
+        "finesse",
+        "light"
+      ],
+      "value": 20,
+      "desc": "A fine shortsword with a silver handle in a tooled silver scabbard, plainly of drow make."
+    },
+    "sardonyx": {
+      "name": "Sardonyx Gem",
+      "short": "SAR",
+      "type": "misc",
+      "value": 10,
+      "desc": "A large red-banded gemstone pried from a sarcophagus lid."
+    },
+    "devotional_scrolls": {
+      "name": "Devotional Scrolls",
+      "short": "DEV",
+      "type": "misc",
+      "value": 10,
+      "desc": "Three tattered prayer scrolls a temple would pay for."
+    },
+    "torm_necklace": {
+      "name": "Necklace of Torm",
+      "short": "TN",
+      "type": "misc",
+      "value": 50,
+      "desc": "A silver necklace with the gauntlet symbol of Torm."
+    },
+    "kelemvor_prayer_book": {
+      "name": "Dusty Prayer Book",
+      "short": "KPB",
+      "type": "misc",
+      "value": 10,
+      "desc": "A Kelemvorite prayer book left open on a plinth.",
+      "read": "The page is marked with a dried reed: \"Fear not the end, for it is fair. Fear only the hand that would keep the dead from their rest.\" In the margin someone has scrawled: the Thayan in the tomb stirs whenever the door opens."
+    },
+    "greatsword": {
+      "name": "Greatsword",
+      "short": "GSW",
+      "type": "weapon",
+      "category": "martial",
+      "damage": "2d6",
+      "props": [
+        "heavy",
+        "two-handed"
+      ],
+      "value": 50
+    },
+    "brass_scales_key": {
+      "name": "Brass Scales Key",
+      "short": "BSK",
+      "type": "quest",
+      "value": 0,
+      "desc": "A large brass key set into the wall beneath the carved scales on the chapel dais. Turning it rights the tipped scales.",
+      "fixed": "The key is magically fitted into its keyhole. It turns, but it will not come out. (/use it here.)",
+      "use_text": "The key turns a little, then stops."
     }
   },
   "spells": {
@@ -17280,6 +17382,10 @@
         "shrine": {
           "to": "sunken_shrine",
           "miles": 1
+        },
+        "downs": {
+          "to": "ebon_downs",
+          "miles": 2
         }
       },
       "items": [],
@@ -17755,6 +17861,501 @@
       "hidden": null,
       "short": "HK",
       "setting": "exterior"
+    },
+    "ebon_downs": {
+      "name": "Ebon Downs",
+      "short": "EBD",
+      "area": "ebon_downs",
+      "setting": "exterior",
+      "description": "Grass-capped barrows rise out of the Silverwisp marsh like the backs of sleeping beasts. To the west the drowned roofs of Grimhollow village sag into the reeds, and shapes that were once villagers shuffle among them. A causeway of black planks leads to a broken temple on the rise.",
+      "exits": {
+        "frogmire": {
+          "to": "frogmire",
+          "miles": 2
+        },
+        "temple": {
+          "to": "kelemvor_temple",
+          "miles": 0.2
+        }
+      },
+      "items": [],
+      "hidden": {
+        "dc": 13,
+        "items": [
+          {
+            "id": "potion_healing",
+            "qty": 1
+          }
+        ],
+        "gold": 4,
+        "text": "In the ruin of a Grimhollow cottage you find a villager's hiding place under the hearthstone: a few coins and a stoppered potion."
+      }
+    },
+    "kelemvor_temple": {
+      "name": "Temple of Kelemvor",
+      "short": "TK",
+      "area": "ebon_downs",
+      "setting": "exterior",
+      "description": "A squat fortress-temple, half its roof fallen and one wall gone to rubble, stands like a dam between the swamp-choked village and the barrow fields. A campfire burns in the open nave under the sky, and a faint warmth hangs in the air like a held breath. Steep stairs behind the altar drop into the dark.",
+      "exits": {
+        "downs": {
+          "to": "ebon_downs",
+          "miles": 0.2
+        },
+        "stairs": {
+          "to": "crypt_entry",
+          "miles": 0.02
+        }
+      },
+      "items": [],
+      "hidden": null
+    },
+    "crypt_entry": {
+      "name": "Crypt Entry Chamber",
+      "short": "CEN",
+      "area": "ebon_downs",
+      "setting": "interior",
+      "building": "The Crypts of Kelemvor",
+      "description": "Sixty feet below the temple, a short hall ends at a rusted-shut portcullis to the south. North, an old guard post: a dead campfire, a cloth knapsack beside it, and a handle-less stone door with a brass lever in the wall.",
+      "exits": {
+        "up": {
+          "to": "kelemvor_temple",
+          "miles": 0.02
+        },
+        "north": {
+          "to": "crypt_intersection",
+          "miles": 0.01
+        }
+      },
+      "items": [
+        {
+          "id": "potion_healing",
+          "qty": 1
+        }
+      ],
+      "hidden": null
+    },
+    "crypt_intersection": {
+      "name": "Central Intersection",
+      "short": "CIX",
+      "area": "ebon_downs",
+      "setting": "interior",
+      "building": "The Crypts of Kelemvor",
+      "description": "Corridors cross under a magical torch. A portcullis with a lever bars the west, a stone door with no visible mechanism stands to the north, and the passage opens east to a great hall. A statue of Kelemvor holds out empty hands; a cracked marble disc lies at its feet, and old bones fill an alcove opposite.",
+      "exits": {
+        "south": {
+          "to": "crypt_entry",
+          "miles": 0.01
+        },
+        "east": {
+          "to": "main_crypt",
+          "miles": 0.01
+        },
+        "west": {
+          "to": "crypt_double_doors",
+          "miles": 0.01
+        },
+        "north": {
+          "to": "warded_hall",
+          "miles": 0.02,
+          "locked": "The stone door to the north has no handle, no lever and no keyhole. It does not move for strength, tools or magic. Something elsewhere in the crypt must open it."
+        }
+      },
+      "items": [
+        {
+          "id": "broken_seal",
+          "qty": 1
+        }
+      ],
+      "hidden": null
+    },
+    "main_crypt": {
+      "name": "Main Crypt",
+      "short": "MCR",
+      "area": "ebon_downs",
+      "setting": "interior",
+      "building": "The Crypts of Kelemvor",
+      "description": "Arched pillars hold up a long vault lined with sarcophagi, one lid shoved aside. At the centre a waist-high marble brazier stacked with wood waits, a torn acolyte sprawled before it with a scroll by his hand. Doors stand open to a trapped side tomb and to a richly carved one beyond.",
+      "exits": {
+        "west": {
+          "to": "crypt_intersection",
+          "miles": 0.01
+        },
+        "tomb": {
+          "to": "wight_tomb",
+          "miles": 0.01
+        }
+      },
+      "items": [
+        {
+          "id": "scroll_prayer_of_healing",
+          "qty": 1
+        }
+      ],
+      "hidden": {
+        "dc": 10,
+        "items": [
+          {
+            "id": "striking_rod",
+            "qty": 1
+          }
+        ],
+        "gold": 0,
+        "text": "Under the dead acolyte's robe you find a second striking rod and stone, still wrapped in oilcloth."
+      },
+      "uses": {
+        "striking_rod": {
+          "check": {
+            "abil": "dex",
+            "dc": 12,
+            "fail": "The spark skitters off the wood without catching. (/use the rod again.)"
+          },
+          "text": "You strike the rod on the stone and a spark leaps into the stacked wood. The brazier of balance bursts into blue-white flame, flooding the vault with holy light that sears every undead thing within its reach.",
+          "harms": {
+            "race": "Undead",
+            "damage": "3d10",
+            "type": "radiant"
+          },
+          "done_text": "The brazier of balance already burns blue-white here."
+        }
+      }
+    },
+    "wight_tomb": {
+      "name": "Wight Tomb",
+      "short": "WT",
+      "area": "ebon_downs",
+      "setting": "interior",
+      "building": "The Crypts of Kelemvor",
+      "description": "Bas-reliefs of the scales and the skeletal hand cover every wall, threaded with glowing script. Against the far wall rests a sarcophagus far grander than the rest, a row of large red gems set just under its lid.",
+      "exits": {
+        "crypt": {
+          "to": "main_crypt",
+          "miles": 0.01
+        }
+      },
+      "items": [
+        {
+          "id": "sardonyx",
+          "qty": 4,
+          "guarded_by": "crypt_wight"
+        }
+      ],
+      "hidden": null
+    },
+    "crypt_double_doors": {
+      "name": "Double Doors",
+      "short": "CDD",
+      "area": "ebon_downs",
+      "setting": "interior",
+      "building": "The Crypts of Kelemvor",
+      "description": "Corridors meet before two stone doors with a single lever between them. A sarcophagus fills an alcove, and a statue of Kelemvor cradles a broken marble seal. Beyond the doors lie a web-hung chamber and a side crypt; a long corridor runs north to a vaulted chapel.",
+      "exits": {
+        "east": {
+          "to": "crypt_intersection",
+          "miles": 0.01
+        },
+        "nest": {
+          "to": "spider_nest",
+          "miles": 0.01
+        },
+        "side": {
+          "to": "side_crypt",
+          "miles": 0.01
+        },
+        "chapel": {
+          "to": "crypt_chapel",
+          "miles": 0.02
+        }
+      },
+      "items": [
+        {
+          "id": "broken_seal",
+          "qty": 1
+        }
+      ],
+      "hidden": null
+    },
+    "spider_nest": {
+      "name": "Spiders' Nest",
+      "short": "SPN",
+      "area": "ebon_downs",
+      "setting": "interior",
+      "building": "The Crypts of Kelemvor",
+      "description": "Grey webs choke this chamber floor to ceiling, heavy with husks. Narrow tunnels at the back climb toward the surface and the hunting grounds of whatever lives here.",
+      "exits": {
+        "doors": {
+          "to": "crypt_double_doors",
+          "miles": 0.01
+        }
+      },
+      "items": [],
+      "hidden": {
+        "dc": 10,
+        "items": [
+          {
+            "id": "drow_shortsword",
+            "qty": 1
+          }
+        ],
+        "gold": 15,
+        "text": "Cutting through the thickest webs you find a dead traveller's purse and a slim shortsword in a tooled silver scabbard."
+      }
+    },
+    "side_crypt": {
+      "name": "Side Crypt",
+      "short": "SCR",
+      "area": "ebon_downs",
+      "setting": "interior",
+      "building": "The Crypts of Kelemvor",
+      "description": "A statue of Kelemvor with a broken seal at its feet faces a cold brazier beneath a tattered banner of the scales. Four ornate sarcophagi hold the corners; the one in the far corner has been split in half from the inside.",
+      "exits": {
+        "doors": {
+          "to": "crypt_double_doors",
+          "miles": 0.01
+        }
+      },
+      "items": [
+        {
+          "id": "broken_seal",
+          "qty": 1
+        }
+      ],
+      "hidden": {
+        "dc": 8,
+        "items": [
+          {
+            "id": "devotional_scrolls",
+            "qty": 1
+          },
+          {
+            "id": "torm_necklace",
+            "qty": 1
+          }
+        ],
+        "gold": 0,
+        "text": "Among the rubble of the split sarcophagus lie three tattered devotional scrolls and a silver necklace bearing the gauntlet of Torm."
+      },
+      "uses": {
+        "striking_rod": {
+          "check": {
+            "abil": "dex",
+            "dc": 12,
+            "fail": "The spark skitters off the wood without catching. (/use the rod again.)"
+          },
+          "text": "The side crypt's brazier catches with a roar of blue-white fire under the tattered banner of the scales, burning any undead nearby.",
+          "harms": {
+            "race": "Undead",
+            "damage": "3d10",
+            "type": "radiant"
+          },
+          "done_text": "The brazier of balance already burns blue-white here."
+        }
+      }
+    },
+    "crypt_chapel": {
+      "name": "Crypt Chapel",
+      "short": "CCH",
+      "area": "ebon_downs",
+      "setting": "interior",
+      "building": "The Crypts of Kelemvor",
+      "description": "A vaulted chapel thirty feet high, littered with bones and broken coffins. Statues of Kelemvor hold cracked seals by the great pillar and between two columns. To the north a torchlit dais rises six steps to a brazier under carved scales tipped out of balance, a large brass key set in the wall beneath. A dead cleric lies in the western alcove; a frayed rope dangles from a hole in the ceiling.",
+      "exits": {
+        "south": {
+          "to": "crypt_double_doors",
+          "miles": 0.02
+        }
+      },
+      "items": [
+        {
+          "id": "broken_seal",
+          "qty": 1
+        },
+        {
+          "id": "breastplate",
+          "qty": 1,
+          "guarded_by": "chapel_zombies"
+        },
+        {
+          "id": "brass_scales_key",
+          "qty": 1
+        }
+      ],
+      "hidden": {
+        "dc": 13,
+        "items": [],
+        "gold": 0,
+        "text": "You spot a hidden pressure plate at the top of the dais stairs, and a frayed rope by a hole in the ceiling: someone climbed down here recently. You will step around the plate."
+      },
+      "uses": {
+        "striking_rod": {
+          "check": {
+            "abil": "dex",
+            "dc": 12,
+            "fail": "The spark skitters off the wood without catching. (/use the rod again.)"
+          },
+          "text": "The brazier on the dais flares blue-white, and holy light pours down the steps over the bones of the chapel.",
+          "harms": {
+            "race": "Undead",
+            "damage": "3d10",
+            "type": "radiant"
+          },
+          "done_text": "The brazier of balance already burns blue-white here."
+        },
+        "brass_scales_key": {
+          "trap": {
+            "spot": 18,
+            "avoid_if_searched": true,
+            "save": "dex",
+            "dc": 14,
+            "damage": "2d8",
+            "type": "piercing",
+            "text": "A plate clicks under your foot at the top of the dais stairs and a cluster of spikes shoots up!",
+            "spotted_text": "You step around the pressure plate at the top of the dais stairs."
+          },
+          "text": "You turn the brass key. The carved scales above it swing level with a soft chime, and far off, back toward the entrance, a stone door grinds open.",
+          "unlock": [
+            [
+              "crypt_intersection",
+              "north"
+            ]
+          ],
+          "done_text": "The key is already turned; the scales hang in balance."
+        }
+      }
+    },
+    "warded_hall": {
+      "name": "Dark Stairs and Warded Hall",
+      "short": "WH",
+      "area": "ebon_downs",
+      "setting": "interior",
+      "building": "The Crypts of Kelemvor",
+      "description": "Steep stairs drop to a bare chamber with two columns, broken crossbow bolts scattered at their feet. A dark hallway runs north to a T-junction; east lies a collapsed passage, west a spiked-open portcullis and more stairs going down.",
+      "exits": {
+        "up": {
+          "to": "crypt_intersection",
+          "miles": 0.02
+        },
+        "down": {
+          "to": "lit_stairs",
+          "miles": 0.02
+        }
+      },
+      "items": [],
+      "hidden": null,
+      "trap": {
+        "spot": 15,
+        "save": "dex",
+        "dc": 13,
+        "damage": "2d10",
+        "type": "piercing",
+        "text": "Iron plates sink under the dust as you walk the north hall, and crossbow bolts hiss out of holes in the wall!",
+        "spotted_text": "You notice the dust-covered pressure plates in the north hall, and the bolt holes in the wall, and pick your way between them."
+      }
+    },
+    "lit_stairs": {
+      "name": "Faintly Lit Stairs",
+      "short": "FLS",
+      "area": "ebon_downs",
+      "setting": "interior",
+      "building": "The Crypts of Kelemvor",
+      "description": "Stone stairs turn at a landing and end in a small chamber where firelight flickers on the walls. A statue holds a broken seal beside a stone door spiked open. Raised voices echo faintly from beyond.",
+      "exits": {
+        "up": {
+          "to": "warded_hall",
+          "miles": 0.02
+        },
+        "chamber": {
+          "to": "warded_chamber",
+          "miles": 0.01
+        }
+      },
+      "items": [
+        {
+          "id": "broken_seal",
+          "qty": 1
+        }
+      ],
+      "hidden": null
+    },
+    "warded_chamber": {
+      "name": "Warded Chamber",
+      "short": "WCH",
+      "area": "ebon_downs",
+      "setting": "interior",
+      "building": "The Crypts of Kelemvor",
+      "description": "A collapsed trap has opened a spiked pit across the doorway, leaving only narrow ledges along the walls. An unlit brazier of balance stands near the centre beside a sealed sarcophagus. On the far side a massive stone door glows faintly with wards, its lever beside it.",
+      "exits": {
+        "stairs": {
+          "to": "lit_stairs",
+          "miles": 0.01
+        },
+        "door": {
+          "to": "final_crypt",
+          "miles": 0.01,
+          "locked": "Two heavy wards hold the stone door shut; the lever does nothing. Their glow pulses in time with the cold brazier in the middle of the room, as if the brazier feeds them."
+        }
+      },
+      "items": [],
+      "hidden": null,
+      "uses": {
+        "striking_rod": {
+          "check": {
+            "abil": "dex",
+            "dc": 12,
+            "fail": "The spark skitters off the wood without catching. (/use the rod again.)"
+          },
+          "text": "The brazier of balance blazes up blue-white. A pulse of light races across the floor to the great stone door, and with a sound like a breath let out, both wards go dark.",
+          "harms": {
+            "race": "Undead",
+            "damage": "3d10",
+            "type": "radiant"
+          },
+          "done_text": "The brazier of balance already burns blue-white here.",
+          "unlock": [
+            [
+              "warded_chamber",
+              "door"
+            ]
+          ]
+        }
+      },
+      "trap": {
+        "save": "dex",
+        "dc": 12,
+        "damage": "3d6",
+        "type": "piercing",
+        "text": "The narrow ledge crumbles under you and you drop toward the spiked pit!",
+        "spotted_text": ""
+      }
+    },
+    "final_crypt": {
+      "name": "Final Crypt",
+      "short": "FC",
+      "area": "ebon_downs",
+      "setting": "interior",
+      "building": "The Crypts of Kelemvor",
+      "description": "A low chamber with a statue of Kelemvor and a heavy chest in the corner, a broken seal at the statue's feet. A skull-carved sarcophagus with Thayan engravings sits on a stepped plinth, a dusty book open beside it and a dead acolyte at its foot. A narrow door with no lever, sealed fast, hints at a forgotten way out.",
+      "exits": {
+        "chamber": {
+          "to": "warded_chamber",
+          "miles": 0.01
+        }
+      },
+      "items": [
+        {
+          "id": "keystone_seal",
+          "qty": 1
+        },
+        {
+          "id": "kelemvor_prayer_book",
+          "qty": 1
+        },
+        {
+          "id": "gold",
+          "qty": 200
+        }
+      ],
+      "hidden": null
     }
   },
   "characters": {
@@ -20080,11 +20681,17 @@
         "characters": {
           "saberhagen": [
             "The diviner from the mage's order has been hiring blades all week. Few accepted."
+          ],
+          "soulhearth": [
+            "Doomguide Soulhearth holds the last temple at Ebon Downs. He begged for help after Grimhollow's dead rose; I promised to send anyone brave enough."
           ]
         },
         "locations": {
           "changing_island": [
             "I dreamed a dark warning about that island. Boats come back empty or not at all."
+          ],
+          "ebon_downs": [
+            "Grimhollow village was overrun by its own dead. The temple of Kelemvor there still stands, barely."
           ]
         }
       },
@@ -21242,6 +21849,797 @@
       "skills": {
         "insight": 3
       }
+    },
+    "soulhearth": {
+      "name": "Doomguide Soulhearth",
+      "short": "DS",
+      "kind": "npc",
+      "race": "Human",
+      "class": "Doomguide of Kelemvor",
+      "location": "kelemvor_temple",
+      "description": "A broad, weary man in battered plate and a chain coif, his moustache gone grey, the scales of Kelemvor on his breastplate.",
+      "fixed": {
+        "temperament": "grim, tired, quietly kind once trusted",
+        "values": {
+          "volatility": 2,
+          "power": 5,
+          "courage": 8,
+          "greed": 1,
+          "honesty": 8,
+          "loyalty": 9,
+          "trust": 5
+        },
+        "ideal": "The dead deserve rest, and the living deserve to be safe from them.",
+        "bond": "The temple of Ebon Downs and the few acolytes still holding it.",
+        "flaw": "Carries every death of Grimhollow as his own failure; will not leave his post even to sleep.",
+        "speech": "Few words, straight to the point; blesses by the scales.",
+        "secrets": [
+          "He suspects the rising was not chance: a lich called Idris is gathering the dead of the Downs into an army.",
+          "Grave robbers broke into the crypts and smashed the seals; he does not know who they were, only that one wore a cleric's regalia.",
+          "The warmth at the temple threshold is his ward. It marks everyone who passes it, and only those it has anointed may lay a seal back in his hands."
+        ],
+        "type": "clergy",
+        "combat_class": "cleric",
+        "level": 6
+      },
+      "abilities": {
+        "str": 15,
+        "dex": 10,
+        "con": 14,
+        "int": 11,
+        "wis": 17,
+        "cha": 12
+      },
+      "ac": 10,
+      "max_hp": 10,
+      "attacks": [
+        {
+          "name": "Unarmed",
+          "to_hit": 2,
+          "damage": "1d4",
+          "range": 5
+        }
+      ],
+      "inventory": [
+        {
+          "id": "mace",
+          "qty": 1
+        },
+        {
+          "id": "chain_mail",
+          "qty": 1
+        },
+        {
+          "id": "shield",
+          "qty": 1
+        },
+        {
+          "id": "holy_symbol",
+          "qty": 1
+        },
+        {
+          "id": "potion_healing",
+          "qty": 4
+        },
+        {
+          "id": "gold",
+          "qty": 20
+        }
+      ],
+      "attitude": 10,
+      "greeting": "The scales keep you. Are you the help I sent for? Then sit, and listen.",
+      "hostile_line": "Go. Kelemvor will weigh you soon enough.",
+      "memories": {
+        "locations": {
+          "kelemvor_temple": [
+            "This temple is the only wall left between Grimhollow's dead and the barrows."
+          ],
+          "ebon_downs": [
+            "The night the dead rose, the villagers they killed got up again before they were cold."
+          ],
+          "crypt_entry": [
+            "Our brother at the stair door hands every delver a lantern, a rod and a stone."
+          ]
+        },
+        "characters": {
+          "lem": [
+            "Sister Lem of the Saltmere sent word she would find help. I pray she has."
+          ]
+        }
+      },
+      "shop": {
+        "potion_healing": 50
+      },
+      "bound": "Will not leave the temple while the crypts are open.",
+      "skills": {
+        "insight": 6
+      }
+    },
+    "samulkin": {
+      "name": "Samulkin Farcaster",
+      "short": "SF",
+      "kind": "npc",
+      "race": "Tiefling",
+      "class": "Illusionist (Grave Robber leader)",
+      "location": "warded_chamber",
+      "description": "A lean tiefling in a frayed violet coat, curled horns and a too-wide grin, fingers always twitching with half-cast tricks.",
+      "fixed": {
+        "temperament": "boastful, quick, nervous under the swagger",
+        "values": {
+          "volatility": 6,
+          "power": 6,
+          "courage": 4,
+          "greed": 8,
+          "honesty": 5,
+          "loyalty": 6,
+          "trust": 4
+        },
+        "ideal": "The dead do not need their gold; the living do.",
+        "bond": "His band, the Grave Robbers, though he would never say so.",
+        "flaw": "Covers fear with bravado and talks when he should run.",
+        "speech": "Florid, theatrical, insists on being called a mage, never a rogue.",
+        "secrets": [
+          "The band broke the seals themselves while looting, and loosed the dead from the crypts.",
+          "Their cleric, Orrin, died in the chapel when his rope snapped; they grabbed his pack and fled rather than face the zombies.",
+          "He cannot open the warded door; he guesses the brazier here feeds its magic but has no rod to light it."
+        ],
+        "type": "criminal",
+        "combat_class": "wizard",
+        "level": 6
+      },
+      "abilities": {
+        "str": 9,
+        "dex": 14,
+        "con": 13,
+        "int": 16,
+        "wis": 11,
+        "cha": 12
+      },
+      "ac": 10,
+      "max_hp": 10,
+      "attacks": [
+        {
+          "name": "Unarmed",
+          "to_hit": 2,
+          "damage": "1d4",
+          "range": 5
+        }
+      ],
+      "inventory": [
+        {
+          "id": "quarterstaff",
+          "qty": 1
+        },
+        {
+          "id": "spellbook",
+          "qty": 1
+        },
+        {
+          "id": "potion_healing",
+          "qty": 1
+        },
+        {
+          "id": "gold",
+          "qty": 25
+        }
+      ],
+      "attitude": 0,
+      "greeting": "Ah! Fellow seekers of... antiquities. Let us be civil. A fair split, perhaps?",
+      "hostile_line": "You think you see me? Look again.",
+      "memories": {
+        "locations": {
+          "warded_chamber": [
+            "Two wards hold that door shut. Strong ones. Not a lock a rogue could pick, whatever Gromlik says."
+          ]
+        },
+        "characters": {
+          "gromlik": [
+            "Gromlik wants to smash everything. Sometimes he is right."
+          ],
+          "cailyassa": [
+            "Cailyassa spots trouble before I do. I hate that."
+          ]
+        }
+      },
+      "skills": {
+        "insight": 0
+      }
+    },
+    "gromlik": {
+      "name": "Gromlik Three-Teeth",
+      "short": "GTT",
+      "kind": "npc",
+      "race": "Human",
+      "class": "Knight (Grave Robber)",
+      "location": "warded_chamber",
+      "description": "A squat, heavily armoured brute with an enormous sword and three teeth left in his grin. Folk take him for a dwarf; nobody asks twice.",
+      "fixed": {
+        "temperament": "impatient, blunt, loyal in a fight",
+        "values": {
+          "volatility": 7,
+          "power": 7,
+          "courage": 8,
+          "greed": 6,
+          "honesty": 5,
+          "loyalty": 7,
+          "trust": 3
+        },
+        "ideal": "If a door will not open, hit it harder.",
+        "bond": "Swore to watch Samulkin's back after the mage pulled him out of a debtor's pit.",
+        "flaw": "Hates waiting; picks fights to end arguments.",
+        "speech": "Grunts, short sentences, threatens out of boredom.",
+        "secrets": [
+          "He took the dead cleric Orrin's mace and pack from the chapel and feels sick about leaving the body."
+        ],
+        "type": "criminal",
+        "combat_class": "fighter",
+        "level": 6
+      },
+      "abilities": {
+        "str": 16,
+        "dex": 11,
+        "con": 14,
+        "int": 11,
+        "wis": 11,
+        "cha": 15
+      },
+      "ac": 10,
+      "max_hp": 10,
+      "attacks": [
+        {
+          "name": "Unarmed",
+          "to_hit": 2,
+          "damage": "1d4",
+          "range": 5
+        }
+      ],
+      "inventory": [
+        {
+          "id": "greatsword",
+          "qty": 1
+        },
+        {
+          "id": "plate_armor",
+          "qty": 1
+        },
+        {
+          "id": "potion_healing",
+          "qty": 1
+        },
+        {
+          "id": "gold",
+          "qty": 12
+        }
+      ],
+      "attitude": -10,
+      "greeting": "What are you looking at? Get in line. The door is ours.",
+      "hostile_line": "Three teeth left. Want to see how I lost the others?",
+      "memories": {
+        "locations": {
+          "warded_chamber": [
+            "We have stared at this door for an hour. I could smash it, if the mage let me."
+          ]
+        },
+        "characters": {
+          "samulkin": [
+            "The mage talks too much. Still, he got us this far."
+          ]
+        }
+      },
+      "skills": {
+        "insight": 0
+      }
+    },
+    "cailyassa": {
+      "name": "Cailyassa Forgedawn",
+      "short": "CF",
+      "kind": "npc",
+      "race": "Half-Elf",
+      "class": "Scout (Grave Robber)",
+      "location": "warded_chamber",
+      "description": "A wiry half-elf woman in scuffed leather, bow already strung, dark hair cropped short and a scowl to match.",
+      "fixed": {
+        "temperament": "sharp, short-tempered, practical",
+        "values": {
+          "volatility": 7,
+          "power": 4,
+          "courage": 6,
+          "greed": 6,
+          "honesty": 6,
+          "loyalty": 6,
+          "trust": 3
+        },
+        "ideal": "Get in, get paid, get out alive.",
+        "bond": "Grew up with Orrin, the band's dead cleric.",
+        "flaw": "Snaps first and thinks later.",
+        "speech": "Clipped, sarcastic, quick to point an arrow.",
+        "secrets": [
+          "She wants out of the band after Orrin's death, and would take a fair deal from strangers over Samulkin's schemes."
+        ],
+        "type": "criminal",
+        "combat_class": "rogue",
+        "level": 3
+      },
+      "abilities": {
+        "str": 11,
+        "dex": 16,
+        "con": 12,
+        "int": 11,
+        "wis": 13,
+        "cha": 11
+      },
+      "ac": 10,
+      "max_hp": 10,
+      "attacks": [
+        {
+          "name": "Unarmed",
+          "to_hit": 2,
+          "damage": "1d4",
+          "range": 5
+        }
+      ],
+      "inventory": [
+        {
+          "id": "shortsword",
+          "qty": 1
+        },
+        {
+          "id": "shortbow",
+          "qty": 1
+        },
+        {
+          "id": "leather_armor",
+          "qty": 1
+        },
+        {
+          "id": "potion_healing",
+          "qty": 1
+        },
+        {
+          "id": "gold",
+          "qty": 8
+        }
+      ],
+      "attitude": 0,
+      "greeting": "We have company. Hands where I can see them.",
+      "hostile_line": "I told you. Hands where I can see them.",
+      "memories": {
+        "locations": {
+          "crypt_chapel": [
+            "Orrin fell from the rope in the chapel. We left him. I will not forgive that."
+          ]
+        },
+        "characters": {
+          "samulkin": [
+            "Samulkin calls himself a mage. Mostly he is a liar."
+          ]
+        }
+      },
+      "skills": {
+        "insight": 3
+      }
+    },
+    "crypt_zombies": {
+      "name": "Zombie Horde",
+      "short": "ZH",
+      "kind": "monster",
+      "race": "Undead",
+      "class": "Zombie (eight)",
+      "location": "main_crypt",
+      "description": "Eight grey, slack-jawed corpses crouched between the sarcophagi, rising together with a wet groan.",
+      "fixed": {
+        "temperament": "mindless, hungry",
+        "values": {
+          "volatility": 10,
+          "power": 3,
+          "courage": 10,
+          "greed": 0,
+          "honesty": 0,
+          "loyalty": 10,
+          "trust": 0
+        },
+        "speech": "Groans and moans.",
+        "type": "monster"
+      },
+      "abilities": {
+        "str": 13,
+        "dex": 6,
+        "con": 16,
+        "int": 3,
+        "wis": 6,
+        "cha": 5
+      },
+      "ac": 8,
+      "max_hp": 66,
+      "attacks": [
+        {
+          "name": "Slam",
+          "to_hit": 3,
+          "damage": "1d6+1",
+          "range": 5
+        }
+      ],
+      "inventory": [],
+      "attitude": -100,
+      "greeting": "*a dry rattle in the dark*",
+      "hostile_line": "*the dead surge forward*",
+      "memories": {
+        "locations": {
+          "main_crypt": [
+            "Flesh. Warm. The fire hurts."
+          ]
+        }
+      },
+      "talkable": false,
+      "aggressive": true,
+      "multiattack": 3,
+      "start_distance": 15,
+      "skills": {
+        "insight": -2
+      }
+    },
+    "crypt_wight": {
+      "name": "Tomb Wight",
+      "short": "TW",
+      "kind": "monster",
+      "race": "Undead",
+      "class": "Wight",
+      "location": "wight_tomb",
+      "description": "A tall corpse in gleaming knight's armour, eyes burning cold, longsword drawn as it rises from the sarcophagus.",
+      "fixed": {
+        "temperament": "proud, cruel, hungry for life",
+        "values": {
+          "volatility": 6,
+          "power": 7,
+          "courage": 9,
+          "greed": 5,
+          "honesty": 2,
+          "loyalty": 3,
+          "trust": 0
+        },
+        "speech": "A hoarse whisper of an old knight's courtesy, twisted.",
+        "secrets": [
+          "The wards in its tomb weaken it; outside them it would be far stronger."
+        ],
+        "type": "monster"
+      },
+      "abilities": {
+        "str": 15,
+        "dex": 14,
+        "con": 16,
+        "int": 10,
+        "wis": 13,
+        "cha": 15
+      },
+      "ac": 14,
+      "max_hp": 35,
+      "attacks": [
+        {
+          "name": "Longsword",
+          "to_hit": 4,
+          "damage": "1d8+2",
+          "range": 5
+        },
+        {
+          "name": "Life Drain",
+          "to_hit": 4,
+          "damage": "1d6+2",
+          "range": 5
+        }
+      ],
+      "inventory": [],
+      "attitude": -100,
+      "greeting": "*a dry rattle in the dark*",
+      "hostile_line": "*the dead surge forward*",
+      "memories": {
+        "locations": {
+          "wight_tomb": [
+            "These wards burn. Touch my gems and I will drink you anyway."
+          ]
+        }
+      },
+      "multiattack": 2,
+      "bound": "Bound to its tomb by the wards.",
+      "skills": {
+        "insight": 1
+      }
+    },
+    "wolf_spiders": {
+      "name": "Giant Wolf Spiders",
+      "short": "GWS",
+      "kind": "monster",
+      "race": "Beast",
+      "class": "Giant Wolf Spider (three)",
+      "location": "spider_nest",
+      "description": "Three hairy, pony-sized spiders that drop from the webs all at once.",
+      "fixed": {
+        "temperament": "territorial, flee when badly hurt",
+        "values": {
+          "volatility": 9,
+          "power": 3,
+          "courage": 4,
+          "greed": 0,
+          "honesty": 0,
+          "loyalty": 5,
+          "trust": 0
+        },
+        "type": "monster"
+      },
+      "abilities": {
+        "str": 12,
+        "dex": 16,
+        "con": 13,
+        "int": 3,
+        "wis": 12,
+        "cha": 4
+      },
+      "ac": 13,
+      "max_hp": 33,
+      "attacks": [
+        {
+          "name": "Bite",
+          "to_hit": 3,
+          "damage": "1d6+1",
+          "range": 5
+        }
+      ],
+      "inventory": [],
+      "attitude": -100,
+      "greeting": "*a dry rattle in the dark*",
+      "hostile_line": "*the dead surge forward*",
+      "memories": {
+        "locations": {
+          "spider_nest": [
+            "Our web. Our meat."
+          ]
+        }
+      },
+      "talkable": false,
+      "aggressive": true,
+      "multiattack": 3,
+      "skills": {
+        "insight": 1
+      }
+    },
+    "raging_zombie": {
+      "name": "Raging Zombie",
+      "short": "RZ",
+      "kind": "monster",
+      "race": "Undead",
+      "class": "Ogre Zombie (man-sized)",
+      "location": "side_crypt",
+      "description": "A swollen, howling corpse that bursts from the broken sarcophagus swinging a spiked morningstar.",
+      "fixed": {
+        "temperament": "mindless, hungry",
+        "values": {
+          "volatility": 10,
+          "power": 3,
+          "courage": 10,
+          "greed": 0,
+          "honesty": 0,
+          "loyalty": 10,
+          "trust": 0
+        },
+        "speech": "Groans and moans.",
+        "type": "monster"
+      },
+      "abilities": {
+        "str": 19,
+        "dex": 6,
+        "con": 18,
+        "int": 3,
+        "wis": 6,
+        "cha": 5
+      },
+      "ac": 8,
+      "max_hp": 85,
+      "attacks": [
+        {
+          "name": "Morningstar",
+          "to_hit": 6,
+          "damage": "2d8+4",
+          "range": 5
+        }
+      ],
+      "inventory": [],
+      "attitude": -100,
+      "greeting": "*a dry rattle in the dark*",
+      "hostile_line": "*the dead surge forward*",
+      "memories": {
+        "locations": {
+          "side_crypt": [
+            "HUNGRY."
+          ]
+        }
+      },
+      "talkable": false,
+      "aggressive": true,
+      "skills": {
+        "insight": -2
+      }
+    },
+    "chapel_skeletons": {
+      "name": "Chapel Skeletons",
+      "short": "CSK",
+      "kind": "monster",
+      "race": "Undead",
+      "class": "Skeleton (six)",
+      "location": "crypt_chapel",
+      "description": "Six armoured skeletons that step out from behind the great pillar, rusted blades raised.",
+      "fixed": {
+        "temperament": "mindless, hungry",
+        "values": {
+          "volatility": 10,
+          "power": 3,
+          "courage": 10,
+          "greed": 0,
+          "honesty": 0,
+          "loyalty": 10,
+          "trust": 0
+        },
+        "speech": "Groans and moans.",
+        "type": "monster"
+      },
+      "abilities": {
+        "str": 10,
+        "dex": 14,
+        "con": 15,
+        "int": 6,
+        "wis": 8,
+        "cha": 5
+      },
+      "ac": 13,
+      "max_hp": 52,
+      "attacks": [
+        {
+          "name": "Shortsword",
+          "to_hit": 4,
+          "damage": "1d6+2",
+          "range": 5
+        },
+        {
+          "name": "Shortbow",
+          "to_hit": 4,
+          "damage": "1d6+2",
+          "range": 80
+        }
+      ],
+      "inventory": [],
+      "attitude": -100,
+      "greeting": "*a dry rattle in the dark*",
+      "hostile_line": "*the dead surge forward*",
+      "memories": {
+        "locations": {
+          "crypt_chapel": [
+            "Guard the scales. Guard the key."
+          ]
+        }
+      },
+      "talkable": false,
+      "aggressive": true,
+      "multiattack": 3,
+      "start_distance": 20,
+      "skills": {
+        "insight": -1
+      }
+    },
+    "chapel_zombies": {
+      "name": "Feeding Zombies",
+      "short": "CZ",
+      "kind": "monster",
+      "race": "Undead",
+      "class": "Zombie (two)",
+      "location": "crypt_chapel",
+      "description": "Two zombies hunched in the western alcove, gnawing on a dead cleric and ignoring everything else.",
+      "fixed": {
+        "temperament": "mindless, hungry",
+        "values": {
+          "volatility": 10,
+          "power": 3,
+          "courage": 10,
+          "greed": 0,
+          "honesty": 0,
+          "loyalty": 10,
+          "trust": 0
+        },
+        "speech": "Groans and moans.",
+        "type": "monster"
+      },
+      "abilities": {
+        "str": 13,
+        "dex": 6,
+        "con": 16,
+        "int": 3,
+        "wis": 6,
+        "cha": 5
+      },
+      "ac": 8,
+      "max_hp": 44,
+      "attacks": [
+        {
+          "name": "Slam",
+          "to_hit": 3,
+          "damage": "1d6+1",
+          "range": 5
+        }
+      ],
+      "inventory": [],
+      "attitude": -100,
+      "greeting": "*a dry rattle in the dark*",
+      "hostile_line": "*the dead surge forward*",
+      "memories": {
+        "locations": {
+          "crypt_chapel": [
+            "Meat fell from the sky. Ours."
+          ]
+        }
+      },
+      "talkable": false,
+      "multiattack": 2,
+      "skills": {
+        "insight": -2
+      }
+    },
+    "flameskull": {
+      "name": "Flameskull",
+      "short": "FS",
+      "kind": "monster",
+      "race": "Undead",
+      "class": "Flameskull (Thayan mage)",
+      "location": "final_crypt",
+      "description": "A blackened human skull wreathed in green flame, hammering at its sarcophagus lid until it bursts free and hovers, cackling.",
+      "fixed": {
+        "temperament": "spiteful, arrogant, starved for freedom",
+        "values": {
+          "volatility": 8,
+          "power": 8,
+          "courage": 7,
+          "greed": 6,
+          "honesty": 1,
+          "loyalty": 2,
+          "trust": 0
+        },
+        "speech": "Shrieking, mocking laughter; boasts of Thay.",
+        "secrets": [
+          "In life it was a Thayan mage buried here in disguise; it reforms in an hour unless holy water is sprinkled on its remains."
+        ],
+        "type": "monster"
+      },
+      "abilities": {
+        "str": 1,
+        "dex": 17,
+        "con": 14,
+        "int": 16,
+        "wis": 10,
+        "cha": 11
+      },
+      "ac": 13,
+      "max_hp": 40,
+      "attacks": [
+        {
+          "name": "Fire Ray",
+          "to_hit": 5,
+          "damage": "3d6",
+          "range": 30
+        }
+      ],
+      "inventory": [],
+      "attitude": -100,
+      "greeting": "*a dry rattle in the dark*",
+      "hostile_line": "*the dead surge forward*",
+      "memories": {
+        "locations": {
+          "final_crypt": [
+            "Centuries in a box. Whoever opened that door will burn first."
+          ]
+        }
+      },
+      "aggressive": true,
+      "multiattack": 2,
+      "start_distance": 20,
+      "skills": {
+        "insight": 0
+      }
     }
   },
   "locks": [
@@ -21269,6 +22667,13 @@
       "item": "styx_bucket",
       "scenario": "sixfaces",
       "msg": "The black water seethes into screaming steam the moment you tip the bucket, as if it knows there is no diviner's ward on your hands. Not one drop will leave it for you, and without it the Heart Engine's red heat would boil it away long before it reached the heart."
+    },
+    {
+      "action": "give",
+      "item": "keystone_seal",
+      "target": "soulhearth",
+      "scenario": "kelemvor",
+      "msg": "Soulhearth's hand stops above the seal. \"My ward never touched you at the threshold. A seal laid in my hands by one it has not anointed would crack the binding anew.\" He will not take it."
     }
   ],
   "scenarios": {
@@ -21574,6 +22979,87 @@
         "astilbe": "character-images/Gemini_Generated_Image_7e63ad126481d08a(1).png",
         "vargo_merregon": "character-images/Gemini_Generated_Image_dc5138799bb7d428(3).png",
         "steel_predator": "character-images/monsters/Gemini_Generated_Image_f1ff5fc36323b9f9(6).png"
+      }
+    },
+    "kelemvor": {
+      "id": "kelemvor",
+      "title": "The Crypts of Kelemvor",
+      "start": "kelemvor_temple",
+      "clock": 600,
+      "background": "Weeks ago the dead of Ebon Downs rose and overran Grimhollow village; now only a ruined temple of Kelemvor holds them back. Sister Lem of the Saltmere passed on the doomguide's plea for help, with twenty gold, food and the promise that whatever wealth lies in the crypts is yours. You crossed the Frogmire, felt a strange warmth as you stepped into the broken temple, and Doomguide Soulhearth waved you to his fire.",
+      "mission": "Relight the braziers of balance in the crypts beneath the temple and bring the broken seals, above all the Keystone Seal, back to Doomguide Soulhearth.",
+      "items": [
+        {
+          "id": "striking_rod",
+          "qty": 1
+        },
+        {
+          "id": "soulhearth_writ",
+          "qty": 1
+        },
+        {
+          "id": "torch",
+          "qty": 1
+        }
+      ],
+      "goal": {
+        "action": "give",
+        "item": "keystone_seal",
+        "target": "soulhearth"
+      },
+      "ending": "Soulhearth turns the Keystone Seal over in his hands and, for the first time, smiles. \"By the scales, you came back.\" Two young acolytes carry the seal away to be mended, and with it the lesser seals answer: far below, the braziers' blue fire steadies and the restless dead fall still. He presses twenty gold into your hand. \"We are humble priests, but Ebon Downs will remember. May Kelemvor keep your path in balance.\"",
+      "attitude": {
+        "soulhearth": 40,
+        "lem": 30,
+        "samulkin": 0,
+        "cailyassa": 10
+      },
+      "player_memories": {
+        "characters": {
+          "soulhearth": [
+            "Soulhearth hired me: relight the braziers below, bring back the broken seals, and above all the keystone seal from the deepest crypt."
+          ],
+          "lem": [
+            "Sister Lem sent me to Ebon Downs with word of the doomguide's need."
+          ]
+        },
+        "locations": {
+          "kelemvor_temple": [
+            "A warm ward washed over me as I entered. Soulhearth says only those it touches may return the seals."
+          ],
+          "crypt_entry": [
+            "Only the spark of my striking rod and stone can light a brazier of balance; its fire burns the undead."
+          ]
+        }
+      },
+      "npc_memories": {
+        "soulhearth": {
+          "characters": {
+            "player": [
+              "I sent this one into the crypts with a rod and stone to relight the braziers and recover the seals, the keystone above all. My ward anointed them as they entered."
+            ]
+          }
+        },
+        "lem": {
+          "characters": {
+            "player": [
+              "I sent this one to help Doomguide Soulhearth at Ebon Downs."
+            ]
+          }
+        }
+      },
+      "portraits": {
+        "soulhearth": "character-images/Gemini_Generated_Image_dc5138799bb7d428(5).png",
+        "samulkin": "character-images/Gemini_Generated_Image_dc5138799bb7d428(3).png",
+        "gromlik": "character-images/Gemini_Generated_Image_5e72f4edb20ce681(8).png",
+        "cailyassa": "character-images/Gemini_Generated_Image_dc5138799bb7d428(1).png",
+        "crypt_zombies": "character-images/monsters/Gemini_Generated_Image_d99f455b66d5af8d(4).png",
+        "chapel_zombies": "character-images/monsters/Gemini_Generated_Image_d99f455b66d5af8d(4).png",
+        "crypt_wight": "character-images/monsters/sixfaces_vargo.png",
+        "wolf_spiders": "character-images/monsters/kelemvor_wolf_spiders.png",
+        "raging_zombie": "character-images/monsters/Gemini_Generated_Image_d99f455b66d5af8d(4).png",
+        "chapel_skeletons": "character-images/monsters/Gemini_Generated_Image_f1ff5fc36323b9f9(7).png",
+        "flameskull": "character-images/monsters/kelemvor_flameskull.png"
       }
     }
   },
@@ -25872,7 +27358,8 @@
       "lem": 40
     },
     "lem": {
-      "saberhagen": 30
+      "saberhagen": 30,
+      "soulhearth": 50
     },
     "fern": {
       "astilbe": 90
@@ -25938,6 +27425,25 @@
     "grandfather_pike": {
       "marta_reedcutter": 70,
       "elder_fennick": 50
+    },
+    "soulhearth": {
+      "lem": 50,
+      "samulkin": -40,
+      "gromlik": -40,
+      "cailyassa": -40
+    },
+    "samulkin": {
+      "gromlik": 50,
+      "cailyassa": 40,
+      "soulhearth": -20
+    },
+    "gromlik": {
+      "samulkin": 70,
+      "cailyassa": 40
+    },
+    "cailyassa": {
+      "samulkin": 10,
+      "gromlik": 30
     }
   }
 }

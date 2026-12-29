@@ -363,7 +363,7 @@ class Game(Spellcasting, ItemEffects, References):
         """Rebuild the live parts of world.json from the game: connections, who is at each location,
         which special objects lie there, and where every special object is now."""
         w = self.world
-        w["connections"] = {lid: sorted({e["to"] for e in loc["exits"].values()}) for lid, loc in self.locs.items()}
+        w["connections"] = {lid: sorted({e["to"] for e in loc["exits"].values() if not e.get("locked")}) for lid, loc in self.locs.items()}
         objs = {}
         for iid, it in self.items.items():
             if is_object(it):
@@ -916,7 +916,7 @@ class Game(Spellcasting, ItemEffects, References):
             self.say("On the ground: " + ", ".join(f"{self.item_name(e['id'])}" + (f" x{e['qty']}" if e["qty"] > 1 else "")
                                                    for e in loc["items"]), "sys")
         self.say("Exits: " + ", ".join(f"{k} {self.token('locs', v['to'])}" + (f" ({v['miles']} mi)" if v["miles"] >= 0.5 else "")
-                                       for k, v in loc["exits"].items()), "sys")
+                                       + (" (sealed)" if v.get("locked") else "") for k, v in loc["exits"].items()), "sys")
 
     # ---------- NPC-to-NPC conversations ----------
     def can_chat(self, cid, open_=False):
@@ -1088,6 +1088,9 @@ Nobody moves, fights or hands anything over."""
         key = self.exit_key(arg)
         if not key:
             return
+        if self.loc()["exits"][key].get("locked"):
+            self.say(self.loc()["exits"][key]["locked"], "narr")
+            return
         bl = [] if self.combat else self.blockers()
         if bl:
             for cid in bl:
@@ -1105,6 +1108,9 @@ Nobody moves, fights or hands anything over."""
         exits = self.loc()["exits"]
         key = self.exit_key(arg)
         if not key:
+            return
+        if exits[key].get("locked"):  # a sealed door: opened only by a location "uses" entry that unlocks it
+            self.say(exits[key]["locked"], "narr")
             return
         bl = [] if self.combat else self.blockers()
         if bl:
@@ -1140,6 +1146,73 @@ Nobody moves, fights or hands anything over."""
         if miles >= 0.5:
             self.say(f"You travel {miles} miles ({round(miles * 20)} min).", "dim")
         self.cmd_look()
+        if self.loc().get("trap"):
+            self.spring_trap(self.loc()["trap"])
+
+    def passive_perception(self):
+        p = self.player
+        return 10 + mod(p["abilities"]["wis"]) + (p["proficiency"] if "perception" in p["skills"] else 0)
+
+    def spring_trap(self, t):
+        """A location trap (loc["trap"], or a "uses" entry's "trap"): spotted by passive Perception (or an earlier
+        successful /search here when avoid_if_searched), otherwise a saving throw against its damage."""
+        if t.get("spotted") or (t.get("sprung") and t.get("once", True)):
+            return
+        if (t.get("spot") and self.passive_perception() >= t["spot"]) or \
+                (t.get("avoid_if_searched") and (self.loc().get("hidden") or {}).get("found")):
+            t["spotted"] = True
+            self.say(t.get("spotted_text", "You spot a trap and step around it."), "good")
+            return
+        t["sprung"] = True
+        p, abil = self.player, t.get("save", "dex")
+        flat, adv = self.save_bonus(p, abil)
+        nat, txt = d20(adv)
+        sv = nat + mod(p["abilities"][abil]) + flat
+        dmg, dtxt = roll(t["damage"])
+        ok = sv >= t["dc"]
+        if ok:
+            dmg = dmg // 2 if t.get("half", True) else 0
+        if not self.combat:  # shortcut: out of combat a trap leaves you at 1 HP (no death-save loop outside fights)
+            dmg = min(dmg, p["hp"] - 1)
+        self.say(f"{t['text']} {abil.upper()} save {txt}={sv} vs DC {t['dc']} - {'saved' if ok else 'failed'}: {max(dmg, 0)} damage ({dtxt}).",
+                 "combat" if ok else "err")
+        if dmg > 0:
+            self.damage_player(dmg, weapon=False, dtype=t.get("type"))
+
+    def use_here(self, iid, spec):
+        """A location "uses" entry: what using this item here does (a check, a trap on the way, harm to a kind of
+        creature here, sealed exits opened). Done once unless "once": false."""
+        if spec.get("done"):
+            self.say(spec.get("done_text", "You have already done that here."), "narr")
+            return
+        if spec.get("trap"):
+            self.spring_trap(spec["trap"])
+            if self.player["hp"] <= 0:
+                return
+        ck = spec.get("check")
+        if ck:
+            p = self.player
+            nat, txt = d20()
+            total = nat + mod(p["abilities"][ck["abil"]])
+            self.say(f"{ck['abil'].upper()} check {txt}{mod(p['abilities'][ck['abil']]):+d}={total} vs DC {ck['dc']}", "dim")
+            if total < ck["dc"]:
+                self.say(ck["fail"], "narr")
+                return
+        self.say(spec["text"], "good")
+        harm = spec.get("harms")
+        if harm:
+            for cid in self.here(True):
+                if self.chars[cid].get("race") == harm["race"]:
+                    dmg, dtxt = roll(harm["damage"])
+                    self.say(f"{self.chars[cid]['name']} takes {dmg} {harm.get('type', '')} damage ({dtxt}).", "good")
+                    self.hurt(cid, dmg)
+        for lid, ex in spec.get("unlock", []):
+            if self.locs[lid]["exits"][ex].pop("locked", None):
+                self.add_memory("player", "locations", lid, f"I opened the way '{ex}' here.")
+        if spec.get("unlock"):
+            self.sync_world()  # connections now include the opened doors
+        if spec.get("once", True):
+            spec["done"] = True
 
     def check_aggro(self):
         foes = [c for c in self.here(True) if self.chars[c]["aggressive"] and self.chars[c]["attitude"] <= -50]
@@ -1224,7 +1297,7 @@ Nobody moves, fights or hands anything over."""
         if not e:
             self.say("You don't see that here. (Use /loot <corpse> for bodies.)", "err")
             return
-        msg = self.locked("take", e["id"])
+        msg = self.locked("take", e["id"]) or self.items.get(e["id"], {}).get("fixed")  # fixed: set into the place (/use it there)
         if msg:
             self.say(msg, "narr")
             return
@@ -1484,10 +1557,21 @@ Nobody moves, fights or hands anything over."""
     def cmd_use(self, arg):
         p = self.player
         e = self.match_item(arg, p["inventory"])
+        fixture = not e and self.match_item(arg, [x for x in self.loc()["items"] if self.items.get(x["id"], {}).get("fixed")])
+        e = e or fixture
         if not e:
             self.say("You don't have that.", "err")
             return
         iid, it = e["id"], self.items.get(e["id"], {})
+        uses = self.loc().get("uses", {}).get(iid)
+        if fixture:  # a lever, a key set in a wall: used where it is
+            if uses:
+                self.use_here(iid, uses)
+            else:
+                self.say(it.get("use_text", "Nothing happens."), "narr")
+            if self.combat:
+                self.end_player_turn()
+            return
         if self.combat:
             if self.combat["turn"] != "player":
                 self.say("It's not your turn.", "err")
@@ -1512,6 +1596,8 @@ Nobody moves, fights or hands anything over."""
             self.say(it["drink_text"], "narr")
         elif self.locked("use", iid):
             self.say(self.locked("use", iid), "narr")
+        elif uses:
+            self.use_here(iid, uses)
         elif it.get("use_at") and it["use_at"] != self.loc_id():
             self.say(it.get("use_fail", "Nothing happens here."), "narr")
         elif not self.check_goal("use", iid, self.loc_id()):

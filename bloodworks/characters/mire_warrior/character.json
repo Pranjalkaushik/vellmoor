@@ -1,0 +1,68 @@
+{
+  "level": 1,
+  "speed": 30,
+  "inventory": [
+    {
+      "id": "spear",
+      "qty": 1
+    },
+    {
+      "id": "gold",
+      "qty": 2
+    }
+  ],
+  "attacks": [
+    {
+      "name": "Spear",
+      "to_hit": 3,
+      "damage": "1d6+1",
+      "range": 5
+    }
+  ],
+  "equipped": {
+    "main_hand": null,
+    "off_hand": null,
+    "armor": null,
+    "belt": []
+  },
+  "attitude": -40,
+  "talkable": false,
+  "aggressive": false,
+  "alive": true,
+  "greeting": "*hostile croak*",
+  "hostile_line": "*war croak*",
+  "fixed": {
+    "temperament": "obedient, aggressive when ordered",
+    "values": {
+      "volatility": 7,
+      "power": 3,
+      "courage": 5,
+      "greed": 3,
+      "honesty": 4,
+      "loyalty": 6,
+      "trust": 1
+    },
+    "type": "soldier"
+  },
+  "name": "Mirefolk Warrior",
+  "kind": "monster",
+  "race": "Mirefolk",
+  "class": "Warrior",
+  "location": "sunken_shrine",
+  "description": "A muscular frog-faced warrior with a bone-tipped spear, loyal to the chief out of fear.",
+  "abilities": {
+    "str": 12,
+    "dex": 12,
+    "con": 13,
+    "int": 7,
+    "wis": 10,
+    "cha": 7
+  },
+  "ac": 15,
+  "max_hp": 11,
+  "start_distance": 10,
+  "short": "MW",
+  "id": "mire_warrior",
+  "hp": 11,
+  "home": "sunken_shrine"
+}

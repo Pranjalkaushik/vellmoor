@@ -1,0 +1,64 @@
+{
+  "level": 1,
+  "speed": 30,
+  "inventory": [],
+  "attacks": [
+    {
+      "name": "Spiked Chain",
+      "to_hit": 6,
+      "damage": "1d10+3",
+      "range": 10
+    }
+  ],
+  "equipped": {
+    "main_hand": null,
+    "off_hand": null,
+    "armor": null,
+    "belt": []
+  },
+  "attitude": 0,
+  "talkable": true,
+  "aggressive": false,
+  "alive": true,
+  "greeting": "(silence)",
+  "hostile_line": "(a flat, telepathic command you can almost hear: protect)",
+  "fixed": {
+    "temperament": "silent, obedient; something old flickers when Fern is near",
+    "values": {
+      "volatility": 2,
+      "power": 3,
+      "courage": 9,
+      "greed": 0,
+      "honesty": 6,
+      "loyalty": 10,
+      "trust": 1
+    },
+    "speech": "Almost never speaks aloud.",
+    "secrets": [
+      "Pixelated: lawful neutral, telepathic only with other pixelated creatures, serves Vargo and the Archquadrone.",
+      "A reborn soul doomed to fight in Acheron, then pixelated. If Fern calls to her, she stops fighting. If unpixelated, she is herself again and fights beside Fern."
+    ],
+    "type": "monster"
+  },
+  "name": "Astilbe",
+  "kind": "monster",
+  "race": "Shadar-kai",
+  "class": "Pixelated Shadow Dancer",
+  "location": "vargo_chamber",
+  "description": "A blocky, shadow-grey bodyguard with a spiked chain, standing at Vargo's shoulder.",
+  "abilities": {
+    "str": 12,
+    "dex": 18,
+    "con": 14,
+    "int": 11,
+    "wis": 11,
+    "cha": 12
+  },
+  "ac": 15,
+  "max_hp": 71,
+  "multiattack": 3,
+  "short": "AST",
+  "id": "astilbe",
+  "hp": 71,
+  "home": "vargo_chamber"
+}

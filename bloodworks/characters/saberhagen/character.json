@@ -1,0 +1,91 @@
+{
+  "level": 8,
+  "speed": 30,
+  "inventory": [
+    {
+      "id": "quarterstaff",
+      "qty": 1
+    },
+    {
+      "id": "arcane_focus",
+      "qty": 1
+    },
+    {
+      "id": "gold",
+      "qty": 40
+    }
+  ],
+  "attacks": [
+    {
+      "name": "Quarterstaff",
+      "to_hit": 2,
+      "damage": "1d6-1",
+      "range": 5,
+      "long": 5
+    },
+    {
+      "name": "Fire Bolt",
+      "to_hit": 7,
+      "damage": "2d10",
+      "range": 120,
+      "long": 120
+    }
+  ],
+  "equipped": {
+    "main_hand": null,
+    "off_hand": null,
+    "armor": null,
+    "belt": []
+  },
+  "attitude": 10,
+  "talkable": true,
+  "aggressive": false,
+  "alive": true,
+  "greeting": "You are the one my order hired? Good. Sladek the Blue has been gone a week. Time is coin.",
+  "hostile_line": "Our business is concluded.",
+  "fixed": {
+    "temperament": "brisk, anxious, transactional",
+    "values": {
+      "volatility": 3,
+      "power": 5,
+      "courage": 4,
+      "greed": 5,
+      "honesty": 7,
+      "loyalty": 8,
+      "trust": 5
+    },
+    "ideal": "Knowledge must be kept safe in the right hands.",
+    "bond": "His order, and its missing member Sladek.",
+    "flaw": "Cares more for Sladek's Ioun stones than he likes to admit.",
+    "speech": "Precise, clipped, a little pompous; quotes fees exactly.",
+    "secrets": [
+      "His order would pay 5,000 gp a head for Sladek alive, 3,000 for his possessions and body. The six Ioun stones are what the order really wants.",
+      "Divinations show the island is a cube from Acheron and its heart beats with a curse. He has told the hired adventurer that the only sure end to the curse is to drown that heart in Styx water, and has warded their hands so the water survives the heart's heat."
+    ],
+    "type": "mystic",
+    "combat_class": "wizard",
+    "level": 8
+  },
+  "name": "Saberhagen",
+  "kind": "npc",
+  "race": "Human",
+  "class": "Diviner",
+  "location": "saltmere_docks",
+  "description": "A small man in green robes that match his short, dyed beard, forever polishing a scrying lens.",
+  "abilities": {
+    "str": 9,
+    "dex": 12,
+    "con": 11,
+    "int": 18,
+    "wis": 14,
+    "cha": 11
+  },
+  "ac": 11,
+  "max_hp": 34,
+  "short": "SAB",
+  "id": "saberhagen",
+  "proficiency": 3,
+  "class_stats": "wizard",
+  "hp": 34,
+  "home": "saltmere_docks"
+}

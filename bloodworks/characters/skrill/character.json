@@ -1,0 +1,80 @@
+{
+  "level": 1,
+  "speed": 30,
+  "inventory": [
+    {
+      "id": "spear",
+      "qty": 1
+    },
+    {
+      "id": "gold",
+      "qty": 1
+    }
+  ],
+  "attacks": [
+    {
+      "name": "Spear",
+      "to_hit": 3,
+      "damage": "1d6+1",
+      "range": 5,
+      "long": 5
+    }
+  ],
+  "equipped": {
+    "main_hand": null,
+    "off_hand": null,
+    "armor": null,
+    "belt": []
+  },
+  "attitude": -10,
+  "talkable": true,
+  "aggressive": false,
+  "alive": true,
+  "greeting": "*croak* Dry-skin! Skrill sees you. Skrill is not here. *croak*",
+  "hostile_line": "Skrill warns chief! *croak*",
+  "fixed": {
+    "temperament": "wary, curious, secretly rebellious",
+    "values": {
+      "volatility": 5,
+      "power": 2,
+      "courage": 3,
+      "greed": 5,
+      "honesty": 6,
+      "loyalty": 3,
+      "trust": 4
+    },
+    "ideal": "The marsh belongs to everyone.",
+    "bond": "Its clutch-siblings, whom Gulpmaw works hard.",
+    "flaw": "Easily bribed with shiny things.",
+    "speech": "Broken Common, croaks between words, speaks of itself as 'Skrill'.",
+    "secrets": [
+      "Gulpmaw stole the Toad because Pell's silver frog brooch made him crave more 'frog treasures'.",
+      "Gulpmaw is slow on his left side from an old wound."
+    ],
+    "type": "commoner",
+    "combat_class": "ranger",
+    "level": 1
+  },
+  "name": "Skrill",
+  "kind": "npc",
+  "race": "Mirefolk",
+  "class": "Scout",
+  "location": "frogmire",
+  "description": "A small, mottled frog-faced scout with a reed spear, crouched on a hummock, throat pulsing nervously.",
+  "abilities": {
+    "str": 12,
+    "dex": 12,
+    "con": 13,
+    "int": 7,
+    "wis": 10,
+    "cha": 7
+  },
+  "ac": 11,
+  "max_hp": 11,
+  "short": "SKR",
+  "id": "skrill",
+  "proficiency": 2,
+  "class_stats": "ranger",
+  "hp": 11,
+  "home": "frogmire"
+}

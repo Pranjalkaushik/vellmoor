@@ -1,0 +1,101 @@
+{
+  "level": 10,
+  "speed": 30,
+  "inventory": [
+    {
+      "id": "scimitar",
+      "qty": 1
+    },
+    {
+      "id": "dagger",
+      "qty": 1
+    },
+    {
+      "id": "chain_shirt",
+      "qty": 1
+    },
+    {
+      "id": "amulet_of_styx",
+      "qty": 1
+    },
+    {
+      "id": "gold",
+      "qty": 60
+    }
+  ],
+  "attacks": [
+    {
+      "name": "Scimitar",
+      "to_hit": 8,
+      "damage": "1d6+4",
+      "range": 5,
+      "long": 5
+    },
+    {
+      "name": "Dagger",
+      "to_hit": 8,
+      "damage": "1d4+4",
+      "range": 5,
+      "long": 5
+    }
+  ],
+  "equipped": {
+    "main_hand": null,
+    "off_hand": null,
+    "armor": null,
+    "belt": []
+  },
+  "attitude": 0,
+  "talkable": true,
+  "aggressive": false,
+  "alive": true,
+  "greeting": "Hee! Pretty mutants. Do you know any songs?",
+  "hostile_line": "You should not have seen me clearly.",
+  "fixed": {
+    "temperament": "ruthless, calculating, a superb actress",
+    "values": {
+      "volatility": 5,
+      "power": 8,
+      "courage": 6,
+      "greed": 8,
+      "honesty": 1,
+      "loyalty": 2,
+      "trust": 1
+    },
+    "ideal": "The glory of my house, and my own skin.",
+    "bond": "Getting off this cube alive.",
+    "flaw": "Betrays anyone the moment it helps her escape.",
+    "speech": "Plays a giggling fool; in private, cold and clipped.",
+    "secrets": [
+      "She fakes Styx-water idiocy to survive. Vargo keeps her as a jester; guards won't let her reach the surface.",
+      "Her family amulet of the Styx is why she has not pixelated.",
+      "She knows Vargo's head-grafting plan and the oinoloth's powers.",
+      "Her magic scimitar and hand crossbow are hidden under the rags of her bunk. A poisoned dagger is in her boot."
+    ],
+    "type": "leader",
+    "combat_class": "fighter",
+    "level": 10
+  },
+  "name": "Simak",
+  "kind": "npc",
+  "race": "Drow",
+  "class": "House Captain",
+  "location": "cube_barracks",
+  "description": "A drow woman in a white spider-silk cape and two glittering rings, giggling to herself and drooling a little.",
+  "abilities": {
+    "str": 15,
+    "dex": 18,
+    "con": 14,
+    "int": 14,
+    "wis": 13,
+    "cha": 12
+  },
+  "ac": 15,
+  "max_hp": 84,
+  "short": "SIM",
+  "id": "simak",
+  "proficiency": 4,
+  "class_stats": "fighter",
+  "hp": 84,
+  "home": "cube_barracks"
+}

@@ -1,0 +1,93 @@
+{
+  "level": 1,
+  "speed": 30,
+  "inventory": [
+    {
+      "id": "club",
+      "qty": 1
+    },
+    {
+      "id": "torch",
+      "qty": 3
+    },
+    {
+      "id": "gold",
+      "qty": 2
+    }
+  ],
+  "attacks": [
+    {
+      "name": "Club",
+      "to_hit": 2,
+      "damage": "1d4+0",
+      "range": 5,
+      "long": 5
+    }
+  ],
+  "equipped": {
+    "main_hand": null,
+    "off_hand": null,
+    "armor": null,
+    "belt": []
+  },
+  "attitude": 15,
+  "talkable": true,
+  "aggressive": false,
+  "alive": true,
+  "greeting": "Eh? Living folk! Mind where you step - they're not all sleeping proper anymore.",
+  "hostile_line": "Get back! I've got a shovel!",
+  "fixed": {
+    "temperament": "fearful, superstitious, rambling",
+    "values": {
+      "volatility": 4,
+      "power": 1,
+      "courage": 2,
+      "greed": 3,
+      "honesty": 7,
+      "loyalty": 6,
+      "trust": 7
+    },
+    "ideal": "Let the dead sleep.",
+    "bond": "His graves; he knows every name.",
+    "flaw": "Jumps at shadows, exaggerates.",
+    "speech": "Mumbling, rural dialect, drifts into stories about the dead.",
+    "secrets": [],
+    "type": "commoner",
+    "combat_class": "fighter",
+    "level": 1
+  },
+  "name": "Oswin Mudd",
+  "kind": "npc",
+  "race": "Human",
+  "class": "Gravekeeper",
+  "location": "harrowgate_cemetery",
+  "description": "A stooped old man leaning on a shovel, with dirt under every nail and a sprig of garlic pinned to his hat.",
+  "abilities": {
+    "str": 10,
+    "dex": 9,
+    "con": 10,
+    "int": 9,
+    "wis": 12,
+    "cha": 8
+  },
+  "ac": 9,
+  "max_hp": 10,
+  "schedule": [
+    {
+      "at": "18:00",
+      "to": "rusty_lantern",
+      "why": "After the day's digging I go to the Rusty Lantern for a drink with Brannoc."
+    },
+    {
+      "at": "21:00",
+      "to": "harrowgate_cemetery",
+      "why": "I go back to the cemetery to keep the night watch over the graves."
+    }
+  ],
+  "short": "OM",
+  "id": "oswin",
+  "proficiency": 2,
+  "class_stats": "fighter",
+  "hp": 10,
+  "home": "harrowgate_cemetery"
+}

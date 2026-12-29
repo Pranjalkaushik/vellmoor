@@ -1,0 +1,69 @@
+{
+  "level": 1,
+  "speed": 30,
+  "inventory": [
+    {
+      "id": "gold",
+      "qty": 1
+    }
+  ],
+  "attacks": [
+    {
+      "name": "Fists",
+      "to_hit": 2,
+      "damage": "1d2",
+      "range": 5
+    }
+  ],
+  "equipped": {
+    "main_hand": null,
+    "off_hand": null,
+    "armor": null,
+    "belt": []
+  },
+  "attitude": 10,
+  "talkable": true,
+  "aggressive": false,
+  "alive": true,
+  "greeting": "Sit, sit. My legs are old but my memory isn't. What would you like to know about Reedwater?",
+  "hostile_line": "I may be old, but I'm not helpless!",
+  "fixed": {
+    "temperament": "patient, wise, long-winded",
+    "values": {
+      "volatility": 1,
+      "power": 3,
+      "courage": 5,
+      "greed": 1,
+      "honesty": 9,
+      "loyalty": 7,
+      "trust": 6
+    },
+    "ideal": "The old bargains keep us alive.",
+    "bond": "The village he has mended nets for since boyhood.",
+    "flaw": "Every answer starts with 'In my grandfather's day...'.",
+    "speech": "Slow, kindly, full of proverbs.",
+    "secrets": [],
+    "type": "commoner"
+  },
+  "name": "Grandfather Pike",
+  "kind": "npc",
+  "generic": true,
+  "race": "Human",
+  "class": "Old Net-Mender",
+  "location": "reedwater",
+  "description": "A white-bearded old man in a brown hood, gnarled hands folded on a walking stick, eyes still bright.",
+  "abilities": {
+    "str": 7,
+    "dex": 8,
+    "con": 9,
+    "int": 13,
+    "wis": 15,
+    "cha": 11
+  },
+  "ac": 10,
+  "max_hp": 4,
+  "short": "GP",
+  "id": "grandfather_pike",
+  "hp": 4,
+  "home": "reedwater"
+}

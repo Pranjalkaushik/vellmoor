@@ -1,0 +1,64 @@
+{
+  "level": 1,
+  "speed": 30,
+  "inventory": [],
+  "attacks": [
+    {
+      "name": "Halberd",
+      "to_hit": 6,
+      "damage": "1d10+4",
+      "range": 10
+    }
+  ],
+  "equipped": {
+    "main_hand": null,
+    "off_hand": null,
+    "armor": null,
+    "belt": []
+  },
+  "attitude": 0,
+  "talkable": false,
+  "aggressive": false,
+  "alive": true,
+  "greeting": "(silence)",
+  "hostile_line": "(it levels its halberd)",
+  "fixed": {
+    "temperament": "mindlessly loyal",
+    "values": {
+      "volatility": 1,
+      "power": 2,
+      "courage": 10,
+      "greed": 0,
+      "honesty": 5,
+      "loyalty": 10,
+      "trust": 0
+    },
+    "speech": "Never speaks.",
+    "secrets": [
+      "Pixelated: lawful neutral, telepathic only with other pixelated creatures, serves Vargo and the Archquadrone.",
+      "Defends the skull lord to the death."
+    ],
+    "type": "monster"
+  },
+  "name": "Merregon Bodyguard",
+  "kind": "monster",
+  "race": "Devil",
+  "class": "Pixelated Merregon",
+  "location": "vargo_chamber",
+  "description": "A blocky, faceless devil-soldier with a halberd, never more than a step from Vargo.",
+  "abilities": {
+    "str": 18,
+    "dex": 14,
+    "con": 17,
+    "int": 6,
+    "wis": 12,
+    "cha": 8
+  },
+  "ac": 16,
+  "max_hp": 45,
+  "multiattack": 2,
+  "short": "MB",
+  "id": "vargo_merregon",
+  "hp": 45,
+  "home": "vargo_chamber"
+}

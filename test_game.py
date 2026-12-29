@@ -680,6 +680,43 @@ def test_quests():
     assert "[ ] Give Tithe Coffer to Sister Maren" in texts(g.quest_window()["lines"])
 
 
+def test_sealed_doors_braziers_and_traps():
+    g, _ = new_game("kelemvor")
+    for cid in ("crypt_zombies", "chapel_skeletons", "flameskull", "raging_zombie", "wolf_spiders"):
+        g.chars[cid]["aggressive"] = False  # walk through without fights
+    engine.d20 = lambda adv=0: (20, "d20[20]")
+    g.handle("/go stairs")
+    g.handle("/go north")
+    out = texts(g.handle("/go north"))  # the north door stays shut until the chapel key turns
+    assert g.loc_id() == "crypt_intersection" and "no handle" in out and "(sealed)" in texts(g.handle("/look")), out
+    g.handle("/go west")
+    g.handle("/go chapel")
+    assert "will not come out" in texts(g.handle("/take {BSK}"))  # a fixed object: used where it is
+    hp = g.chars["chapel_skeletons"]["hp"]
+    g.handle("/use {RSS}")  # brazier: holy fire burns the undead here
+    assert g.chars["chapel_skeletons"]["hp"] < hp and g.chars["chapel_skeletons"]["race"] == "Undead"
+    assert "already burns" in texts(g.handle("/use {RSS}"))
+    g.player["hp"] = g.player["max_hp"]
+    out = texts(g.handle("/use {BSK}"))  # turning the key: spike trap on the stairs, then the door opens
+    assert "stone door grinds open" in out and not g.locs["crypt_intersection"]["exits"]["north"].get("locked"), out
+    g.handle("/go south")
+    g.handle("/go east")
+    g.handle("/go north")
+    assert g.loc_id() == "warded_hall"
+    engine.d20 = lambda adv=0: (1, "d20[1]")  # failed save on the pit ledge: never drops you below 1 HP out of combat
+    g.player["hp"] = 2
+    g.handle("/go down")
+    g.handle("/go chamber")
+    assert g.loc_id() == "warded_chamber" and g.player["hp"] == 1
+    g.handle("/go door")
+    assert g.loc_id() == "warded_chamber"  # the wards hold
+    assert "skitters" in texts(g.handle("/use {RSS}"))  # DEX check failed: try again
+    engine.d20 = lambda adv=0: (20, "d20[20]")
+    assert "wards go dark" in texts(g.handle("/use {RSS}"))
+    g.handle("/go door")
+    assert g.loc_id() == "final_crypt"
+
+
 def test_locks():
     g, _ = new_game("hollow")
     g.add_item(g.player, "tithe_coffer")

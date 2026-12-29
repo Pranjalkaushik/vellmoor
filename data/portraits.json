@@ -7,98 +7,108 @@
       "labels": [
         [
           "Greymist",
-          0.35,
-          0.12
+          0.33,
+          0.14
         ],
         [
           "Harrowgate",
-          0.09,
+          0.12,
           0.4
         ],
         [
           "Temple of Dawn",
-          0.23,
-          0.39
+          0.295,
+          0.41
         ],
         [
           "Rusty Lantern",
-          0.29,
-          0.56
+          0.31,
+          0.55
         ],
         [
           "Harrowgate Square",
-          0.19,
+          0.235,
           0.51
         ],
         [
           "Harrow Keep",
           0.14,
-          0.23
+          0.16
         ],
         [
           "Tithe Crypt",
-          0.24,
-          0.87
+          0.1,
+          0.88
         ],
         [
           "Harrowgate Cemetery",
-          0.26,
-          0.76
+          0.13,
+          0.79
         ],
         [
           "Hollow House",
-          0.57,
-          0.15
+          0.54,
+          0.1
         ],
         [
           "Cellar Shrine",
-          0.59,
-          0.24
+          0.54,
+          0.22
         ],
         [
           "Greymist Road",
           0.38,
-          0.33
+          0.3
         ],
         [
           "Saltmere Docks",
-          0.66,
-          0.4
+          0.72,
+          0.33
         ],
         [
           "Reedwater",
-          0.51,
-          0.55
+          0.58,
+          0.46
         ],
         [
           "Frogmire",
-          0.44,
-          0.7
+          0.43,
+          0.68
         ],
         [
           "Sunken Shrine",
-          0.62,
-          0.84
+          0.6,
+          0.62
         ],
         [
           "Shadar-kai Caravel",
           0.91,
-          0.62
+          0.65
         ],
         [
           "Changing Island",
-          0.84,
+          0.83,
           0.5
         ],
         [
           "Styx Sea",
-          0.76,
-          0.27
+          0.8,
+          0.85
         ],
         [
           "Derelict Drow Galley",
-          0.79,
-          0.37
+          0.76,
+          0.63
+        ],
+        [
+          "Ebon Downs",
+          0.35,
+          0.86
+        ],
+        [
+          "Temple of Kelemvor",
+          0.68,
+          0.81
         ]
       ]
     },
@@ -152,6 +162,72 @@
           0.73
         ]
       ]
+    },
+    {
+      "name": "The Crypts of Kelemvor",
+      "image": "map/crypts_of_kelemvor.png",
+      "labels": [
+        [
+          "Crypt Entry Chamber",
+          0.5,
+          0.17
+        ],
+        [
+          "Central Intersection",
+          0.5,
+          0.44
+        ],
+        [
+          "Main Crypt",
+          0.73,
+          0.47
+        ],
+        [
+          "Wight Tomb",
+          0.88,
+          0.18
+        ],
+        [
+          "Double Doors",
+          0.365,
+          0.4
+        ],
+        [
+          "Spiders' Nest",
+          0.22,
+          0.21
+        ],
+        [
+          "Side Crypt",
+          0.13,
+          0.48
+        ],
+        [
+          "Crypt Chapel",
+          0.25,
+          0.69
+        ],
+        [
+          "Dark Stairs and Warded Hall",
+          0.44,
+          0.66
+        ],
+        [
+          "Faintly Lit Stairs",
+          0.6,
+          0.63
+        ],
+        [
+          "Warded Chamber",
+          0.69,
+          0.8
+        ],
+        [
+          "Final Crypt",
+          0.87,
+          0.73
+        ]
+      ]
     }
   ],
   "dm": "Gemini_Generated_Image_5d9572a8c6b72ca8.png",
@@ -170,7 +246,7 @@
     "ghoul_mortgrim": "character-images/monsters/Gemini_Generated_Image_d99f455b66d5af8d(4).png",
     "skeleton_guard": "character-images/monsters/Gemini_Generated_Image_f1ff5fc36323b9f9(7).png",
     "giant_frog": "character-images/monsters/Gemini_Generated_Image_d99f455b66d5af8d(3).png",
-    "mire_warrior": "character-images/monsters/Gemini_Generated_Image_d99f455b66d5af8d.png",
+    "mire_warrior": "character-images/monsters/vale_mire_warrior.png",
     "wick": "character-images/NPC/Gemini_Generated_Image_56d7704ed9574e23(8).png",
     "guardsman_brisk": "character-images/NPC/Gemini_Generated_Image_56d7704ed9574e23(9).png",
     "tobble": "character-images/NPC/Gemini_Generated_Image_56d7704ed9574e23(1).png",

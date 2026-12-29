@@ -1,0 +1,65 @@
+{
+  "level": 1,
+  "speed": 30,
+  "inventory": [],
+  "attacks": [
+    {
+      "name": "Chilling Touch",
+      "to_hit": 3,
+      "damage": "1d4",
+      "range": 5
+    }
+  ],
+  "equipped": {
+    "main_hand": null,
+    "off_hand": null,
+    "armor": null,
+    "belt": []
+  },
+  "attitude": 5,
+  "talkable": true,
+  "aggressive": false,
+  "alive": true,
+  "greeting": "...oh. A living guest. Forgive me, the house has not been aired in so long...",
+  "hostile_line": "Please... leave me be...",
+  "fixed": {
+    "temperament": "sorrowful, timid, faithful",
+    "values": {
+      "volatility": 2,
+      "power": 1,
+      "courage": 2,
+      "greed": 1,
+      "honesty": 8,
+      "loyalty": 9,
+      "trust": 3
+    },
+    "ideal": "Keep the house as the mistress wished.",
+    "bond": "The house; she cannot leave it.",
+    "flaw": "Still fears her dead mistress more than anything.",
+    "speech": "Whispers, breaks off mid-sentence, says 'm'lady' and 'm'lord'.",
+    "secrets": [],
+    "type": "spirit"
+  },
+  "name": "The Grey Maid",
+  "kind": "npc",
+  "generic": true,
+  "race": "Human (ghost)",
+  "class": "Servant Spirit",
+  "location": "hollow_house",
+  "description": "The translucent ghost of a young housemaid in a grey shift, hair floating as if underwater, eyes hollow and sad.",
+  "abilities": {
+    "str": 3,
+    "dex": 12,
+    "con": 10,
+    "int": 10,
+    "wis": 12,
+    "cha": 10
+  },
+  "ac": 11,
+  "max_hp": 8,
+  "bound": "The Grey Maid is bound to Hollow House and cannot leave.",
+  "short": "GM",
+  "id": "grey_maid",
+  "hp": 8,
+  "home": "hollow_house"
+}

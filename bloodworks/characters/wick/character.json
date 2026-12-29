@@ -1,0 +1,64 @@
+{
+  "level": 1,
+  "speed": 30,
+  "inventory": [],
+  "attacks": [
+    {
+      "name": "Fists",
+      "to_hit": 2,
+      "damage": "1d2",
+      "range": 5
+    }
+  ],
+  "equipped": {
+    "main_hand": null,
+    "off_hand": null,
+    "armor": null,
+    "belt": []
+  },
+  "attitude": 10,
+  "talkable": true,
+  "aggressive": false,
+  "alive": true,
+  "greeting": "Oi, mister! You new? I know every alley in Harrowgate - ask me anything.",
+  "hostile_line": "I'll tell the Captain on you!",
+  "fixed": {
+    "temperament": "cheeky, curious, chatty",
+    "values": {
+      "volatility": 5,
+      "power": 1,
+      "courage": 6,
+      "greed": 6,
+      "honesty": 6,
+      "loyalty": 4,
+      "trust": 6
+    },
+    "ideal": "Know everything first.",
+    "bond": "His mam sells pies off the fountain step.",
+    "flaw": "Will say anything for a copper.",
+    "speech": "Fast, cheeky, drops his h's, calls everyone 'mister' or 'missus'.",
+    "secrets": [],
+    "type": "child"
+  },
+  "name": "Wick",
+  "kind": "npc",
+  "generic": true,
+  "race": "Human",
+  "class": "Street Urchin",
+  "location": "harrowgate_square",
+  "description": "A grubby boy of nine in a patched vest, quick-eyed, with a wooden pendant on a string.",
+  "abilities": {
+    "str": 6,
+    "dex": 14,
+    "con": 10,
+    "int": 10,
+    "wis": 12,
+    "cha": 12
+  },
+  "ac": 10,
+  "max_hp": 4,
+  "short": "WIC",
+  "id": "wick",
+  "hp": 4,
+  "home": "harrowgate_square"
+}

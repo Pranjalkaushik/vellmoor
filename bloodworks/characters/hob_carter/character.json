@@ -1,0 +1,69 @@
+{
+  "level": 1,
+  "speed": 30,
+  "inventory": [
+    {
+      "id": "gold",
+      "qty": 6
+    }
+  ],
+  "attacks": [
+    {
+      "name": "Fists",
+      "to_hit": 2,
+      "damage": "1d2",
+      "range": 5
+    }
+  ],
+  "equipped": {
+    "main_hand": null,
+    "off_hand": null,
+    "armor": null,
+    "belt": []
+  },
+  "attitude": 10,
+  "talkable": true,
+  "aggressive": false,
+  "alive": true,
+  "greeting": "Evening, friend. Just in off the road - if you're headed out, ask me which way's still passable.",
+  "hostile_line": "Here now, I want no trouble!",
+  "fixed": {
+    "temperament": "friendly, practical, plain-spoken",
+    "values": {
+      "volatility": 2,
+      "power": 2,
+      "courage": 5,
+      "greed": 4,
+      "honesty": 8,
+      "loyalty": 5,
+      "trust": 7
+    },
+    "ideal": "An honest load for an honest coin.",
+    "bond": "His mule, Parsnip.",
+    "flaw": "Superstitious about the mist.",
+    "speech": "Slow and warm, full of road talk.",
+    "secrets": [],
+    "type": "commoner"
+  },
+  "name": "Hob the Carter",
+  "kind": "npc",
+  "generic": true,
+  "race": "Human",
+  "class": "Carter",
+  "location": "rusty_lantern",
+  "description": "A weathered carter with a wool scarf, a leather vest and the patient face of a man who talks to mules.",
+  "abilities": {
+    "str": 14,
+    "dex": 10,
+    "con": 13,
+    "int": 9,
+    "wis": 11,
+    "cha": 10
+  },
+  "ac": 10,
+  "max_hp": 4,
+  "short": "HOC",
+  "id": "hob_carter",
+  "hp": 4,
+  "home": "rusty_lantern"
+}

@@ -1,0 +1,65 @@
+{
+  "level": 1,
+  "speed": 30,
+  "inventory": [],
+  "attacks": [
+    {
+      "name": "Claw",
+      "to_hit": 8,
+      "damage": "3d6+4",
+      "range": 5
+    }
+  ],
+  "equipped": {
+    "main_hand": null,
+    "off_hand": null,
+    "armor": null,
+    "belt": []
+  },
+  "attitude": -10,
+  "talkable": true,
+  "aggressive": false,
+  "alive": true,
+  "greeting": "(a whisper in your head) How refreshing. Unpixelated guests. Let us speak quietly...",
+  "hostile_line": "Rot, then.",
+  "fixed": {
+    "temperament": "selfish, patient, utterly evil",
+    "values": {
+      "volatility": 3,
+      "power": 7,
+      "courage": 3,
+      "greed": 10,
+      "honesty": 1,
+      "loyalty": 0,
+      "trust": 1
+    },
+    "speech": "Telepathic, silken, clinical; speaks of diseases like fine wines.",
+    "secrets": [
+      "Leader of the yugoloth strike force. Surrendered to Vargo to save itself. Its airtight suit protects it from the curse.",
+      "It can heal the curse with its touch, but doing so starts a fight with its guards. If helped, it flees at once, ideally killing a rescuer for the censer of blood it lost on the beautiful island."
+    ],
+    "type": "monster"
+  },
+  "name": "Malika Tahoun",
+  "kind": "monster",
+  "race": "Yugoloth",
+  "class": "Oinoloth",
+  "location": "cube_barracks",
+  "description": "A figure completely covered in leather robes, apron, gloves and a bird-beaked plague mask with smoked-glass goggles, flanked by two blocky halberdiers.",
+  "abilities": {
+    "str": 19,
+    "dex": 17,
+    "con": 18,
+    "int": 17,
+    "wis": 17,
+    "cha": 18
+  },
+  "ac": 17,
+  "max_hp": 126,
+  "bound": "Two pixelated merregons never let it leave.",
+  "multiattack": 2,
+  "short": "MT",
+  "id": "malika_tahoun",
+  "hp": 126,
+  "home": "cube_barracks"
+}

@@ -1,0 +1,62 @@
+{
+  "level": 1,
+  "speed": 30,
+  "inventory": [],
+  "attacks": [
+    {
+      "name": "Dagger",
+      "to_hit": 2,
+      "damage": "1d4",
+      "range": 5
+    }
+  ],
+  "equipped": {
+    "main_hand": null,
+    "off_hand": null,
+    "armor": null,
+    "belt": []
+  },
+  "attitude": 0,
+  "talkable": true,
+  "aggressive": false,
+  "alive": true,
+  "greeting": "Bad square. Bad square! Six face bad. ...Boss?",
+  "hostile_line": "Enemy. Enemy!",
+  "fixed": {
+    "temperament": "panicked, childlike, desperately loyal",
+    "values": {
+      "volatility": 7,
+      "power": 1,
+      "courage": 2,
+      "greed": 0,
+      "honesty": 10,
+      "loyalty": 10,
+      "trust": 7
+    },
+    "speech": "Knows ONLY these words, in Common and Modron: bad good soft hard up down one two three four five six go stay get drop give put boss break work near far circle life death point part whole lamp line face triangle square pentagon hexagon friend enemy fix ear resources department big small wet dry eye mouth, plus any name its boss gives it. Cannot count above six ('six six' for more).",
+    "secrets": [
+      "The last survivor of the modron strike force sent to destroy the cube. It knows about the Archquadrone, the yugoloths, the battle and the Styx water, but nothing of Vargo, Avnas or the drow. It calls the cube 'Six Face Bad', 'Bad Square', and its master 'Bad Boss'."
+    ],
+    "type": "child"
+  },
+  "name": "Nameless",
+  "kind": "npc",
+  "race": "Modron",
+  "class": "Monodrone",
+  "location": "saltmere_docks",
+  "description": "A spherical, clockwork thing with one huge eye and spindly wings and limbs, dented and twitching.",
+  "abilities": {
+    "str": 10,
+    "dex": 13,
+    "con": 12,
+    "int": 4,
+    "wis": 10,
+    "cha": 5
+  },
+  "ac": 15,
+  "max_hp": 5,
+  "short": "NAM",
+  "id": "nameless_monodrone",
+  "hp": 5,
+  "home": "saltmere_docks"
+}

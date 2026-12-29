@@ -1,0 +1,68 @@
+{
+  "level": 1,
+  "speed": 30,
+  "inventory": [
+    {
+      "id": "shortsword",
+      "qty": 1
+    },
+    {
+      "id": "gold",
+      "qty": 3
+    }
+  ],
+  "attacks": [
+    {
+      "name": "Rusted Shortsword",
+      "to_hit": 4,
+      "damage": "1d6+2",
+      "range": 5
+    }
+  ],
+  "equipped": {
+    "main_hand": null,
+    "off_hand": null,
+    "armor": null,
+    "belt": []
+  },
+  "attitude": -100,
+  "talkable": false,
+  "aggressive": true,
+  "alive": true,
+  "greeting": "*clatters*",
+  "hostile_line": "*clatters*",
+  "fixed": {
+    "temperament": "mindless, territorial",
+    "values": {
+      "volatility": 10,
+      "power": 3,
+      "courage": 10,
+      "greed": 0,
+      "honesty": 0,
+      "loyalty": 10,
+      "trust": 0
+    },
+    "type": "monster"
+  },
+  "name": "Restless Skeleton",
+  "kind": "monster",
+  "race": "Undead",
+  "class": "Skeleton",
+  "location": "tithe_crypt",
+  "description": "Yellowed bones held together by grave-cold will, clutching a rusted sword.",
+  "abilities": {
+    "str": 10,
+    "dex": 14,
+    "con": 15,
+    "int": 6,
+    "wis": 8,
+    "cha": 5
+  },
+  "ac": 13,
+  "max_hp": 13,
+  "start_distance": 20,
+  "short": "RS",
+  "id": "skeleton_guard",
+  "hp": 13,
+  "home": "tithe_crypt"
+}

@@ -1,0 +1,64 @@
+{
+  "level": 1,
+  "speed": 30,
+  "inventory": [],
+  "attacks": [
+    {
+      "name": "Fists",
+      "to_hit": 2,
+      "damage": "1d2",
+      "range": 5
+    }
+  ],
+  "equipped": {
+    "main_hand": null,
+    "off_hand": null,
+    "armor": null,
+    "belt": []
+  },
+  "attitude": 0,
+  "talkable": true,
+  "aggressive": false,
+  "alive": true,
+  "greeting": "Kneel, traveller - or don't, We are merciful today. You stand in the hall of the Kings of the Vale.",
+  "hostile_line": "Treason! Guards - seize them!",
+  "fixed": {
+    "temperament": "proud, weary, stubborn",
+    "values": {
+      "volatility": 6,
+      "power": 4,
+      "courage": 7,
+      "greed": 3,
+      "honesty": 6,
+      "loyalty": 5,
+      "trust": 4
+    },
+    "ideal": "The Vale must have a rightful king.",
+    "bond": "His grandfather's crown.",
+    "flaw": "Clings to old glory; furious when reminded how little he rules.",
+    "speech": "Royal 'we', booming declarations, sudden tired honesty.",
+    "secrets": [],
+    "type": "leader"
+  },
+  "name": "Aldric, King of the Vale",
+  "kind": "npc",
+  "generic": true,
+  "race": "Human",
+  "class": "King of the Vale",
+  "location": "harrow_keep",
+  "description": "A grey-bearded king in gilded armour and a fur-trimmed red cloak, a jewelled crown on his brow - all of it old and chipped.",
+  "abilities": {
+    "str": 12,
+    "dex": 9,
+    "con": 12,
+    "int": 11,
+    "wis": 13,
+    "cha": 13
+  },
+  "ac": 10,
+  "max_hp": 4,
+  "short": "AKV",
+  "id": "aldric_pretender",
+  "hp": 4,
+  "home": "harrow_keep"
+}

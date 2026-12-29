@@ -1,0 +1,65 @@
+{
+  "level": 1,
+  "speed": 30,
+  "inventory": [],
+  "attacks": [
+    {
+      "name": "Claw",
+      "to_hit": 12,
+      "damage": "3d8+7",
+      "range": 5
+    }
+  ],
+  "equipped": {
+    "main_hand": null,
+    "off_hand": null,
+    "armor": null,
+    "belt": []
+  },
+  "attitude": -60,
+  "talkable": false,
+  "aggressive": true,
+  "alive": true,
+  "greeting": "(the metal ring pulses in time with the heart)",
+  "hostile_line": "(a stunning, grinding roar)",
+  "fixed": {
+    "temperament": "single-minded guardian",
+    "values": {
+      "volatility": 0,
+      "power": 5,
+      "courage": 10,
+      "greed": 0,
+      "honesty": 5,
+      "loyalty": 10,
+      "trust": 0
+    },
+    "speech": "None.",
+    "secrets": [
+      "Pixelated: lawful neutral, telepathic only with other pixelated creatures, serves Vargo and the Archquadrone.",
+      "Attacks anyone who threatens the Heart Engine, the throne or the controls, even Vargo. Never leaves the control room."
+    ],
+    "type": "monster"
+  },
+  "name": "Steel Predator",
+  "kind": "monster",
+  "race": "Construct",
+  "class": "Pixelated Steel Predator",
+  "location": "cube_control_room",
+  "description": "What looked like a ring of gray-black metal round the Heart Engine uncurls into a panther-shaped war machine of blocks and blades.",
+  "abilities": {
+    "str": 24,
+    "dex": 17,
+    "con": 21,
+    "int": 10,
+    "wis": 14,
+    "cha": 6
+  },
+  "ac": 20,
+  "max_hp": 207,
+  "multiattack": 3,
+  "bound": "Never leaves the Heart Engine.",
+  "short": "SP",
+  "id": "steel_predator",
+  "hp": 207,
+  "home": "cube_control_room"
+}
