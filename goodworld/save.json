@@ -81,130 +81,10 @@
       "hollow_armor": "character-images/Gemini_Generated_Image_5e72f4edb20ce681(6).png"
     }
   },
-  "clock": 1888,
+  "clock": 1895,
   "completed": false,
   "dead": false,
   "log": [
-    [
-      "Brannoc Teel: *Wipes down the bar counter at The Rusty Lantern [RL] and lowers his voice.* Why, Aldric, King of the Vale (AKV) sits the throne, friend, though in these damp parts we mostly mind our own cups and pay our tithes on time.",
-      "npc:24"
-    ],
-    [
-      "(Brannoc Teel seems warmer toward you: friendly)",
-      "npc:25"
-    ],
-    [
-      "You: \"tell me somthing about (AKV) ?\"",
-      "you"
-    ],
-    [
-      "Brannoc Teel: *Leans across the bar at The Rusty Lantern [RL] with a low whistle.* Can't say I know much of Aldric, King of the Vale (AKV), friend. Kings sit high in their keeps while honest folk sweat for every copper piece.",
-      "npc:25"
-    ],
-    [
-      "(Brannoc Teel seems warmer toward you: friendly)",
-      "npc:26"
-    ],
-    [
-      "You: \"is he a good man?\"",
-      "you"
-    ],
-    [
-      "Brannoc Teel: *Gives a low, dry chuckle and straightens a mug on the bar at The Rusty Lantern [RL].* Can't say I've ever shared a flagon with Aldric, King of the Vale (AKV), friend. Power and goodness don't often sleep in the same bed, if you catch my drift.",
-      "npc:26"
-    ],
-    [
-      "You: \"you must know some secreats about the king dont you?\"",
-      "you"
-    ],
-    [
-      "Brannoc Teel: *Leans in close across the counter at The Rusty Lantern [RL] and lowers his voice.* Well, friend, I did notice Pell Quickfinger (PQ) paying for drinks with old tithe silver two nights ago, and that's about the closest thing to high-level coin moving through here.",
-      "npc:26"
-    ],
-    [
-      "You: \"are you sure you are no royality yourself?\"",
-      "you"
-    ],
-    [
-      "Brannoc Teel: *Gives a booming laugh and shakes his head, wiping the counter at The Rusty Lantern [RL].* Me, royalty, friend? Only king I ever served was mud on my boots and hardtack in my pack.",
-      "npc:26"
-    ],
-    [
-      "(Brannoc Teel seems warmer toward you: friendly)",
-      "npc:27"
-    ],
-    [
-      "You: \"who was your father?\"",
-      "you"
-    ],
-    [
-      "Brannoc Teel: *Gives a dry smile and taps the bar at The Rusty Lantern [RL].* Just a plain ploughman who worked himself to the bone, friend, nothing grand about my bloodline.",
-      "npc:27"
-    ],
-    [
-      "You: \"no no ... whats was his name?\"",
-      "you"
-    ],
-    [
-      "Brannoc Teel: *Scratches his grey beard thoughtfully behind the counter at The Rusty Lantern [RL].* My old man's name was Garreth, friend, just a simple man of the soil who knew how to keep a furrow straight.",
-      "npc:27"
-    ],
-    [
-      "You: \"thats a very strong name for a strong man!\"",
-      "you"
-    ],
-    [
-      "Brannoc Teel: *Gives a quiet, approving nod from behind the bar at The Rusty Lantern [RL].* Garreth was as stubborn as an ox, friend, and that's no bad thing in this damp vale.",
-      "npc:27"
-    ],
-    [
-      "(Brannoc Teel seems warmer toward you: friendly)",
-      "npc:28"
-    ],
-    [
-      "You: \"what did he do fo living?\"",
-      "you"
-    ],
-    [
-      "Brannoc Teel: *Wipes down the wooden bar at The Rusty Lantern [RL] with his old rag.* He broke the rocky earth day in and day out, friend, just trying to put bread on the table.",
-      "npc:28"
-    ],
-    [
-      "(Brannoc Teel seems warmer toward you: friendly)",
-      "npc:29"
-    ],
-    [
-      "You: \"where is he now?\"",
-      "you"
-    ],
-    [
-      "Brannoc Teel: *Leans against the wooden counter at The Rusty Lantern [RL] and looks down into his empty ale mug.* Garreth is long gone to his rest, friend, buried in the churchyard up on the hill.",
-      "npc:29"
-    ],
-    [
-      "You: \"so sad...do you miss him?\"",
-      "you"
-    ],
-    [
-      "Brannoc Teel: *Sighs deeply and rests a heavy hand on the wooden bar at The Rusty Lantern [RL].* Every day, friend, every single day.",
-      "npc:29"
-    ],
-    [
-      "(Brannoc Teel seems warmer toward you: friendly)",
-      "npc:30"
-    ],
-    [
-      "You: \"how can i help you?\"",
-      "you"
-    ],
-    [
-      "Brannoc Teel: *Nods slowly from behind the counter at The Rusty Lantern [RL].* Well, friend, if you've a mind to make yourself useful, maybe you can tell me why Pell (PQ) is flashing old tithe silver about like it's common copper.",
-      "npc:30"
-    ],
-    [
-      "(Brannoc Teel seems warmer toward you: friendly)",
-      "npc:31"
-    ],
     [
       "You: \"that i will soon tell you...he seems very closed offf and wont tell me nothing\"",
       "you"
@@ -1284,22 +1164,132 @@
     [
       "Brannoc Teel: I told you straight, friend. A good heart doesn't pay for a Potion of Healing {PH}, and five gold isn't fifty on the Greymist Road [GR].",
       "npc:40"
+    ],
+    [
+      "== The Greymist Road ==  (Day 2 07:28)",
+      "good"
+    ],
+    [
+      "A rutted road climbing between dead birches. Mist pools in the hollows and swallows sound. A crooked hut with a smoking chimney sits by a fork; one way climbs to a dark manor on the ridge, another drops toward the marsh.",
+      "place"
+    ],
+    [
+      "  Old Hesk (Hedge Seer) - friendly",
+      "tag:25"
+    ],
+    [
+      "  Brannoc Teel (Innkeeper (retired soldier)) - friendly",
+      "tag:40"
+    ],
+    [
+      "Exits: harrowgate [HS] (4 mi), manor [HH] (1 mi), reedwater [REE] (3 mi)",
+      "sys"
+    ],
+    [
+      "Old Hesk: Mist on your boots and questions in your mouth, duckling. Come, sit. Hesk listens.",
+      "npc:25"
+    ],
+    [
+      "(Type to speak. /bye to stop.)",
+      "dim"
+    ],
+    [
+      "You: \"can you come with me to [HH]\"",
+      "you"
+    ],
+    [
+      "(Old Hesk (mystic) won't be persuaded: needs relationship +46, you have +25.)",
+      "dim"
+    ],
+    [
+      "Old Hesk: Old Hesk (OH) stirs her brew and shakes her head at you, duckling. *My old bones belong to the chimney corner, not up the hill.*",
+      "npc:25"
+    ],
+    [
+      "You: \"please\"",
+      "you"
+    ],
+    [
+      "(Old Hesk (mystic) won't be persuaded: needs relationship +46, you have +25.)",
+      "dim"
+    ],
+    [
+      "Old Hesk: My legs are too short for such a climb, duckling. *Old Hesk (OH)* stays right by her warm kettle on The Greymist Road [GR].",
+      "npc:25"
+    ],
+    [
+      "You: \"what are you?\"",
+      "you"
+    ],
+    [
+      "Old Hesk: I am just Old Hesk (OH), a hedge seer with a crooked back and a cloudy eye, watching the mists roll along The Greymist Road [GR].",
+      "npc:25"
+    ],
+    [
+      "You: \"what is a hedge seer?\"",
+      "you"
+    ],
+    [
+      "Old Hesk: A hedge seer (OH) is just one who looks over the boundary-stone and listens to what the crow tells the bramble, duckling.",
+      "npc:25"
+    ],
+    [
+      "(Old Hesk seems warmer toward you: friendly)",
+      "npc:26"
+    ],
+    [
+      "You: \"why do you call me duckling?\"",
+      "you"
+    ],
+    [
+      "Old Hesk: Because you are freshly hatched from the nest and stepping right into the hawk's shadow on The Greymist Road [GR], duckling.",
+      "npc:26"
+    ],
+    [
+      "(Old Hesk seems warmer toward you: friendly)",
+      "npc:27"
+    ],
+    [
+      "You: \"what do you think aboyr (BT) here?\"",
+      "you"
+    ],
+    [
+      "Old Hesk: Brannoc Teel (BT) has a head as thick as a fence-post and a heart buried deep in some old regret, sitting right here on The Greymist Road [GR].",
+      "npc:27"
+    ],
+    [
+      "(Old Hesk seems warmer toward you: friendly)",
+      "npc:28"
+    ],
+    [
+      "Brannoc Teel: Come in out of the wet, friend. Ale's two copper, gossip's free.",
+      "npc:40"
+    ],
+    [
+      "(Type to speak. /bye to stop.)",
+      "dim"
+    ],
+    [
+      "You: \"what regret is she talking about?\"",
+      "you"
+    ],
+    [
+      "Brannoc Teel: Can't rightly say, friend. Folks around The Greymist Road [GR] have long memories and heavy ledgers. Best keep your eyes on the track ahead.",
+      "npc:40"
+    ],
+    [
+      "Persuasion check: d20[13]+0 = 13 vs DC 13 - success",
+      "dim"
+    ],
+    [
+      "Brannoc Teel will follow you.",
+      "react"
     ]
   ],
-  "npc_clock": 1888,
+  "npc_clock": 1895,
   "talking": "brannoc",
-  "turn": 152,
+  "turn": 162,
   "prompts": [
-    "/talk (AKV)",
-    "your hirness",
-    "o king o kings i just want to come and kneel before you to be blessed",
-    "what do you sell",
-    "/talk (QC)",
-    "by kissing her hand?",
-    "what troubles your majisty?",
-    "what do they remember?",
-    "my kind?",
-    "/look",
     "/go [HS]",
     "/go [GR]",
     "/go [HH]",
@@ -1349,9 +1339,19 @@
     "/spells all",
     "can you give me {PH} for 5 gold?",
     "/spells all",
-    "/help"
+    "/help",
+    "/look",
+    "/talk (OH)",
+    "can you come with me to [HH]",
+    "please",
+    "what are you?",
+    "what is a hedge seer?",
+    "why do you call me duckling?",
+    "what do you think aboyr (BT) here?",
+    "/talk (BT)",
+    "what regret is she talking about?"
   ],
-  "convo_clock": 1888,
+  "convo_clock": 1895,
   "convos": [
     {
       "a": "grandfather_pike",
@@ -1426,7 +1426,7 @@
       "said": []
     }
   ],
-  "fx_clock": 1888,
+  "fx_clock": 1895,
   "discussed": {
     "chars": [
       "pell",

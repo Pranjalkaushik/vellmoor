@@ -635,7 +635,7 @@ class TUI:
     # ----- the screen -----
     def draw(self, waiting=""):
         self.s.erase()
-        self.imgs, self.rects = [], {}
+        self.imgs, self.rects, self.faces = [], {}, {}  # faces: portrait areas that can shake ("you", "npc")
         H, W = self.s.getmaxyx()
         if H < PHONE_H or W < PHONE_W:
             self.put(0, 0, f"Terminal too small: {W}x{H}. Please resize to at least {PHONE_W}x{PHONE_H}.", curses.A_BOLD)
@@ -695,6 +695,7 @@ class TUI:
                 self.box(y, px + lw, top_h, aw - lw, "You")
                 me = class_portrait(self.g.player.get("class_id")) or self.g.portrait("player", generate=False)["image"]
                 self.image_in(y + 1, px + lw + 1, top_h - 2, aw - lw - 2, me)
+                self.faces["you"] = (y + 1, px + lw + 1, top_h - 2, aw - lw - 2)
                 self.effects_panel(y + top_h, px, dm_h - top_h, lw, st)
                 self.time_panel(y + top_h, px + lw, dm_h - top_h, aw - lw, st)
 
@@ -708,6 +709,7 @@ class TUI:
             if fc:
                 fighting = bool(self.g.combat) and fid in self.g.combat["order"]
                 self.art_in(y + 1, 1, ch_h - (4 if fighting else 3), port_w - 2, self.g.portrait(fid, generate=False))
+                self.faces["npc"] = (y + 1, 1, ch_h - (4 if fighting else 3), port_w - 2)
                 if fighting:  # HP bar along the bottom of the portrait
                     hp = f" {max(0, fc['hp'])}/{fc['max_hp']}"
                     self.put(y + ch_h - 3, 2, "HP", self.pairs["combat"] | curses.A_BOLD)
@@ -870,6 +872,8 @@ class TUI:
             return self.toggle_voice()
         before = dice.COUNT
         scene = (self.g.loc_id(), frozenset(self.g.here()))
+        hp = lambda ids=None: (self.g.player["hp"], {c: self.g.chars[c]["hp"] for c in (ids if ids is not None else (self.g.combat or {}).get("dist", {}))})
+        hp_before = hp()
         out = self.wait(lambda: self.g.handle(cmd), "thinking...") if self.g.llm else self.g.handle(cmd)
         out = [(self.g.cite(t) if s != "map" else t, s) for t, s in out or []]
         if self.voice.on:
@@ -900,6 +904,30 @@ class TUI:
                 items.append((k, pos[k]))
                 pos[k] += 1
             self.type_out(items)
+        if not self.overlay:
+            self.combat_hits(hp_before, hp(hp_before[1]))  # same foes as before: one may have died and ended the fight
+
+    def combat_hits(self, before, after):
+        """Shake the portrait of whoever took damage: yours if you were hurt, the enemy's if any foe was (allies: none)."""
+        hurt = ["you"] * (after[0] < before[0]) + ["npc"] * any(after[1].get(c, h) < h for c, h in before[1].items())
+        for key in hurt:
+            self.draw()
+            self.shake(key)
+        return hurt
+
+    def shake(self, key):
+        """Jiggle one portrait sideways a few times, kept inside its box."""
+        r = self.faces.get(key)
+        img = r and next((i for i in self.imgs if r[0] <= i[0] < r[0] + r[2] and r[1] <= i[1] < r[1] + r[3]), None)
+        if not img:
+            return
+        ry, rx, rh, rw = r
+        top, left, path, rows, _ = img
+        for dx in (2, -2, 2, -1, 1, 0):
+            nl = left + dx
+            cut = [row[max(0, rx - nl): max(0, rx + rw - nl)] for row in rows]
+            self.paint_imgs([(top, max(nl, rx), path, cut, ())], clear=[(ry, rx, rh, rw)])
+            time.sleep(0.045)
 
     def type_out(self, items, redraw=True):
         """Reveal the given log lines [(pane, index)] character by character, like typing. Any key shows the rest at once

@@ -41,7 +41,7 @@
     "armor": null,
     "belt": []
   },
-  "attitude": 25,
+  "attitude": 28,
   "talkable": true,
   "aggressive": false,
   "alive": true,
@@ -98,5 +98,9 @@
   "class_stats": "druid",
   "hp": 13,
   "home": "greymist_road",
-  "shop_stocked": true
+  "shop_stocked": true,
+  "pos": [
+    0.58,
+    0.45
+  ]
 }

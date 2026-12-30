@@ -109,5 +109,9 @@
   "following": true,
   "locked": {
     "persuasion": 153
-  }
+  },
+  "pos": [
+    0.912,
+    0.45
+  ]
 }

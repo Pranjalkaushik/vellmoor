@@ -120,5 +120,9 @@
     "wis": 12,
     "cha": 10
   },
-  "felt_effects": []
+  "felt_effects": [],
+  "pos": [
+    0.829,
+    0.45
+  ]
 }

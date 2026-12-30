@@ -2288,9 +2288,10 @@ PERSUASION THIS TURN (decided by the game's rules - obey it): {self.persuasion_t
         elif wants and not convinced("come with you" if "follow" in tags else "go"):
             pass
         elif "follow" in tags:
+            if not c.get("following"):  # already with you: nothing new to say
+                self.say(f"{c['name']} will follow you.", "react")
             c["following"] = True
             c.pop("travel", None)
-            self.say(f"{c['name']} will follow you.", "react")
         elif "go" in tags:
             to = tags["go"].strip().lower()
             if not self.send(cid, to, f"{self.player['name']} convinced me to go to {self.locs.get(to, {}).get('name', to)}."):
