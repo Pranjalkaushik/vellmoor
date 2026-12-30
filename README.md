@@ -51,7 +51,7 @@ Optional: `sudo apt install espeak-ng` lets NPCs speak aloud with `/voice`.
 
 4. **Choose a scenario**. All of them share one world:
    - **The Unpaid Tithe**: return the stolen tithe coffer to Sister Maren.
-   - **The Hollow Inheritance**: break Lady Ysolde's heart-locket in the cellar shrine.
+   - **Death House**: lured into a haunted row house in fog-bound Barovia; appease or defy the cult in the dungeon below.
    - **The Jade Toad**: take the idol from the Mirefolk shrine and bring it to Elder Fennick.
    - **Six Faces of Death**
 

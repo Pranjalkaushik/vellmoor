@@ -1013,7 +1013,7 @@ class Game(Spellcasting, ItemEffects, References):
             self.say("On the ground: " + ", ".join(f"{self.item_name(e['id'])}" + (f" x{e['qty']}" if e["qty"] > 1 else "")
                                                    for e in loc["items"]), "sys")
         self.say("Exits: " + ", ".join(f"{k} {self.token('locs', v['to'])}" + (f" ({v['miles']} mi)" if v["miles"] >= 0.5 else "")
-                                       + (" (sealed)" if v.get("locked") else "") for k, v in loc["exits"].items()), "sys")
+                                       + (" (sealed)" if v.get("locked") else "") for k, v in self.exits().items()), "sys")
 
     # ---------- NPC-to-NPC conversations ----------
     def can_chat(self, cid, open_=False):
@@ -1124,7 +1124,9 @@ Nobody moves, fights or hands anything over."""
         i %= len(pages)
         m = pages[i]
         img = m.get("image") and HERE / m["image"]
-        art = {"image": str(img), "labels": m["labels"]} if img and img.exists() else {"labels": m["labels"]}
+        hid = self.unfound_places()
+        labels = [l for l in m["labels"] if l[0] not in hid]
+        art = {"image": str(img), "labels": labels} if img and img.exists() else {"labels": labels}
         return {"kind": "full", "title": f"Map: {m['name']}" + (f" (page {i + 1}/{len(pages)})" if len(pages) > 1 else ""),
                 "caption": "", "art": art, "page": i, "pages": len(pages), "highlight": highlight}
 
@@ -1140,8 +1142,9 @@ Nobody moves, fights or hands anything over."""
         if page is not None:
             return {"overlay": self.map_overlay(page)}
         name = lambda lid: self.locs[lid]["name"]
-        hits = ([l for l in self.locs if self.short("locs", l).lower() == q] or [l for l in self.locs if name(l).lower() in (q, "the " + q)]
-                or [l for l in self.locs if q in name(l).lower()])
+        hid = self.unfound_places()
+        hits = [l for l in ([l for l in self.locs if self.short("locs", l).lower() == q] or [l for l in self.locs if name(l).lower() in (q, "the " + q)]
+                or [l for l in self.locs if q in name(l).lower()]) if name(l).removeprefix("The ") not in hid]
         if not hits:
             return {"error": f"No place called '{query.strip()}' on the map."}
         lid = hits[0]
@@ -1167,8 +1170,22 @@ Nobody moves, fights or hands anything over."""
             return
         self.overlay = {"kind": "full", "title": loc["name"], "art": art, "caption": ""}
 
+    def unfound_places(self):
+        """Map label names of places you can't reach from here without going through a secret door nobody has found yet."""
+        seen, todo = {self.loc_id()}, [self.loc_id()]
+        while todo:
+            for e in self.locs[todo.pop()]["exits"].values():
+                if e["to"] not in seen and not (e.get("secret") and e.get("locked")):
+                    seen.add(e["to"])
+                    todo.append(e["to"])
+        return {v["name"].removeprefix("The ") for l, v in self.locs.items() if l not in seen}
+
+    def exits(self):
+        """This place's exits, minus secret doors nobody has found yet."""
+        return {k: v for k, v in self.loc()["exits"].items() if not (v.get("secret") and v.get("locked"))}
+
     def exit_key(self, arg):
-        exits = self.loc()["exits"]
+        exits = self.exits()
         key = next((k for k in exits if k == arg.lower()), None) or next((k for k in exits if k.startswith(arg.lower()) and arg), None) \
             or next((k for k, v in exits.items() if arg and self.token("locs", v["to"]).lower() == arg.lower()), None)
         if not key:
@@ -1209,6 +1226,14 @@ Nobody moves, fights or hands anything over."""
         if exits[key].get("locked"):  # a sealed door: opened only by a location "uses" entry that unlocks it
             self.say(exits[key]["locked"], "narr")
             return
+        rite = next((u for u in self.loc().get("uses", {}).values() if u.get("done") and u.get("wakes_on_leave")), None)
+        woke = [c for c in (rite or {}).get("wakes_on_leave", []) if self.chars[c]["alive"] and not self.chars[c]["aggressive"]]
+        if woke and not self.combat and not self.state.get("completed"):
+            for c in woke:
+                self.chars[c].update(aggressive=True, attitude=-100)
+            self.say(rite.get("wake_text", "Something stirs behind you."), "combat")
+            self.check_aggro()
+            return
         bl = [] if self.combat else self.blockers()
         if bl:
             self.say(f"{' and '.join(self.chars[c]['name'] for c in bl)} {'blocks' if len(bl) == 1 else 'block'} your way - "
@@ -1243,8 +1268,9 @@ Nobody moves, fights or hands anything over."""
         if miles >= 0.5:
             self.say(f"You travel {miles} miles ({round(miles * 20)} min).", "dim")
         self.cmd_look()
-        if self.loc().get("trap"):
-            self.spring_trap(self.loc()["trap"])
+        t = self.loc().get("trap")
+        if t and t.get("when") in (None, self.state.get("ending_id")):  # "when": armed only after that ending
+            self.spring_trap(t)
 
     def passive_perception(self):
         p = self.player
@@ -1303,13 +1329,21 @@ Nobody moves, fights or hands anything over."""
                     dmg, dtxt = roll(harm["damage"])
                     self.say(f"{self.chars[cid]['name']} takes {dmg} {harm.get('type', '')} damage ({dtxt}).", "good")
                     self.hurt(cid, dmg)
-        for lid, ex in spec.get("unlock", []):
-            if self.locs[lid]["exits"][ex].pop("locked", None):
-                self.add_memory("player", "locations", lid, f"I opened the way '{ex}' here.")
-        if spec.get("unlock"):
-            self.sync_world()  # connections now include the opened doors
+        for cid in spec.get("frees", []):  # restless spirits laid to rest
+            if self.chars[cid]["alive"]:
+                self.chars[cid]["alive"] = False
+                self.say(f"{self.chars[cid]['name']} is at peace at last, and fades away.", "good")
+        self.open_ways(spec.get("unlock", []))
         if spec.get("once", True):
             spec["done"] = True
+
+    def open_ways(self, pairs):
+        """Unseal exits: [[location id, exit name], ...]."""
+        for lid, ex in pairs:
+            if self.locs[lid]["exits"][ex].pop("locked", None):
+                self.add_memory("player", "locations", lid, f"I opened the way '{ex}' here.")
+        if pairs:
+            self.sync_world()  # connections now include the opened doors
 
     def check_aggro(self):
         foes = [c for c in self.here(True) if self.chars[c]["aggressive"] and self.chars[c]["attitude"] <= -50]
@@ -1674,7 +1708,9 @@ Nobody moves, fights or hands anything over."""
         iid, it = e["id"], self.items.get(e["id"], {})
         uses = self.loc().get("uses", {}).get(iid)
         if fixture:  # a lever, a key set in a wall: used where it is
-            if uses:
+            if self.locked("use", iid):
+                self.say(self.locked("use", iid), "narr")
+            elif uses:
                 self.use_here(iid, uses)
             else:
                 self.say(it.get("use_text", "Nothing happens."), "narr")
@@ -1714,18 +1750,23 @@ Nobody moves, fights or hands anything over."""
         if self.combat:
             self.end_player_turn()
 
+    @staticmethod
+    def goals(sc):
+        g = sc.get("goal") or []
+        return g if isinstance(g, list) else [g]
+
     def check_goal(self, action, item, target):
         sc = self.state.get("scenario", {})
-        g = sc.get("goal")
-        if not g or self.state.get("completed") or (g["action"], g["item"], g["target"]) != (action, item, target):
+        g = next((g for g in self.goals(sc) if (g["action"], g.get("item"), g["target"]) == (action, item, target)), None)
+        if not g or self.state.get("completed"):
             return False
         for cid in g.get("kills", []):
             self.chars[cid]["alive"] = False
         if action == "use":
             self.remove_item(self.player, item)
-        self.state["completed"] = True
+        self.state["completed"], self.state["ending_id"] = True, g.get("id")
         self.say("*** MISSION COMPLETE ***", "good")
-        self.say(sc["ending"], "good")
+        self.say(g.get("ending", sc["ending"]), "good")
         self.say("You may keep exploring the vale.", "sys")
         self.add_memory("player", "locations", self.loc_id(), f"I completed my mission: {sc['mission']}")
         for w in self.here(True):
@@ -1753,6 +1794,7 @@ Nobody moves, fights or hands anything over."""
             if found:  # name what the flavour text hints at, with its code
                 names = ", ".join(self.item_name(e["id"]) + (f" x{e['qty']}" if e.get("qty", 1) > 1 else "") for e in found)
                 self.say(self.cite(f"Found: {names}. (/take {{code}} to pick up.)"), "good")
+            self.open_ways(h.get("unlock", []))
         else:
             self.say("You find nothing. (10 minutes pass; you may search again.)", "sys")
 
@@ -2034,11 +2076,12 @@ small talk or a refusal, quest is null. Use only the codes listed:
             st = "dim" if done else "good"
             lines.append((f"MAIN QUEST: {sc['title']}  [{'DONE' if done else 'ACTIVE'}]", st))
             lines.append((f"   {sc['mission']}", "dim" if done else "narr"))
-            gl = sc.get("goal")
-            if gl:
+            for i, gl in enumerate(self.goals(sc)):
                 where = self.chars[gl["target"]]["name"] if gl["target"] in self.chars else self.locs.get(gl["target"], {}).get("name", gl["target"])
-                verb = "Give" if gl["action"] == "give" else "Use"
-                lines.append((f"   [{'x' if done else ' '}] {verb} {self.item_name(gl['item'])} {'to' if verb == 'Give' else 'at'} {where}", st))
+                text = {"give": f"Give {self.item_name(gl.get('item'))} to {where}", "use": f"Use {self.item_name(gl.get('item'))} at {where}",
+                        "kill": f"Defeat {where}", "sacrifice": f"Offer a life at {where}"}[gl["action"]]
+                tick = done and self.state.get("ending_id") in (None, gl.get("id"))
+                lines.append((f"   [{'x' if tick else ' '}] {'or ' if i else ''}{text}", st))
             lines.append(("", "sys"))
         for q in sorted(qs, key=lambda q: ["ready", "active", "done"].index(q["status"])):
             st = {"active": "sys", "ready": "good", "done": "dim"}[q["status"]]
@@ -2729,6 +2772,9 @@ PERSUASION THIS TURN (decided by the game's rules - obey it): {self.persuasion_t
             if self.combat:
                 self.combat.setdefault("killed", []).append((cid, by))
             self.say(f"{t['name']} falls!", "good")
+            self.check_goal("kill", None, cid)
+            if by == "player" and any(u.get("done") and u.get("sacrifice") for u in self.locs[t["location"]].get("uses", {}).values()):
+                self.check_goal("sacrifice", None, t["location"])  # a life taken where a rite was begun
             if not t.get("summon") and not t.get("following") and (by == "player" or by in (self.combat or {}).get("allies", [])):
                 self.gain_xp(kill_xp(t), f" for defeating {t['name']}")
             if self.talking == cid:

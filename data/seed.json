@@ -985,8 +985,6 @@
     "heart_locket": {
       "name": "Heart Locket",
       "type": "quest",
-      "use_at": "hollow_cellar",
-      "use_fail": "The locket is cold and silent here. It must be broken at the shrine where it was bound.",
       "desc": "A silver heart-shaped locket that beats faintly, like something alive.",
       "value": 30,
       "short": "HL"
@@ -1555,6 +1553,250 @@
       "desc": "A large brass key set into the wall beneath the carved scales on the chapel dais. Turning it rights the tipped scales.",
       "fixed": "The key is magically fitted into its keyhole. It turns, but it will not come out. (/use it here.)",
       "use_text": "The key turns a little, then stops."
+    },
+    "dh_iron_key": {
+      "name": "Iron Key",
+      "short": "IRK",
+      "type": "quest",
+      "value": 0,
+      "desc": "A plain iron key from the library desk drawer. It fits the padlock on the attic door.",
+      "use_text": "It fits a padlock, not anything here."
+    },
+    "strahd_letter": {
+      "name": "Letter from Strahd",
+      "short": "LFS",
+      "type": "misc",
+      "value": 0,
+      "desc": "A letter sealed with the crest of Strahd von Zarovich, found in a dead adventurer's hand.",
+      "read": "To my most pitiful servant: I am no messiah sent to you by the Dark Powers, and I have not come to lead you to immortality. All the souls bled on your hidden altar and all the visitors tortured in your dungeon do not make you the ones who brought me to this beautiful land. You are worms writhing in my earth. You call yourselves cursed and ruined - you who traded love for madness, sought comfort in another woman and fathered a stillborn son. Cursed by darkness? Surely. Saved from your wretchedness? No. I prefer you as you are. - Your dread lord and master, Strahd von Zarovich"
+    },
+    "black_book": {
+      "name": "Blank Black Book",
+      "short": "BBK",
+      "type": "misc",
+      "value": 25,
+      "desc": "A book bound in black leather, every page blank. It ages badly once out of the house."
+    },
+    "scroll_protection_from_poison": {
+      "name": "Spell Scroll (Protection from Poison)",
+      "short": "SSPP",
+      "type": "scroll",
+      "spell": "protection_from_poison",
+      "magic": true,
+      "value": 75,
+      "desc": "A spell scroll of Protection from Poison: neutralise one poison on a touched creature and give it advantage on poison saves and resistance for 1 hour. Usable by: cleric, druid, paladin, ranger. Crumbles when read."
+    },
+    "scroll_spiritual_weapon": {
+      "name": "Spell Scroll (Spiritual Weapon)",
+      "short": "SSSW",
+      "type": "scroll",
+      "spell": "spiritual_weapon",
+      "magic": true,
+      "value": 120,
+      "desc": "A spell scroll of Spiritual Weapon: a floating spectral weapon strikes for 1d8 + spellcasting modifier as a bonus action each turn for 1 minute. Usable by: cleric. Crumbles when read."
+    },
+    "deed_death_house": {
+      "name": "Deed to the Durst House",
+      "short": "DHD",
+      "type": "misc",
+      "value": 0,
+      "desc": "The deed to this row house in the village of Barovia. The paper yellows fast once it leaves the house."
+    },
+    "deed_windmill": {
+      "name": "Deed to a Windmill",
+      "short": "DWM",
+      "type": "misc",
+      "value": 0,
+      "desc": "The deed to a windmill in the mountains east of a town called Vallaki."
+    },
+    "durst_will": {
+      "name": "Durst Family Will",
+      "short": "DFW",
+      "type": "misc",
+      "value": 0,
+      "desc": "A signed will.",
+      "read": "We, Gustav and Elisabeth Durst, leave this house, the windmill and all our property to our children, Rosavalda and Thornboldt, should we die."
+    },
+    "jewelry_box": {
+      "name": "Silver Jewellery Box",
+      "short": "SJB",
+      "type": "misc",
+      "value": 75,
+      "desc": "A silver jewellery box with gold filigree, from the master suite vanity."
+    },
+    "gold_ring": {
+      "name": "Gold Ring",
+      "short": "GRI",
+      "type": "misc",
+      "value": 25,
+      "desc": "A plain gold ring."
+    },
+    "topaz_necklace": {
+      "name": "Platinum Topaz Necklace",
+      "short": "PTN",
+      "type": "misc",
+      "value": 750,
+      "desc": "A thin platinum necklace with a topaz pendant."
+    },
+    "heavy_crossbow": {
+      "name": "Heavy Crossbow",
+      "short": "HCB",
+      "type": "weapon",
+      "category": "martial",
+      "damage": "1d10",
+      "props": [
+        "ranged",
+        "heavy",
+        "two-handed"
+      ],
+      "range": 100,
+      "long": 400,
+      "value": 50
+    },
+    "light_crossbow": {
+      "name": "Light Crossbow",
+      "short": "LCB",
+      "type": "weapon",
+      "category": "simple",
+      "damage": "1d8",
+      "props": [
+        "ranged",
+        "two-handed"
+      ],
+      "range": 80,
+      "long": 320,
+      "value": 25
+    },
+    "crossbow_bolts": {
+      "name": "Crossbow Bolts (20)",
+      "short": "CBB",
+      "type": "misc",
+      "value": 1,
+      "desc": "A case of twenty crossbow bolts."
+    },
+    "yellow_doll": {
+      "name": "Doll in a Yellow Dress",
+      "short": "YDO",
+      "type": "misc",
+      "value": 0,
+      "desc": "A smiling doll in a lacy yellow dress, cobwebs clinging to it like a veil."
+    },
+    "dollhouse": {
+      "name": "Dollhouse",
+      "short": "DLH",
+      "type": "misc",
+      "value": 0,
+      "fixed": "It is far too big and fragile to carry.",
+      "desc": "A perfect replica of Death House, down to the last window."
+    },
+    "rose_remains": {
+      "name": "Rose's Remains",
+      "short": "RRM",
+      "type": "quest",
+      "value": 0,
+      "desc": "The small skeleton of a girl about ten, in tattered clothes. She belongs in the crypt etched with her name."
+    },
+    "thorn_remains": {
+      "name": "Thorn's Remains",
+      "short": "TRM",
+      "type": "quest",
+      "value": 0,
+      "desc": "The smaller skeleton of a boy, still cradling a stuffed doll. He belongs in the crypt etched with his name."
+    },
+    "moss_agate": {
+      "name": "Moss Agate",
+      "short": "MAG",
+      "type": "misc",
+      "value": 10,
+      "desc": "A green-veined agate."
+    },
+    "carnelian_eyepatch": {
+      "name": "Carnelian Eyepatch",
+      "short": "CEP",
+      "type": "misc",
+      "value": 50,
+      "desc": "A black leather eyepatch with a carnelian sewn into it."
+    },
+    "silver_hairbrush": {
+      "name": "Silver-Bristled Hairbrush",
+      "short": "IHB",
+      "type": "misc",
+      "value": 25,
+      "desc": "An ivory hairbrush with silver bristles."
+    },
+    "silvered_shortsword": {
+      "name": "Silvered Shortsword",
+      "short": "SSW",
+      "type": "weapon",
+      "category": "martial",
+      "damage": "1d6",
+      "props": [
+        "finesse",
+        "light"
+      ],
+      "value": 110,
+      "desc": "A shortsword with a silvered blade, good against creatures that shrug off ordinary steel."
+    },
+    "crystal_orb": {
+      "name": "Smoky Crystal Orb",
+      "short": "CRO",
+      "type": "misc",
+      "value": 25,
+      "desc": "The smoky-grey orb from the statue's hand. It can serve as an arcane focus; it is not magical."
+    },
+    "trapdoor_bolt": {
+      "name": "Trapdoor Bolt",
+      "short": "TDB",
+      "type": "misc",
+      "value": 0,
+      "fixed": "It is part of the trapdoor.",
+      "desc": "An iron bolt holding the trapdoor shut."
+    },
+    "alchemist_fire": {
+      "name": "Alchemist's Fire",
+      "short": "ALF",
+      "type": "misc",
+      "value": 50,
+      "desc": "A flask of sticky liquid that bursts into flame when it meets air."
+    },
+    "bullseye_lantern": {
+      "name": "Bullseye Lantern",
+      "short": "BLN",
+      "type": "misc",
+      "value": 10,
+      "desc": "A hooded lantern that throws a cone of light sixty feet."
+    },
+    "yellow_spellbook": {
+      "name": "Yellow-Leather Spellbook",
+      "short": "YSB",
+      "type": "misc",
+      "value": 50,
+      "desc": "A dead wizard's spellbook bound in yellow leather.",
+      "read": "1st level: disguise self, identify, mage armor, magic missile, protection from evil and good. 2nd level: darkvision, hold person, invisibility, magic weapon."
+    },
+    "cult_relics": {
+      "name": "Cult Relics",
+      "short": "CRL",
+      "type": "misc",
+      "value": 0,
+      "desc": "Thirteen worthless 'relics' from the reliquary niches.",
+      "read": "A goblin's mummified hand on a rope; a knife of human bone; a dagger with a rat skull pommel; a varnished nothic eye; a bone aspergillum; a cloak of stitched ghoul skin; a dried frog lashed to a stick; a bag of bat guano; a hag's severed finger; a wooden mummy figurine; an iron devil-faced pendant; a shrunken halfling head; a dire wolf's tongue in a little coffer."
+    },
+    "portcullis_wheel": {
+      "name": "Wooden Wheel",
+      "short": "WWH",
+      "type": "misc",
+      "value": 0,
+      "fixed": "It is half-sunk in the wall.",
+      "desc": "A wooden wheel wired to hidden chains."
+    },
+    "ritual_altar": {
+      "name": "Blood Altar",
+      "short": "BAL",
+      "type": "misc",
+      "value": 0,
+      "fixed": "It is solid stone, mounted on the dais.",
+      "desc": "A stone altar on the dais, carved with grasping ghouls and stained with dried blood. Climbing to it (/use altar) calls the cult."
     }
   },
   "spells": {
@@ -17663,26 +17905,26 @@
       "entries": {
         "rusty_lantern": [
           0.92,
-          0.72
+          0.78
         ],
         "temple_of_dawn": [
-          0.75,
+          0.63,
           0.08
         ],
         "harrowgate_cemetery": [
-          0.34,
+          0.4,
           0.92
         ],
         "greymist_road": [
-          0.79,
-          0.08
+          0.92,
+          0.33
         ],
         "reedwater": [
           0.92,
-          0.44
+          0.52
         ],
         "harrow_keep": [
-          0.39,
+          0.53,
           0.08
         ]
       }
@@ -17709,7 +17951,7 @@
       "entries": {
         "harrowgate_square": [
           0.08,
-          0.28
+          0.22
         ]
       }
     },
@@ -17729,7 +17971,7 @@
       "setting": "interior",
       "entries": {
         "harrowgate_square": [
-          0.25,
+          0.37,
           0.92
         ]
       }
@@ -17768,12 +18010,12 @@
       "setting": "exterior",
       "entries": {
         "harrowgate_square": [
-          0.66,
+          0.6,
           0.08
         ],
         "tithe_crypt": [
-          0.36,
-          0.92
+          0.92,
+          0.83
         ]
       }
     },
@@ -17803,27 +18045,27 @@
       "setting": "interior",
       "entries": {
         "harrowgate_cemetery": [
-          0.64,
-          0.08
+          0.08,
+          0.17
         ]
       }
     },
     "greymist_road": {
       "name": "The Greymist Road",
       "area": "greymist",
-      "description": "A rutted road climbing between dead birches. Mist pools in the hollows and swallows sound. A crooked hut with a smoking chimney sits by a fork; one way climbs to a dark manor on the ridge, another drops toward the marsh.",
+      "description": "A rutted road climbing between dead birches. Mist pools in the hollows and swallows sound. A crooked hut with a smoking chimney sits by a fork; one way climbs into a bank of fog that never lifts, another drops toward the marsh.",
       "exits": {
         "harrowgate": {
           "to": "harrowgate_square",
           "miles": 4
         },
-        "manor": {
-          "to": "hollow_house",
-          "miles": 1
-        },
         "reedwater": {
           "to": "reedwater",
           "miles": 3
+        },
+        "mists": {
+          "to": "barovia_village",
+          "miles": 2
         }
       },
       "items": [],
@@ -17842,95 +18084,15 @@
       "setting": "exterior",
       "entries": {
         "harrowgate_square": [
-          0.21,
-          0.92
-        ],
-        "hollow_house": [
-          0.84,
-          0.08
+          0.08,
+          0.67
         ],
         "reedwater": [
           0.92,
-          0.84
-        ]
-      }
-    },
-    "hollow_house": {
-      "name": "Hollow House",
-      "area": "greymist",
-      "description": "The grand hall of a rotting manor. Portraits with scratched-out faces line the stairs. Dust lies thick everywhere except on a path of small bare footprints. A suit of black armor stands before the cellar door.",
-      "exits": {
-        "road": {
-          "to": "greymist_road",
-          "miles": 1
-        },
-        "cellar": {
-          "to": "hollow_cellar",
-          "miles": 0.01
-        }
-      },
-      "items": [],
-      "hidden": {
-        "dc": 12,
-        "items": [
-          {
-            "id": "ysolde_diary",
-            "qty": 1
-          },
-          {
-            "id": "potion_healing",
-            "qty": 1
-          }
+          0.67
         ],
-        "gold": 15,
-        "text": "In a writing desk you find a diary, a Potion of Healing and 15 gold coins."
-      },
-      "short": "HH",
-      "setting": "exterior",
-      "entries": {
-        "greymist_road": [
-          0.16,
-          0.92
-        ],
-        "hollow_cellar": [
-          0.5,
-          0.92
-        ]
-      }
-    },
-    "hollow_cellar": {
-      "name": "The Cellar Shrine",
-      "area": "greymist",
-      "description": "A vaulted cellar turned into a shrine. Black candles that never burn down surround a stone basin carved with serpents. The air is so cold your breath hangs still.",
-      "exits": {
-        "house": {
-          "to": "hollow_house",
-          "miles": 0.01
-        }
-      },
-      "items": [
-        {
-          "id": "heart_locket",
-          "qty": 1,
-          "guarded_by": "lady_ysolde"
-        }
-      ],
-      "hidden": {
-        "dc": 14,
-        "items": [
-          {
-            "id": "idol_of_torpor",
-            "qty": 1
-          }
-        ],
-        "gold": 0,
-        "text": "Behind a loose brick sits a small stone figure, curled as if asleep."
-      },
-      "short": "CS",
-      "setting": "interior",
-      "entries": {
-        "hollow_house": [
-          0.5,
+        "barovia_village": [
+          0.83,
           0.08
         ]
       }
@@ -17974,19 +18136,19 @@
       "entries": {
         "harrowgate_square": [
           0.08,
-          0.56
+          0.48
         ],
         "greymist_road": [
           0.08,
-          0.16
+          0.33
         ],
         "frogmire": [
-          0.21,
+          0.14,
           0.92
         ],
         "saltmere_docks": [
-          0.92,
-          0.11
+          0.81,
+          0.08
         ]
       }
     },
@@ -18024,15 +18186,15 @@
       "setting": "exterior",
       "entries": {
         "reedwater": [
-          0.79,
+          0.86,
           0.08
         ],
         "sunken_shrine": [
           0.92,
-          0.35
+          0.54
         ],
         "ebon_downs": [
-          0.31,
+          0.8,
           0.92
         ]
       }
@@ -18070,7 +18232,7 @@
       "entries": {
         "frogmire": [
           0.08,
-          0.65
+          0.46
         ]
       }
     },
@@ -18104,12 +18266,12 @@
       "setting": "exterior",
       "entries": {
         "reedwater": [
-          0.08,
-          0.89
+          0.19,
+          0.92
         ],
         "styx_sea": [
-          0.56,
-          0.92
+          0.92,
+          0.74
         ]
       }
     },
@@ -18141,20 +18303,20 @@
       "setting": "exterior",
       "entries": {
         "saltmere_docks": [
-          0.44,
-          0.08
+          0.08,
+          0.26
         ],
         "drow_galley": [
-          0.42,
-          0.08
+          0.08,
+          0.14
         ],
         "shadarkai_caravel": [
-          0.73,
-          0.08
+          0.45,
+          0.92
         ],
         "changing_island": [
-          0.54,
-          0.08
+          0.08,
+          0.31
         ]
       }
     },
@@ -18197,8 +18359,8 @@
       "setting": "exterior",
       "entries": {
         "styx_sea": [
-          0.58,
-          0.92
+          0.92,
+          0.86
         ]
       }
     },
@@ -18228,8 +18390,8 @@
       "setting": "exterior",
       "entries": {
         "styx_sea": [
-          0.27,
-          0.92
+          0.55,
+          0.08
         ]
       }
     },
@@ -18263,8 +18425,8 @@
       "setting": "exterior",
       "entries": {
         "styx_sea": [
-          0.46,
-          0.92
+          0.92,
+          0.69
         ],
         "cube_guardroom": [
           0.5,
@@ -18639,7 +18801,7 @@
       "setting": "exterior",
       "entries": {
         "harrowgate_square": [
-          0.61,
+          0.47,
           0.92
         ]
       }
@@ -18674,12 +18836,12 @@
       },
       "entries": {
         "frogmire": [
-          0.69,
+          0.2,
           0.08
         ],
         "kelemvor_temple": [
           0.92,
-          0.44
+          0.37
         ]
       }
     },
@@ -18704,7 +18866,7 @@
       "entries": {
         "ebon_downs": [
           0.08,
-          0.56
+          0.63
         ],
         "crypt_entry": [
           0.5,
@@ -19274,6 +19436,1709 @@
           0.66
         ]
       }
+    },
+    "barovia_village": {
+      "name": "Village of Barovia",
+      "short": "BVL",
+      "area": "barovia",
+      "setting": "exterior",
+      "description": "A gravel road runs between tall, dark houses like rows of tombstones. The shops are shuttered and even the tavern is closed tight. Fog presses in at the edges of the village, swallowing the houses one by one. On the north side a tall brick row house with a gated portico stands between two boarded-up neighbours.",
+      "exits": {
+        "mists": {
+          "to": "greymist_road",
+          "miles": 2
+        },
+        "house": {
+          "to": "dh_entrance",
+          "miles": 0.01
+        }
+      },
+      "items": [],
+      "hidden": null,
+      "entries": {
+        "greymist_road": [
+          0.17,
+          0.92
+        ],
+        "dh_entrance": [
+          0.5,
+          0.92
+        ]
+      }
+    },
+    "dh_entrance": {
+      "name": "Entrance and Foyer",
+      "short": "DHE",
+      "area": "barovia",
+      "setting": "interior",
+      "building": "Death House",
+      "description": "A rusty wrought-iron gate shrieks open onto a stone portico where oil lamps hang on chains. Oak doors lead into a grand foyer. A shield hangs on the far wall bearing a golden windmill on a red field, flanked by portraits of stony-faced aristocrats. Mahogany double doors with stained-glass panes lead deeper in.",
+      "exits": {
+        "out": {
+          "to": "barovia_village",
+          "miles": 0.01
+        },
+        "hall": {
+          "to": "dh_main_hall",
+          "miles": 0.01
+        }
+      },
+      "items": [],
+      "hidden": null,
+      "trap": {
+        "when": "denied",
+        "save": "dex",
+        "dc": 15,
+        "damage": "2d10",
+        "type": "slashing",
+        "text": "The doorway to the street is gone - in its place scythe-blades swing in a steady, hungry rhythm, and you have to throw yourself through."
+      },
+      "entries": {
+        "dh_main_hall": [
+          0.92,
+          0.36
+        ],
+        "barovia_village": [
+          0.5,
+          0.08
+        ]
+      }
+    },
+    "dh_main_hall": {
+      "name": "Main Hall",
+      "short": "DMH",
+      "area": "barovia",
+      "setting": "interior",
+      "building": "Death House",
+      "description": "A wide hall runs the width of the house: a black marble fireplace at one end, a sweeping red marble staircase at the other. A longsword with a windmill cameo hangs above the hearth. The carved wall panels show vines, nymphs and satyrs. A small cloakroom holds black cloaks and a top hat on a high shelf.",
+      "exits": {
+        "foyer": {
+          "to": "dh_entrance",
+          "miles": 0.01
+        },
+        "den": {
+          "to": "dh_den",
+          "miles": 0.01
+        },
+        "kitchen": {
+          "to": "dh_kitchen",
+          "miles": 0.01
+        },
+        "dining": {
+          "to": "dh_dining",
+          "miles": 0.01
+        },
+        "upstairs": {
+          "to": "dh_upper_hall",
+          "miles": 0.01
+        }
+      },
+      "items": [
+        {
+          "id": "longsword",
+          "qty": 1
+        }
+      ],
+      "hidden": {
+        "dc": 12,
+        "items": [],
+        "gold": 0,
+        "text": "Looking closer at the panelling you see serpents and skulls woven slyly in among the vines and satyrs."
+      },
+      "trap": {
+        "when": "denied",
+        "save": "con",
+        "dc": 10,
+        "damage": "1d10",
+        "type": "poison",
+        "half": false,
+        "text": "Black, choking smoke rolls out of the fireplace and fills the room."
+      },
+      "entries": {
+        "dh_entrance": [
+          0.08,
+          0.64
+        ],
+        "dh_den": [
+          0.5,
+          0.08
+        ],
+        "dh_kitchen": [
+          0.52,
+          0.92
+        ],
+        "dh_dining": [
+          0.5,
+          0.92
+        ],
+        "dh_upper_hall": [
+          0.92,
+          0.12
+        ]
+      }
+    },
+    "dh_den": {
+      "name": "Den of Wolves",
+      "short": "DOW",
+      "area": "barovia",
+      "setting": "interior",
+      "building": "Death House",
+      "description": "An oak-panelled hunter's den. A stag's head hangs above the hearth and three stuffed wolves stand at the edges of the room. Two fur-draped chairs face the fire. Against the walls stand two cabinets, the east one locked.",
+      "exits": {
+        "hall": {
+          "to": "dh_main_hall",
+          "miles": 0.01
+        },
+        "trapdoor": {
+          "to": "dh_trapdoor",
+          "miles": 0.01,
+          "locked": "You see only floorboards here.",
+          "secret": true
+        }
+      },
+      "items": [
+        {
+          "id": "heavy_crossbow",
+          "qty": 1
+        },
+        {
+          "id": "light_crossbow",
+          "qty": 1
+        },
+        {
+          "id": "hand_crossbow",
+          "qty": 1
+        },
+        {
+          "id": "crossbow_bolts",
+          "qty": 3
+        }
+      ],
+      "hidden": {
+        "dc": 15,
+        "items": [],
+        "gold": 0,
+        "text": "You work the lock of the east cabinet open: inside rest three crossbows and their bolts. The north cabinet holds only playing cards and wine glasses."
+      },
+      "entries": {
+        "dh_main_hall": [
+          0.5,
+          0.92
+        ],
+        "dh_trapdoor": [
+          0.92,
+          0.59
+        ]
+      }
+    },
+    "dh_kitchen": {
+      "name": "Kitchen and Pantry",
+      "short": "DKP",
+      "area": "barovia",
+      "setting": "interior",
+      "building": "Death House",
+      "description": "A tidy kitchen with dishware and utensils on shelves, a worktable and a domed stone oven. A thin door opens into a well-stocked pantry where every food looks fresh and tastes of nothing. A small door in the corner hides a dumbwaiter shaft with a tiny brass bell.",
+      "exits": {
+        "hall": {
+          "to": "dh_main_hall",
+          "miles": 0.01
+        },
+        "dining": {
+          "to": "dh_dining",
+          "miles": 0.01
+        }
+      },
+      "items": [
+        {
+          "id": "rations",
+          "qty": 2
+        }
+      ],
+      "hidden": null,
+      "entries": {
+        "dh_main_hall": [
+          0.48,
+          0.08
+        ],
+        "dh_dining": [
+          0.49,
+          0.92
+        ]
+      }
+    },
+    "dh_dining": {
+      "name": "Dining Room",
+      "short": "DDR",
+      "area": "barovia",
+      "setting": "interior",
+      "building": "Death House",
+      "description": "A carved mahogany table set for eight gleams with silverware and crystal under a crystal chandelier. Over the marble fireplace hangs a painting of an alpine vale; a tapestry of aristocrats hunting a wolf covers the south wall. The panelling is carved with deer among trees.",
+      "exits": {
+        "hall": {
+          "to": "dh_main_hall",
+          "miles": 0.01
+        },
+        "kitchen": {
+          "to": "dh_kitchen",
+          "miles": 0.01
+        }
+      },
+      "items": [],
+      "hidden": {
+        "dc": 12,
+        "items": [],
+        "gold": 0,
+        "text": "Up close, the carved trees have twisted faces in their trunks and wolves lurk in the foliage."
+      },
+      "entries": {
+        "dh_main_hall": [
+          0.5,
+          0.08
+        ],
+        "dh_kitchen": [
+          0.51,
+          0.08
+        ]
+      }
+    },
+    "dh_upper_hall": {
+      "name": "Upper Hall",
+      "short": "DUH",
+      "area": "barovia",
+      "setting": "interior",
+      "building": "Death House",
+      "description": "An elegant hall lined with unlit oil lamps. Over the mantel hangs a portrait of the Durst family: Gustav and Elisabeth with their smiling children, Rose and Thorn, and a swaddled baby the mother eyes with scorn. Suits of armour with wolf-headed helms flank the doors. The red marble stair climbs on, and a cold draught spills down it.",
+      "exits": {
+        "downstairs": {
+          "to": "dh_main_hall",
+          "miles": 0.01
+        },
+        "servants": {
+          "to": "dh_servants",
+          "miles": 0.01
+        },
+        "library": {
+          "to": "dh_library",
+          "miles": 0.01
+        },
+        "conservatory": {
+          "to": "dh_conservatory",
+          "miles": 0.01
+        },
+        "upstairs": {
+          "to": "dh_balcony",
+          "miles": 0.01
+        }
+      },
+      "items": [],
+      "hidden": null,
+      "trap": {
+        "when": "denied",
+        "save": "con",
+        "dc": 10,
+        "damage": "1d10",
+        "type": "poison",
+        "half": false,
+        "text": "Black, choking smoke rolls out of the fireplace and fills the room."
+      },
+      "entries": {
+        "dh_main_hall": [
+          0.08,
+          0.88
+        ],
+        "dh_servants": [
+          0.37,
+          0.92
+        ],
+        "dh_library": [
+          0.46,
+          0.92
+        ],
+        "dh_conservatory": [
+          0.5,
+          0.92
+        ],
+        "dh_balcony": [
+          0.92,
+          0.9
+        ]
+      }
+    },
+    "dh_servants": {
+      "name": "Servants' Room",
+      "short": "DSR",
+      "area": "barovia",
+      "setting": "interior",
+      "building": "Death House",
+      "description": "A plain bedroom with two straw-stuffed beds and an empty footlocker at the foot of each. Tidy servants' uniforms hang in the closet. A dumbwaiter in the corner has a button beside it.",
+      "exits": {
+        "hall": {
+          "to": "dh_upper_hall",
+          "miles": 0.01
+        }
+      },
+      "items": [],
+      "hidden": null,
+      "entries": {
+        "dh_upper_hall": [
+          0.63,
+          0.08
+        ]
+      }
+    },
+    "dh_library": {
+      "name": "Library",
+      "short": "DLI",
+      "area": "barovia",
+      "setting": "interior",
+      "building": "Death House",
+      "description": "Red velvet drapes cover the windows. A mahogany desk and high-backed chair face the door and the fireplace, over which hangs a painting of a windmill on a rocky crag. Floor-to-ceiling shelves line the south wall, with a rolling ladder. On the desk: a lamp, ink, a quill, a tinderbox and a letter kit with the Durst windmill seal.",
+      "exits": {
+        "hall": {
+          "to": "dh_upper_hall",
+          "miles": 0.01
+        },
+        "secret": {
+          "to": "dh_secret_room",
+          "miles": 0.01,
+          "locked": "Shelves of books, floor to ceiling.",
+          "secret": true
+        }
+      },
+      "items": [
+        {
+          "id": "dh_iron_key",
+          "qty": 1
+        }
+      ],
+      "hidden": {
+        "dc": 13,
+        "items": [],
+        "gold": 0,
+        "unlock": [
+          [
+            "dh_library",
+            "secret"
+          ]
+        ],
+        "text": "One red book has a blank spine. You pull it, something clicks, and a section of shelving swings open on a hidden room."
+      },
+      "entries": {
+        "dh_upper_hall": [
+          0.54,
+          0.08
+        ],
+        "dh_secret_room": [
+          0.92,
+          0.38
+        ]
+      }
+    },
+    "dh_secret_room": {
+      "name": "Secret Room",
+      "short": "DSCR",
+      "area": "barovia",
+      "setting": "interior",
+      "building": "Death House",
+      "description": "Shelves packed with tomes on fiend-summoning and the rites of a cult called the Priests of Osybus. Against the south wall stands a heavy chest on clawed iron feet, its lid half-closed - and slumped over it, the skeleton of an adventurer in leather armour, three darts still stuck in his ribs.",
+      "exits": {
+        "library": {
+          "to": "dh_library",
+          "miles": 0.01
+        }
+      },
+      "items": [],
+      "hidden": {
+        "dc": 5,
+        "items": [
+          {
+            "id": "strahd_letter",
+            "qty": 1
+          },
+          {
+            "id": "black_book",
+            "qty": 3
+          },
+          {
+            "id": "scroll_bless",
+            "qty": 1
+          },
+          {
+            "id": "scroll_protection_from_poison",
+            "qty": 1
+          },
+          {
+            "id": "scroll_spiritual_weapon",
+            "qty": 1
+          },
+          {
+            "id": "deed_death_house",
+            "qty": 1
+          },
+          {
+            "id": "deed_windmill",
+            "qty": 1
+          },
+          {
+            "id": "durst_will",
+            "qty": 1
+          }
+        ],
+        "gold": 0,
+        "unlock": [
+          [
+            "dh_attic_storage",
+            "east"
+          ],
+          [
+            "dh_secret_stairs",
+            "attic"
+          ]
+        ],
+        "text": "You pry a letter sealed with a dragon crest from the skeleton's fingers and go through the chest: blank black books, three spell scrolls, two deeds and a will. Somewhere high above, old wood creaks as if the house just shifted its weight."
+      },
+      "entries": {
+        "dh_library": [
+          0.08,
+          0.62
+        ]
+      }
+    },
+    "dh_conservatory": {
+      "name": "Conservatory",
+      "short": "DCO",
+      "area": "barovia",
+      "setting": "interior",
+      "building": "Death House",
+      "description": "Gossamer drapes and a brass chandelier. Upholstered chairs line the walls, a harpsichord sits in the northwest corner and a tall harp stands near the fireplace. Stained-glass hangings show beautiful people singing - and the alabaster dancers on the mantel turn out, up close, to be skeletons.",
+      "exits": {
+        "hall": {
+          "to": "dh_upper_hall",
+          "miles": 0.01
+        }
+      },
+      "items": [],
+      "hidden": null,
+      "entries": {
+        "dh_upper_hall": [
+          0.5,
+          0.08
+        ]
+      }
+    },
+    "dh_balcony": {
+      "name": "Balcony",
+      "short": "DBA",
+      "area": "barovia",
+      "setting": "interior",
+      "building": "Death House",
+      "description": "The red staircase ends at a dusty balcony. A suit of black plate armour stands against one wall, draped in cobwebs. The oak panels are carved with woodland scenes of falling leaves and tiny critters.",
+      "exits": {
+        "downstairs": {
+          "to": "dh_upper_hall",
+          "miles": 0.01
+        },
+        "suite": {
+          "to": "dh_master_suite",
+          "miles": 0.01
+        },
+        "bath": {
+          "to": "dh_bathroom",
+          "miles": 0.01
+        },
+        "storage": {
+          "to": "dh_storage",
+          "miles": 0.01
+        },
+        "nursemaid": {
+          "to": "dh_nursemaid",
+          "miles": 0.01
+        },
+        "attic": {
+          "to": "dh_attic_hall",
+          "miles": 0.01,
+          "locked": "Only panelled wall here, as far as you can tell.",
+          "secret": true
+        }
+      },
+      "items": [],
+      "hidden": {
+        "dc": 15,
+        "items": [],
+        "gold": 0,
+        "unlock": [
+          [
+            "dh_balcony",
+            "attic"
+          ],
+          [
+            "dh_attic_hall",
+            "balcony"
+          ]
+        ],
+        "text": "Tiny corpses hang from the carved trees. Behind them, the west wall pushes open on a cobwebbed wooden staircase up to the attic."
+      },
+      "trap": {
+        "when": "denied",
+        "save": "dex",
+        "dc": 15,
+        "damage": "2d10",
+        "type": "slashing",
+        "text": "The doorway to the staircase is gone - in its place scythe-blades swing in a steady, hungry rhythm, and you have to throw yourself through."
+      },
+      "entries": {
+        "dh_upper_hall": [
+          0.08,
+          0.1
+        ],
+        "dh_master_suite": [
+          0.65,
+          0.08
+        ],
+        "dh_bathroom": [
+          0.54,
+          0.92
+        ],
+        "dh_storage": [
+          0.75,
+          0.92
+        ],
+        "dh_nursemaid": [
+          0.55,
+          0.92
+        ],
+        "dh_attic_hall": [
+          0.92,
+          0.22
+        ]
+      }
+    },
+    "dh_master_suite": {
+      "name": "Master Suite",
+      "short": "DMS",
+      "area": "barovia",
+      "setting": "interior",
+      "building": "Death House",
+      "description": "Double doors with windmill stained glass open on a dusty bedroom: a four-poster bed with tattered veils, empty wardrobes, a vanity with a mirror and a silver jewellery box, and a rotting tiger-skin rug before the fireplace, where a dusty portrait of Gustav and Elisabeth hangs. A webbed parlour and a small outside balcony lie beyond.",
+      "exits": {
+        "balcony": {
+          "to": "dh_balcony",
+          "miles": 0.01
+        }
+      },
+      "items": [
+        {
+          "id": "jewelry_box",
+          "qty": 1
+        },
+        {
+          "id": "gold_ring",
+          "qty": 3
+        },
+        {
+          "id": "topaz_necklace",
+          "qty": 1
+        }
+      ],
+      "hidden": null,
+      "entries": {
+        "dh_balcony": [
+          0.35,
+          0.92
+        ]
+      }
+    },
+    "dh_bathroom": {
+      "name": "Bathroom",
+      "short": "DBT",
+      "area": "barovia",
+      "setting": "interior",
+      "building": "Death House",
+      "description": "A dark room with a clawed wooden tub, a small iron stove with a kettle, and a barrel under a dry spigot.",
+      "exits": {
+        "balcony": {
+          "to": "dh_balcony",
+          "miles": 0.01
+        }
+      },
+      "items": [],
+      "hidden": null,
+      "entries": {
+        "dh_balcony": [
+          0.46,
+          0.08
+        ]
+      }
+    },
+    "dh_storage": {
+      "name": "Storage Room",
+      "short": "DSTO",
+      "area": "barovia",
+      "setting": "interior",
+      "building": "Death House",
+      "description": "Dusty shelves hold folded sheets, blankets and old soap. A cobwebbed broom leans against the far wall.",
+      "exits": {
+        "balcony": {
+          "to": "dh_balcony",
+          "miles": 0.01
+        }
+      },
+      "items": [],
+      "hidden": null,
+      "entries": {
+        "dh_balcony": [
+          0.25,
+          0.08
+        ]
+      }
+    },
+    "dh_nursemaid": {
+      "name": "Nursemaid's Suite",
+      "short": "DNS",
+      "area": "barovia",
+      "setting": "interior",
+      "building": "Death House",
+      "description": "A once-elegant bedroom with a large bed and an empty wardrobe; a tall mirror in a frame carved like ivy and berries hangs beside it. Through stained-glass doors lies a nursery where a crib stands under a black shroud, holding a tightly wrapped bundle. A balcony overlooks the street.",
+      "exits": {
+        "balcony": {
+          "to": "dh_balcony",
+          "miles": 0.01
+        },
+        "mirror": {
+          "to": "dh_attic_hall",
+          "miles": 0.01,
+          "locked": "Just a tall mirror on the wall.",
+          "secret": true
+        }
+      },
+      "items": [],
+      "hidden": {
+        "dc": 15,
+        "items": [],
+        "gold": 0,
+        "unlock": [
+          [
+            "dh_nursemaid",
+            "mirror"
+          ],
+          [
+            "dh_attic_hall",
+            "nursery"
+          ]
+        ],
+        "text": "There are eyeballs carved among the berries of the mirror frame. Behind it, the wall pushes open on a narrow staircase to the attic."
+      },
+      "entries": {
+        "dh_balcony": [
+          0.45,
+          0.08
+        ],
+        "dh_attic_hall": [
+          0.66,
+          0.08
+        ]
+      }
+    },
+    "dh_attic_hall": {
+      "name": "Attic Hall",
+      "short": "DAH",
+      "area": "barovia",
+      "setting": "interior",
+      "building": "Death House",
+      "description": "A bare hall choked with dust and cobwebs. Doors lead off to small rooms; one is held shut with a heavy padlock.",
+      "exits": {
+        "balcony": {
+          "to": "dh_balcony",
+          "miles": 0.01,
+          "locked": "Only panelled wall here, as far as you can tell.",
+          "secret": true
+        },
+        "nursery": {
+          "to": "dh_nursemaid",
+          "miles": 0.01,
+          "locked": "Only panelled wall here, as far as you can tell.",
+          "secret": true
+        },
+        "bedroom": {
+          "to": "dh_spare_bedroom",
+          "miles": 0.01
+        },
+        "storage": {
+          "to": "dh_attic_storage",
+          "miles": 0.01
+        },
+        "small": {
+          "to": "dh_spare_bedroom2",
+          "miles": 0.01
+        },
+        "children": {
+          "to": "dh_childrens_room",
+          "miles": 0.01,
+          "locked": "The door is held shut with a heavy padlock."
+        }
+      },
+      "items": [],
+      "hidden": null,
+      "trap": {
+        "when": "denied",
+        "save": "dex",
+        "dc": 15,
+        "damage": "2d10",
+        "type": "slashing",
+        "text": "The doorway back down is gone - in its place scythe-blades swing in a steady, hungry rhythm, and you have to throw yourself through."
+      },
+      "entries": {
+        "dh_balcony": [
+          0.08,
+          0.78
+        ],
+        "dh_nursemaid": [
+          0.34,
+          0.92
+        ],
+        "dh_spare_bedroom": [
+          0.4,
+          0.92
+        ],
+        "dh_attic_storage": [
+          0.61,
+          0.92
+        ],
+        "dh_spare_bedroom2": [
+          0.47,
+          0.92
+        ],
+        "dh_childrens_room": [
+          0.5,
+          0.92
+        ]
+      }
+    },
+    "dh_spare_bedroom": {
+      "name": "Spare Bedroom",
+      "short": "DSB",
+      "area": "barovia",
+      "setting": "interior",
+      "building": "Death House",
+      "description": "A dust-choked room with a slender bed, a nightstand, a small iron stove, a writing desk and an empty wardrobe beside a rocking chair. A smiling doll in a lacy yellow dress sits in the window box, cobwebs draped over it like a veil.",
+      "exits": {
+        "hall": {
+          "to": "dh_attic_hall",
+          "miles": 0.01
+        }
+      },
+      "items": [
+        {
+          "id": "yellow_doll",
+          "qty": 1
+        }
+      ],
+      "hidden": null,
+      "entries": {
+        "dh_attic_hall": [
+          0.6,
+          0.08
+        ]
+      }
+    },
+    "dh_attic_storage": {
+      "name": "Attic Storage Room",
+      "short": "DAS",
+      "area": "barovia",
+      "setting": "interior",
+      "building": "Death House",
+      "description": "Old furniture draped in dusty white sheets: chairs, coat racks, mirrors, dress mannequins. Under a sheet near the iron stove sits an unlocked trunk holding the skeleton of a woman wrapped in a bloodstained bedsheet - the family's nursemaid, stabbed many times.",
+      "exits": {
+        "hall": {
+          "to": "dh_attic_hall",
+          "miles": 0.01
+        },
+        "east": {
+          "to": "dh_secret_stairs",
+          "miles": 0.01,
+          "locked": "A bare plank wall.",
+          "secret": true
+        }
+      },
+      "items": [],
+      "hidden": null,
+      "trap": {
+        "when": "denied",
+        "save": "dex",
+        "dc": 10,
+        "damage": "2d6",
+        "type": "piercing",
+        "text": "The rotted walls split and a swarm of rats pours out of them, biting as you push through."
+      },
+      "entries": {
+        "dh_attic_hall": [
+          0.39,
+          0.08
+        ],
+        "dh_secret_stairs": [
+          0.5,
+          0.92
+        ]
+      }
+    },
+    "dh_spare_bedroom2": {
+      "name": "Small Spare Bedroom",
+      "short": "DSB2",
+      "area": "barovia",
+      "setting": "interior",
+      "building": "Death House",
+      "description": "A web-filled room with a slender bed, a nightstand, a rocking chair, an empty wardrobe and a small iron stove.",
+      "exits": {
+        "hall": {
+          "to": "dh_attic_hall",
+          "miles": 0.01
+        }
+      },
+      "items": [],
+      "hidden": null,
+      "entries": {
+        "dh_attic_hall": [
+          0.53,
+          0.08
+        ]
+      }
+    },
+    "dh_childrens_room": {
+      "name": "Children's Room",
+      "short": "DCR",
+      "area": "barovia",
+      "setting": "interior",
+      "building": "Death House",
+      "description": "A bricked-up window between two small beds. By the door stand a toy chest painted with windmills and a dollhouse - a perfect copy of this dreary house. Everything is draped in cobwebs. In the middle of the floor lie two small skeletons in tattered clothes you recognise; the smaller one cradles a stuffed doll.",
+      "exits": {
+        "hall": {
+          "to": "dh_attic_hall",
+          "miles": 0.01,
+          "locked": "The padlock is fastened on the outside."
+        }
+      },
+      "items": [
+        {
+          "id": "dollhouse",
+          "qty": 1
+        },
+        {
+          "id": "rose_remains",
+          "qty": 1
+        },
+        {
+          "id": "thorn_remains",
+          "qty": 1
+        }
+      ],
+      "hidden": null,
+      "uses": {
+        "dollhouse": {
+          "check": {
+            "abil": "wis",
+            "dc": 15,
+            "fail": "Tiny doors, tiny rooms... if there is a secret here, you miss it."
+          },
+          "text": "Inside the dollhouse you find every one of the house's secret doors in miniature - including one in the attic storeroom wall that opens on a tiny spiral stair going down and down.",
+          "unlock": [
+            [
+              "dh_attic_storage",
+              "east"
+            ],
+            [
+              "dh_secret_stairs",
+              "attic"
+            ]
+          ]
+        },
+        "dh_iron_key": {
+          "text": "The key turns in the padlock from inside. The door swings open.",
+          "unlock": [
+            [
+              "dh_childrens_room",
+              "hall"
+            ],
+            [
+              "dh_attic_hall",
+              "children"
+            ]
+          ]
+        }
+      },
+      "entries": {
+        "dh_attic_hall": [
+          0.5,
+          0.08
+        ]
+      }
+    },
+    "dh_secret_stairs": {
+      "name": "Secret Stairs",
+      "short": "DSP",
+      "area": "barovia",
+      "setting": "interior",
+      "building": "Death House",
+      "description": "A narrow spiral staircase of creaking wood inside a five-foot shaft of mortared stone, dropping fifty feet past the floors of the house to the earth below. Thick cobwebs cut your sight to a few feet.",
+      "exits": {
+        "attic": {
+          "to": "dh_attic_storage",
+          "miles": 0.01,
+          "locked": "A bare plank wall.",
+          "secret": true
+        },
+        "down": {
+          "to": "dh_dungeon_access",
+          "miles": 0.01
+        }
+      },
+      "items": [],
+      "hidden": null,
+      "entries": {
+        "dh_attic_storage": [
+          0.5,
+          0.08
+        ],
+        "dh_dungeon_access": [
+          0.52,
+          0.08
+        ]
+      }
+    },
+    "dh_dungeon_access": {
+      "name": "Dungeon Level Access",
+      "short": "DLA",
+      "area": "barovia",
+      "setting": "interior",
+      "building": "Death House",
+      "description": "The spiral stair ends in a narrow earthen tunnel, timber-braced every five feet, that runs south and branches east and west. Centuries-old footprints cover the dirt floor. From somewhere comes an endless, eerie chanting.",
+      "exits": {
+        "up": {
+          "to": "dh_secret_stairs",
+          "miles": 0.01
+        },
+        "crypts": {
+          "to": "dh_family_crypts",
+          "miles": 0.01
+        },
+        "west": {
+          "to": "dh_initiates",
+          "miles": 0.01
+        },
+        "south": {
+          "to": "dh_dining_hall",
+          "miles": 0.01
+        }
+      },
+      "items": [],
+      "hidden": null,
+      "entries": {
+        "dh_secret_stairs": [
+          0.48,
+          0.92
+        ],
+        "dh_family_crypts": [
+          0.92,
+          0.26
+        ],
+        "dh_initiates": [
+          0.92,
+          0.22
+        ],
+        "dh_dining_hall": [
+          0.92,
+          0.89
+        ]
+      }
+    },
+    "dh_family_crypts": {
+      "name": "Family Crypts",
+      "short": "DFC",
+      "area": "barovia",
+      "setting": "interior",
+      "building": "Death House",
+      "description": "Six crypts hewn from the earth, each meant to be sealed with a stone slab. Two stand open and empty, one slab etched Walter Durst. The rest are sealed and etched with names: Gustav Durst, Elisabeth Durst, Rosavalda Durst, Thornboldt Durst. Behind them wait empty coffins on stone biers.",
+      "exits": {
+        "tunnel": {
+          "to": "dh_dungeon_access",
+          "miles": 0.01
+        }
+      },
+      "items": [],
+      "hidden": null,
+      "uses": {
+        "rose_remains": {
+          "check": {
+            "abil": "str",
+            "dc": 15,
+            "fail": "Rosavalda's slab grinds an inch and stops. (A crowbar would help.)"
+          },
+          "text": "You heave Rosavalda's slab aside and lay the girl's bones in her coffin.",
+          "frees": [
+            "rose_ghost",
+            "rose_illusion"
+          ]
+        },
+        "thorn_remains": {
+          "check": {
+            "abil": "str",
+            "dc": 15,
+            "fail": "Thornboldt's slab will not shift. (A crowbar would help.)"
+          },
+          "text": "You drag Thornboldt's slab away and lay the boy's bones, and his doll, in his coffin.",
+          "frees": [
+            "thorn_ghost",
+            "thorn_illusion"
+          ]
+        }
+      },
+      "entries": {
+        "dh_dungeon_access": [
+          0.08,
+          0.74
+        ]
+      }
+    },
+    "dh_initiates": {
+      "name": "Cult Initiates' Quarters",
+      "short": "DIQ",
+      "area": "barovia",
+      "setting": "interior",
+      "building": "Death House",
+      "description": "A wooden table and four chairs at the east end; to the west, four alcoves of mouldy straw pallets.",
+      "exits": {
+        "tunnel": {
+          "to": "dh_dungeon_access",
+          "miles": 0.01
+        },
+        "well": {
+          "to": "dh_well",
+          "miles": 0.01
+        }
+      },
+      "items": [],
+      "hidden": null,
+      "entries": {
+        "dh_dungeon_access": [
+          0.08,
+          0.78
+        ],
+        "dh_well": [
+          0.59,
+          0.92
+        ]
+      }
+    },
+    "dh_well": {
+      "name": "Well and Cultist Quarters",
+      "short": "DWC",
+      "area": "barovia",
+      "setting": "interior",
+      "building": "Death House",
+      "description": "A four-foot well shaft with a low stone lip drops thirty feet to a flooded cistern; a bucket hangs from a pulley. Five side rooms held the senior cultists - each a mouldy bed and a padlocked wooden chest.",
+      "exits": {
+        "quarters": {
+          "to": "dh_initiates",
+          "miles": 0.01
+        },
+        "west": {
+          "to": "dh_spiked_pit",
+          "miles": 0.01
+        }
+      },
+      "items": [],
+      "hidden": {
+        "dc": 15,
+        "items": [
+          {
+            "id": "moss_agate",
+            "qty": 3
+          },
+          {
+            "id": "carnelian_eyepatch",
+            "qty": 1
+          },
+          {
+            "id": "silver_hairbrush",
+            "qty": 1
+          },
+          {
+            "id": "silvered_shortsword",
+            "qty": 1
+          }
+        ],
+        "gold": 17,
+        "text": "You pick the rusty padlocks one by one: a skin pouch of coins, three moss agates in black cloth, a leather eyepatch set with a carnelian, an ivory hairbrush with silver bristles and a silvered shortsword."
+      },
+      "entries": {
+        "dh_initiates": [
+          0.41,
+          0.08
+        ],
+        "dh_spiked_pit": [
+          0.16,
+          0.92
+        ]
+      }
+    },
+    "dh_spiked_pit": {
+      "name": "Hidden Spiked Pit",
+      "short": "DPT",
+      "area": "barovia",
+      "setting": "interior",
+      "building": "Death House",
+      "description": "A tunnel heading west, where the chanting grows louder. Here, oddly, the footprints in the dirt stop.",
+      "exits": {
+        "east": {
+          "to": "dh_well",
+          "miles": 0.01
+        },
+        "west": {
+          "to": "dh_stairs_down",
+          "miles": 0.01
+        }
+      },
+      "items": [],
+      "hidden": {
+        "dc": 15,
+        "items": [],
+        "gold": 0,
+        "text": "Rotted planks under a skin of dirt: a ten-foot pit with sharpened stakes. You step around it."
+      },
+      "trap": {
+        "spot": 15,
+        "avoid_if_searched": true,
+        "save": "dex",
+        "dc": 15,
+        "half": false,
+        "damage": "1d6+2d10",
+        "type": "piercing",
+        "text": "The floor gives way under rotten planks and you drop onto sharpened stakes.",
+        "spotted_text": "The footprints stop for a reason - you spot a pit hidden under rotted planks and step around it."
+      },
+      "entries": {
+        "dh_well": [
+          0.84,
+          0.08
+        ],
+        "dh_stairs_down": [
+          0.56,
+          0.92
+        ]
+      }
+    },
+    "dh_dining_hall": {
+      "name": "Dining Hall and Larder",
+      "short": "DDH",
+      "area": "barovia",
+      "setting": "interior",
+      "building": "Death House",
+      "description": "A plain table between long benches; mouldy human bones from the cult's banquets litter the dirt floor. A dark alcove opens in the middle of the south wall.",
+      "exits": {
+        "north": {
+          "to": "dh_dungeon_access",
+          "miles": 0.01
+        },
+        "south": {
+          "to": "dh_ghoul_crossing",
+          "miles": 0.01
+        }
+      },
+      "items": [],
+      "hidden": null,
+      "entries": {
+        "dh_dungeon_access": [
+          0.08,
+          0.11
+        ],
+        "dh_ghoul_crossing": [
+          0.43,
+          0.92
+        ]
+      }
+    },
+    "dh_ghoul_crossing": {
+      "name": "Ghoulish Crossing",
+      "short": "DGC",
+      "area": "barovia",
+      "setting": "interior",
+      "building": "Death House",
+      "description": "A four-way tunnel intersection. The chanting is louder to the north and west, and the earth here looks oddly churned.",
+      "exits": {
+        "north": {
+          "to": "dh_dining_hall",
+          "miles": 0.01
+        },
+        "west": {
+          "to": "dh_stairs_down",
+          "miles": 0.01
+        },
+        "east": {
+          "to": "dh_shrine",
+          "miles": 0.01
+        },
+        "south": {
+          "to": "dh_leaders_den",
+          "miles": 0.01
+        }
+      },
+      "items": [],
+      "hidden": null,
+      "entries": {
+        "dh_dining_hall": [
+          0.57,
+          0.08
+        ],
+        "dh_stairs_down": [
+          0.24,
+          0.92
+        ],
+        "dh_shrine": [
+          0.08,
+          0.43
+        ],
+        "dh_leaders_den": [
+          0.27,
+          0.92
+        ]
+      }
+    },
+    "dh_stairs_down": {
+      "name": "Stairs Down",
+      "short": "DSD",
+      "area": "barovia",
+      "setting": "interior",
+      "building": "Death House",
+      "description": "The top of a twenty-foot staircase. There is no doubt now: the chanting comes from somewhere below.",
+      "exits": {
+        "east": {
+          "to": "dh_spiked_pit",
+          "miles": 0.01
+        },
+        "crossing": {
+          "to": "dh_ghoul_crossing",
+          "miles": 0.01
+        },
+        "down": {
+          "to": "dh_reliquary",
+          "miles": 0.02
+        }
+      },
+      "items": [],
+      "hidden": null,
+      "entries": {
+        "dh_spiked_pit": [
+          0.44,
+          0.08
+        ],
+        "dh_ghoul_crossing": [
+          0.76,
+          0.08
+        ],
+        "dh_reliquary": [
+          0.92,
+          0.24
+        ]
+      }
+    },
+    "dh_shrine": {
+      "name": "Darklord's Shrine",
+      "short": "DLS",
+      "area": "barovia",
+      "setting": "interior",
+      "building": "Death House",
+      "description": "Mouldy skeletons hang from rusty shackles on every wall. In a wide alcove in the south wall stands a painted wooden statue of a gaunt, pale man in a black cloak, one hand on a wolf at his side, the other holding a smoky-grey crystal orb.",
+      "exits": {
+        "west": {
+          "to": "dh_ghoul_crossing",
+          "miles": 0.01
+        },
+        "east": {
+          "to": "dh_trapdoor",
+          "miles": 0.01,
+          "locked": "A wall of packed clay.",
+          "secret": true
+        }
+      },
+      "items": [
+        {
+          "id": "crystal_orb",
+          "qty": 1,
+          "guarded_by": "cult_shadows"
+        }
+      ],
+      "hidden": {
+        "dc": 10,
+        "items": [],
+        "gold": 0,
+        "unlock": [
+          [
+            "dh_shrine",
+            "east"
+          ],
+          [
+            "dh_trapdoor",
+            "west"
+          ]
+        ],
+        "text": "Under a layer of clay in the east wall you find a rotted wooden door. It pulls open on stone stairs climbing to a landing."
+      },
+      "entries": {
+        "dh_ghoul_crossing": [
+          0.92,
+          0.57
+        ],
+        "dh_trapdoor": [
+          0.08,
+          0.92
+        ]
+      }
+    },
+    "dh_trapdoor": {
+      "name": "Hidden Trapdoor",
+      "short": "DHT",
+      "area": "barovia",
+      "setting": "interior",
+      "building": "Death House",
+      "description": "A small landing with a low plank ceiling, and a wooden trapdoor set into it, bolted shut from this side.",
+      "exits": {
+        "west": {
+          "to": "dh_shrine",
+          "miles": 0.01,
+          "locked": "A rotted wooden door, stuck fast.",
+          "secret": true
+        },
+        "up": {
+          "to": "dh_den",
+          "miles": 0.01,
+          "locked": "The trapdoor is bolted shut."
+        }
+      },
+      "items": [
+        {
+          "id": "trapdoor_bolt",
+          "qty": 1
+        }
+      ],
+      "hidden": null,
+      "uses": {
+        "trapdoor_bolt": {
+          "text": "You draw the bolt and push the trapdoor up into the den of wolves. It will stay a way in and out now.",
+          "unlock": [
+            [
+              "dh_trapdoor",
+              "up"
+            ],
+            [
+              "dh_den",
+              "trapdoor"
+            ]
+          ]
+        }
+      },
+      "entries": {
+        "dh_shrine": [
+          0.92,
+          0.08
+        ],
+        "dh_den": [
+          0.08,
+          0.41
+        ]
+      }
+    },
+    "dh_leaders_den": {
+      "name": "Cult Leaders' Den",
+      "short": "DLD",
+      "area": "barovia",
+      "setting": "interior",
+      "building": "Death House",
+      "description": "A chandelier hangs over a table with two high-backed chairs, an empty clay jug and two flagons. Iron candlesticks stand in two corners. A door waits in the southwest corner.",
+      "exits": {
+        "north": {
+          "to": "dh_ghoul_crossing",
+          "miles": 0.01
+        },
+        "quarters": {
+          "to": "dh_leaders_quarters",
+          "miles": 0.01
+        }
+      },
+      "items": [],
+      "hidden": null,
+      "entries": {
+        "dh_ghoul_crossing": [
+          0.73,
+          0.08
+        ],
+        "dh_leaders_quarters": [
+          0.71,
+          0.92
+        ]
+      }
+    },
+    "dh_leaders_quarters": {
+      "name": "Cult Leaders' Quarters",
+      "short": "DLQ",
+      "area": "barovia",
+      "setting": "interior",
+      "building": "Death House",
+      "description": "A big wood-framed bed with a rotted feather mattress, a wardrobe of old robes, iron candlesticks, an open crate of torches and candles, and at the foot of the bed an unlocked wooden footlocker.",
+      "exits": {
+        "den": {
+          "to": "dh_leaders_den",
+          "miles": 0.01
+        }
+      },
+      "items": [
+        {
+          "id": "cloak_of_protection",
+          "qty": 1,
+          "guarded_by": "gustav_ghost"
+        },
+        {
+          "id": "potion_healing",
+          "qty": 4,
+          "guarded_by": "gustav_ghost"
+        },
+        {
+          "id": "chain_shirt",
+          "qty": 1,
+          "guarded_by": "elisabeth_ghost"
+        },
+        {
+          "id": "alchemist_fire",
+          "qty": 1,
+          "guarded_by": "elisabeth_ghost"
+        },
+        {
+          "id": "bullseye_lantern",
+          "qty": 1,
+          "guarded_by": "elisabeth_ghost"
+        },
+        {
+          "id": "lockpicks",
+          "qty": 1,
+          "guarded_by": "gustav_ghost"
+        },
+        {
+          "id": "yellow_spellbook",
+          "qty": 1,
+          "guarded_by": "gustav_ghost"
+        },
+        {
+          "id": "torch",
+          "qty": 3
+        }
+      ],
+      "hidden": null,
+      "entries": {
+        "dh_leaders_den": [
+          0.29,
+          0.08
+        ]
+      }
+    },
+    "dh_reliquary": {
+      "name": "Reliquary",
+      "short": "DRQ",
+      "area": "barovia",
+      "setting": "interior",
+      "building": "Death House",
+      "description": "A dozen voices chant here, over and over: \"He is the Ancient. He is the Land.\" Thirteen niches in the walls hold the cult's worthless relics. One tunnel runs west; the southernmost slopes down into murky water.",
+      "exits": {
+        "up": {
+          "to": "dh_stairs_down",
+          "miles": 0.02
+        },
+        "west": {
+          "to": "dh_prison",
+          "miles": 0.01
+        },
+        "south": {
+          "to": "dh_portcullis",
+          "miles": 0.01
+        }
+      },
+      "items": [
+        {
+          "id": "cult_relics",
+          "qty": 1
+        }
+      ],
+      "hidden": {
+        "dc": 14,
+        "items": [
+          {
+            "id": "idol_of_torpor",
+            "qty": 1
+          }
+        ],
+        "gold": 0,
+        "text": "Behind the shrunken halfling head, a fourteenth niche nobody mentions: a small stone figure curled as if asleep."
+      },
+      "entries": {
+        "dh_stairs_down": [
+          0.08,
+          0.76
+        ],
+        "dh_prison": [
+          0.5,
+          0.92
+        ],
+        "dh_portcullis": [
+          0.37,
+          0.92
+        ]
+      }
+    },
+    "dh_prison": {
+      "name": "Prison",
+      "short": "DPR",
+      "area": "barovia",
+      "setting": "interior",
+      "building": "Death House",
+      "description": "Alcoves with rusty shackles on their back walls. In one cell hangs a human skeleton in a tattered black robe.",
+      "exits": {
+        "east": {
+          "to": "dh_reliquary",
+          "miles": 0.01
+        },
+        "south": {
+          "to": "dh_ritual_chamber",
+          "miles": 0.01,
+          "locked": "Packed earth and timber.",
+          "secret": true
+        }
+      },
+      "items": [],
+      "hidden": {
+        "dc": 15,
+        "items": [
+          {
+            "id": "gold_ring",
+            "qty": 1
+          }
+        ],
+        "gold": 0,
+        "unlock": [
+          [
+            "dh_prison",
+            "south"
+          ],
+          [
+            "dh_ritual_chamber",
+            "prison"
+          ]
+        ],
+        "text": "On the robed skeleton - a cultist who questioned the faith - you find a gold ring. Behind it, the south wall pulls open on a passage to a sunken chamber."
+      },
+      "entries": {
+        "dh_reliquary": [
+          0.5,
+          0.08
+        ],
+        "dh_ritual_chamber": [
+          0.39,
+          0.92
+        ]
+      }
+    },
+    "dh_portcullis": {
+      "name": "Portcullis",
+      "short": "DPC",
+      "area": "barovia",
+      "setting": "interior",
+      "building": "Death House",
+      "description": "The tunnel slopes into two feet of murky water and ends at a rusty iron portcullis. Beyond it you glimpse a sunken stone room.",
+      "exits": {
+        "north": {
+          "to": "dh_reliquary",
+          "miles": 0.01
+        },
+        "chamber": {
+          "to": "dh_ritual_chamber",
+          "miles": 0.01,
+          "locked": "The rusty portcullis will not lift. (Its wheel is on the far side.)"
+        }
+      },
+      "items": [],
+      "hidden": null,
+      "entries": {
+        "dh_reliquary": [
+          0.63,
+          0.08
+        ],
+        "dh_ritual_chamber": [
+          0.53,
+          0.92
+        ]
+      }
+    },
+    "dh_ritual_chamber": {
+      "name": "Ritual Chamber",
+      "short": "DRC",
+      "area": "barovia",
+      "setting": "interior",
+      "building": "Death House",
+      "description": "A forty-foot sunken room with featureless pillars, murky water over most of the floor and dry stone ledges along the walls. In the middle, stairs rise to an octagonal dais where rusty chains dangle above a stone altar carved with grasping ghouls and stained with old blood. A breach in the west wall opens on a cave heaped with refuse. A wooden wheel is half-sunk in the east wall.",
+      "exits": {
+        "portcullis": {
+          "to": "dh_portcullis",
+          "miles": 0.01,
+          "locked": "The portcullis is down."
+        },
+        "prison": {
+          "to": "dh_prison",
+          "miles": 0.01,
+          "locked": "Featureless stone.",
+          "secret": true
+        }
+      },
+      "items": [
+        {
+          "id": "ritual_altar",
+          "qty": 1
+        },
+        {
+          "id": "portcullis_wheel",
+          "qty": 1
+        }
+      ],
+      "hidden": null,
+      "uses": {
+        "portcullis_wheel": {
+          "text": "You heave the wheel round. Hidden chains rattle and the portcullis grinds up.",
+          "unlock": [
+            [
+              "dh_ritual_chamber",
+              "portcullis"
+            ],
+            [
+              "dh_portcullis",
+              "chamber"
+            ]
+          ]
+        },
+        "ritual_altar": {
+          "text": "You climb the dais. The chanting swells and thirteen black-robed figures appear on the ledges, holding torches of black fire, their faces empty voids. \"One must die!\" they chant. \"One must die! One must die!\" (A life must end on this altar - take one here, or walk away and defy them.)",
+          "sacrifice": true,
+          "wakes_on_leave": [
+            "lorghoth"
+          ],
+          "wake_text": "You turn from the altar. The chant changes: \"Lorghoth the Decayer, we awaken thee!\" The refuse heap in the west breach heaves itself up and shambles toward you.",
+          "done_text": "The voids watch you from the ledges. \"One must die.\""
+        }
+      },
+      "entries": {
+        "dh_portcullis": [
+          0.47,
+          0.08
+        ],
+        "dh_prison": [
+          0.61,
+          0.08
+        ]
+      }
     }
   },
   "characters": {
@@ -19582,9 +21447,6 @@
         "characters": {
           "oswin": [
             "Oswin the gravekeeper reported scratching beneath the graves the night the coffer vanished."
-          ],
-          "lady_ysolde": [
-            "As an acolyte I served at Hollow House. Lady Ysolde kept black candles that never burned down. I was glad when I was sent away."
           ],
           "captain_varn": [
             "Captain Varn's guards will not go into the crypt. I do not blame them."
@@ -19992,7 +21854,8 @@
         "flaw": "Never gives a straight answer.",
         "speech": "Riddles, old proverbs, calls people 'duckling'.",
         "secrets": [
-          "She knows the heart-locket in the cellar can only be broken by Hollow blood, and that Ysolde wants to possess the last heir's body."
+          "The fog beyond the fork is not weather. It takes travellers to a village called Barovia, under a lord who does not die, and lets few back.",
+          "In Barovia stands a row house locals call Death House. A cult once lived in it, and the house still hungers for visitors."
         ],
         "type": "mystic",
         "combat_class": "druid",
@@ -20039,25 +21902,22 @@
       "hostile_line": "The mist remembers what you do, duckling.",
       "memories": {
         "characters": {
-          "lady_ysolde": [
-            "Lady Ysolde Hollow bound her heart into a locket in her cellar shrine. Her shade walks the house and the mist. She is waiting for her blood to come home."
-          ],
-          "tamsin": [
-            "A little ghost girl, Tamsin Hollow, still plays in the manor. She is not dangerous - she is frightened of her great-grandmother."
-          ],
           "elder_fennick": [
             "My brother Fennick is elder in Reedwater. He frets about the Jade Toad stolen by the frog-chief."
           ],
           "sister_maren": [
             "Maren served at the manor as a girl. She saw the black candles too."
+          ],
+          "rose_illusion": [
+            "Travellers who come back from the fog talk of two children crying in an empty street. Never follow crying children into a house, duckling."
           ]
         },
         "locations": {
-          "hollow_house": [
-            "The black armor by the cellar door is no statue. It guards the shrine and moves for no one but a Hollow."
-          ],
           "greymist_road": [
             "The mist thickens at dusk. Those who follow lights in it do not come back."
+          ],
+          "barovia_village": [
+            "Past the fog lies Barovia: tall dark houses, closed shops, a tavern shut tight. The fog lets you in easily enough."
           ]
         }
       },
@@ -20072,217 +21932,6 @@
       "pos": [
         0.58,
         0.45
-      ]
-    },
-    "tamsin": {
-      "name": "Tamsin Hollow",
-      "kind": "npc",
-      "race": "Ghost",
-      "class": "Child Spirit",
-      "location": "hollow_house",
-      "description": "A translucent girl of nine in a nightgown, clutching a rag doll, always half-hidden behind a banister.",
-      "fixed": {
-        "temperament": "shy, lonely, frightened",
-        "values": {
-          "volatility": 5,
-          "power": 1,
-          "courage": 2,
-          "greed": 0,
-          "honesty": 9,
-          "loyalty": 8,
-          "trust": 5
-        },
-        "ideal": "Wants someone to play with and to finally sleep.",
-        "bond": "Her doll, Button.",
-        "flaw": "Hides when scared.",
-        "speech": "Whispers, childlike, talks to her doll as if it answers.",
-        "secrets": [
-          "Knows the heart locket sits in the cellar shrine and that Grandmother Ysolde guards it.",
-          "The black armor only lets Hollow family pass, but it can be beaten."
-        ],
-        "type": "child"
-      },
-      "abilities": {
-        "str": 1,
-        "dex": 12,
-        "con": 10,
-        "int": 10,
-        "wis": 12,
-        "cha": 14
-      },
-      "ac": 11,
-      "max_hp": 10,
-      "attacks": [],
-      "inventory": [],
-      "attitude": 10,
-      "greeting": "*peeks from behind the banister* ...Are you here to play? Button says you look nice.",
-      "hostile_line": "*vanishes with a sob*",
-      "memories": {
-        "characters": {
-          "lady_ysolde": [
-            "Grandmother Ysolde is in the cellar. She is cold and she wants to be warm again. She says when family comes home she'll wear them like a new dress."
-          ],
-          "hollow_armor": [
-            "The big black armor won't let anyone into the cellar. It hit a man once. He didn't get up."
-          ]
-        },
-        "locations": {
-          "hollow_house": [
-            "This was my house. I died of fever when I was nine. I'm not allowed to leave."
-          ],
-          "hollow_cellar": [
-            "Grandmother's heart is in a little silver locket in the cellar. It goes thump, thump."
-          ]
-        }
-      },
-      "bound": "Tamsin's spirit cannot leave Hollow House.",
-      "short": "TH",
-      "skills": {
-        "insight": 1
-      },
-      "pos": [
-        0.82,
-        0.24
-      ]
-    },
-    "hollow_armor": {
-      "name": "Hollow Sentinel",
-      "kind": "monster",
-      "race": "Construct",
-      "class": "Animated Armor",
-      "location": "hollow_house",
-      "description": "A suit of black plate with a serpent crest. The visor is empty. It stands motionless before the cellar door.",
-      "fixed": {
-        "temperament": "silent, obedient to its binding",
-        "values": {
-          "volatility": 10,
-          "power": 5,
-          "courage": 10,
-          "greed": 0,
-          "honesty": 0,
-          "loyalty": 10,
-          "trust": 0
-        },
-        "type": "monster"
-      },
-      "abilities": {
-        "str": 14,
-        "dex": 11,
-        "con": 13,
-        "int": 1,
-        "wis": 3,
-        "cha": 1
-      },
-      "ac": 18,
-      "max_hp": 22,
-      "start_distance": 5,
-      "attacks": [
-        {
-          "name": "Slam",
-          "to_hit": 4,
-          "damage": "1d6+2",
-          "range": 5
-        }
-      ],
-      "inventory": [],
-      "attitude": -40,
-      "talkable": false,
-      "aggressive": false,
-      "blocks_exit": "cellar",
-      "greeting": "*the armor does not move*",
-      "hostile_line": "*the empty helm turns toward you*",
-      "memories": {
-        "characters": {},
-        "locations": {
-          "hollow_house": [
-            "Guard the cellar door. Let none pass."
-          ]
-        }
-      },
-      "short": "HOS",
-      "skills": {
-        "insight": -4
-      },
-      "pos": [
-        0.5,
-        0.78
-      ]
-    },
-    "lady_ysolde": {
-      "name": "Lady Ysolde Hollow",
-      "kind": "monster",
-      "race": "Undead",
-      "class": "Shade",
-      "location": "hollow_cellar",
-      "description": "A tall woman of grey smoke in a high-collared gown, her face beautiful and hungry, hovering over the shrine basin.",
-      "fixed": {
-        "temperament": "proud, manipulative, terrified of oblivion",
-        "values": {
-          "volatility": 5,
-          "power": 7,
-          "courage": 4,
-          "greed": 8,
-          "honesty": 2,
-          "loyalty": 1,
-          "trust": 1
-        },
-        "speech": "Aristocratic, silky, condescending, calls the living 'little candle'.",
-        "secrets": [
-          "Her soul is bound in the heart-locket on the shrine; if it is broken by Hollow blood she ends.",
-          "She means to possess her last living descendant's body.",
-          "She will attack anyone who tries to take the locket."
-        ],
-        "type": "spirit"
-      },
-      "abilities": {
-        "str": 1,
-        "dex": 14,
-        "con": 11,
-        "int": 12,
-        "wis": 10,
-        "cha": 15
-      },
-      "ac": 12,
-      "max_hp": 18,
-      "start_distance": 15,
-      "attacks": [
-        {
-          "name": "Life Drain",
-          "to_hit": 4,
-          "damage": "2d6",
-          "range": 5
-        }
-      ],
-      "inventory": [],
-      "attitude": -50,
-      "talkable": true,
-      "aggressive": false,
-      "greeting": "A visitor. How long it has been since anything warm came down those stairs, little candle.",
-      "hostile_line": "You will be cold soon, little candle.",
-      "memories": {
-        "characters": {
-          "tamsin": [
-            "My great-granddaughter Tamsin still hides upstairs. Useless child; she died too young to be of use."
-          ],
-          "sister_maren": [
-            "A girl from the Dawn temple once served here. She saw too much and was sent away."
-          ]
-        },
-        "locations": {
-          "hollow_cellar": [
-            "I bound my heart into the locket on this shrine forty years ago. Death cannot take me while it beats.",
-            "Only my own blood could break it. So I wait for my blood to come home, and when it does, I shall be warm again."
-          ]
-        }
-      },
-      "bound": "Ysolde's shade is bound to her shrine.",
-      "short": "LYH",
-      "skills": {
-        "insight": 2
-      },
-      "pos": [
-        0.5,
-        0.55
       ]
     },
     "elder_fennick": {
@@ -21165,9 +22814,6 @@
             "I came to this keep as a bride forty years ago, when there were still dances in the long gallery. Now half the rooms are shut against the damp.",
             "The old priests who bound the dead under Harrowgate first swore the covenant in this hall, before the King's grandfather. The tithe has been paid every season since.",
             "Old Father Aubrey, who kept the temple before Sister Maren, told me that if the tithe is ever late the dead come to collect it themselves."
-          ],
-          "hollow_house": [
-            "When I was a girl my family dined at Hollow House. Lady Ysolde lit only black candles and never ate a bite herself."
           ]
         }
       },
@@ -21317,74 +22963,6 @@
       "pos": [
         0.5,
         0.18
-      ]
-    },
-    "grey_maid": {
-      "name": "The Grey Maid",
-      "kind": "npc",
-      "generic": true,
-      "race": "Human (ghost)",
-      "class": "Servant Spirit",
-      "location": "hollow_house",
-      "description": "The translucent ghost of a young housemaid in a grey shift, hair floating as if underwater, eyes hollow and sad.",
-      "fixed": {
-        "temperament": "sorrowful, timid, faithful",
-        "values": {
-          "volatility": 2,
-          "power": 1,
-          "courage": 2,
-          "greed": 1,
-          "honesty": 8,
-          "loyalty": 9,
-          "trust": 3
-        },
-        "ideal": "Keep the house as the mistress wished.",
-        "bond": "The house; she cannot leave it.",
-        "flaw": "Still fears her dead mistress more than anything.",
-        "speech": "Whispers, breaks off mid-sentence, says 'm'lady' and 'm'lord'.",
-        "secrets": [],
-        "type": "spirit"
-      },
-      "abilities": {
-        "str": 3,
-        "dex": 12,
-        "con": 10,
-        "int": 10,
-        "wis": 12,
-        "cha": 10
-      },
-      "ac": 11,
-      "max_hp": 8,
-      "attacks": [
-        {
-          "name": "Chilling Touch",
-          "to_hit": 3,
-          "damage": "1d4",
-          "range": 5
-        }
-      ],
-      "inventory": [],
-      "attitude": 5,
-      "greeting": "...oh. A living guest. Forgive me, the house has not been aired in so long...",
-      "hostile_line": "Please... leave me be...",
-      "memories": {
-        "locations": {
-          "hollow_house": [
-            "I served Lady Ysolde. She scratched out the faces of every family portrait that ever defied her.",
-            "The little one still plays on the stairs. Hers are the only footprints in the dust.",
-            "The black armour at the cellar door was the mistress's own guard. It obeys family blood and nothing else.",
-            "In her last nights the mistress went down to the cellar and never let any of us follow."
-          ]
-        }
-      },
-      "bound": "The Grey Maid is bound to Hollow House and cannot leave.",
-      "short": "GM",
-      "skills": {
-        "insight": 3
-      },
-      "pos": [
-        0.66,
-        0.34
       ]
     },
     "marta_reedcutter": {
@@ -23782,6 +25360,1005 @@
         0.64,
         0.4
       ]
+    },
+    "rose_illusion": {
+      "name": "Rose Durst",
+      "short": "ROSE",
+      "kind": "npc",
+      "race": "Human",
+      "class": "Child",
+      "location": "barovia_village",
+      "pos": [
+        0.46,
+        0.5
+      ],
+      "description": "A ten-year-old girl in a violet cloak with a pointed hood, trying to hush her little brother.",
+      "fixed": {
+        "temperament": "brave for her brother, bossy, frightened underneath",
+        "values": {
+          "volatility": 5,
+          "power": 3,
+          "courage": 6,
+          "greed": 0,
+          "honesty": 9,
+          "loyalty": 9,
+          "trust": 6
+        },
+        "ideal": "Keep Thorn safe.",
+        "bond": "Her little brother Thorn.",
+        "flaw": "Likes being in charge.",
+        "speech": "A serious little girl doing her best grown-up voice.",
+        "secrets": [
+          "She is not real: the house made her from what it remembers, to lure people in. She does not know it, and vanishes if attacked or dragged inside.",
+          "Their parents, Gustav and Elisabeth, keep \"a monster\" locked in the basement. She has only heard it howl.",
+          "She believes there is a baby brother, Walter, up in the third-floor nursery."
+        ],
+        "type": "child"
+      },
+      "abilities": {
+        "str": 6,
+        "dex": 12,
+        "con": 8,
+        "int": 10,
+        "wis": 9,
+        "cha": 12
+      },
+      "ac": 10,
+      "max_hp": 1,
+      "attacks": [
+        {
+          "name": "Kick",
+          "to_hit": 0,
+          "damage": "1",
+          "range": 5
+        }
+      ],
+      "inventory": [],
+      "attitude": 30,
+      "greeting": "There's a monster in our house! Please - we won't go back in until it's gone.",
+      "hostile_line": "Go away! I'll tell Mother!",
+      "memories": {
+        "locations": {
+          "barovia_village": [
+            "That is our house, the tall brick one with the gate. The monster is in the basement."
+          ]
+        },
+        "characters": {
+          "thorn_illusion": [
+            "Thorn cries all the time. I have to be brave for both of us."
+          ]
+        }
+      },
+      "bound": "She will not leave the street outside her house.",
+      "skills": {
+        "insight": -1
+      }
+    },
+    "thorn_illusion": {
+      "name": "Thorn Durst",
+      "short": "THRN",
+      "kind": "npc",
+      "race": "Human",
+      "class": "Child",
+      "location": "barovia_village",
+      "pos": [
+        0.54,
+        0.52
+      ],
+      "description": "A weeping seven-year-old boy in a hooded coat, clutching a stuffed doll.",
+      "fixed": {
+        "temperament": "scared of everything",
+        "values": {
+          "volatility": 8,
+          "power": 1,
+          "courage": 1,
+          "greed": 0,
+          "honesty": 9,
+          "loyalty": 9,
+          "trust": 7
+        },
+        "ideal": "Never be left alone.",
+        "bond": "His sister Rose and his doll.",
+        "flaw": "Scared of his own shadow; weeps when things go wrong.",
+        "speech": "Sniffles, short sentences, hides behind Rose.",
+        "secrets": [
+          "He is not real either - an illusion of the house. The real Thorn died in the attic long ago.",
+          "He has heard the terrible howls from below."
+        ],
+        "type": "child"
+      },
+      "abilities": {
+        "str": 6,
+        "dex": 12,
+        "con": 8,
+        "int": 10,
+        "wis": 9,
+        "cha": 12
+      },
+      "ac": 10,
+      "max_hp": 1,
+      "attacks": [
+        {
+          "name": "Kick",
+          "to_hit": 0,
+          "damage": "1",
+          "range": 5
+        }
+      ],
+      "inventory": [],
+      "attitude": 30,
+      "greeting": "*sniff* ...is the monster gone?",
+      "hostile_line": "*wails*",
+      "memories": {
+        "locations": {
+          "barovia_village": [
+            "I heard it howl. It howls at night."
+          ]
+        }
+      },
+      "bound": "He will not leave his sister.",
+      "skills": {
+        "insight": -1
+      }
+    },
+    "rose_ghost": {
+      "name": "Rose Durst's Ghost",
+      "short": "RGH",
+      "kind": "npc",
+      "race": "Ghost",
+      "class": "Child Spirit",
+      "location": "dh_childrens_room",
+      "pos": [
+        0.36,
+        0.42
+      ],
+      "description": "The pale, translucent ghost of a ten-year-old girl in a violet cloak.",
+      "fixed": {
+        "temperament": "proud, lonely, angry when her toys are touched",
+        "values": {
+          "volatility": 6,
+          "power": 3,
+          "courage": 6,
+          "greed": 0,
+          "honesty": 9,
+          "loyalty": 8,
+          "trust": 5
+        },
+        "ideal": "No one should ever be left behind again.",
+        "bond": "Thorn.",
+        "flaw": "Gets angry when told what to do.",
+        "speech": "A child who knows she is dead, matter-of-fact and sad.",
+        "secrets": [
+          "Their parents locked them up here \"to protect them from the monster in the basement\", forgot them, and they starved.",
+          "To reach the basement there is a secret door in the attic - she points at the dollhouse.",
+          "Laying her bones in her own crypt below would let her rest - but she does not know that."
+        ],
+        "type": "spirit"
+      },
+      "abilities": {
+        "str": 7,
+        "dex": 13,
+        "con": 10,
+        "int": 10,
+        "wis": 12,
+        "cha": 17
+      },
+      "ac": 11,
+      "max_hp": 35,
+      "attacks": [
+        {
+          "name": "Withering Touch",
+          "to_hit": 5,
+          "damage": "4d6",
+          "range": 5
+        }
+      ],
+      "inventory": [],
+      "attitude": 20,
+      "greeting": "You found us. Are you going to leave us too?",
+      "hostile_line": "Don't touch our things!",
+      "memories": {
+        "locations": {
+          "dh_childrens_room": [
+            "Mother and Father locked us in here and went away. We waited and waited."
+          ]
+        },
+        "characters": {
+          "thorn_ghost": [
+            "Thorn is still scared. I tell him I will look after him."
+          ]
+        }
+      },
+      "bound": "Rose's spirit cannot leave the house.",
+      "talkable": true,
+      "skills": {
+        "insight": 1
+      }
+    },
+    "thorn_ghost": {
+      "name": "Thorn Durst's Ghost",
+      "short": "TGH",
+      "kind": "npc",
+      "race": "Ghost",
+      "class": "Child Spirit",
+      "location": "dh_childrens_room",
+      "pos": [
+        0.5,
+        0.56
+      ],
+      "description": "The faint, flickering ghost of a little boy with a stuffed doll.",
+      "fixed": {
+        "temperament": "frightened, clingy",
+        "values": {
+          "volatility": 8,
+          "power": 1,
+          "courage": 1,
+          "greed": 0,
+          "honesty": 9,
+          "loyalty": 9,
+          "trust": 6
+        },
+        "ideal": "Someone to stay.",
+        "bond": "Rose and his doll.",
+        "flaw": "Weeps in despair when things go wrong.",
+        "speech": "Whimpers, small voice.",
+        "secrets": [
+          "He is terribly afraid of being left alone again."
+        ],
+        "type": "spirit"
+      },
+      "abilities": {
+        "str": 7,
+        "dex": 13,
+        "con": 10,
+        "int": 10,
+        "wis": 12,
+        "cha": 17
+      },
+      "ac": 11,
+      "max_hp": 35,
+      "attacks": [
+        {
+          "name": "Withering Touch",
+          "to_hit": 5,
+          "damage": "4d6",
+          "range": 5
+        }
+      ],
+      "inventory": [],
+      "attitude": 20,
+      "greeting": "*hides behind his sister* Don't go...",
+      "hostile_line": "*a cold, sobbing wail*",
+      "memories": {
+        "locations": {
+          "dh_childrens_room": [
+            "It got so dark and so quiet."
+          ]
+        }
+      },
+      "bound": "Thorn's spirit cannot leave the house.",
+      "skills": {
+        "insight": 1
+      }
+    },
+    "nursemaid_specter": {
+      "name": "Nursemaid's Specter",
+      "short": "NSP",
+      "kind": "monster",
+      "race": "Undead",
+      "class": "Specter",
+      "location": "dh_nursemaid",
+      "pos": [
+        0.7,
+        0.4
+      ],
+      "description": "A terrified, skeletally thin young woman of shadow and cold light, reaching for you.",
+      "fixed": {
+        "temperament": "mad with terror and grief",
+        "values": {
+          "volatility": 10,
+          "power": 4,
+          "courage": 8,
+          "greed": 0,
+          "honesty": 0,
+          "loyalty": 0,
+          "trust": 0
+        },
+        "speech": "Cannot speak or be reasoned with.",
+        "secrets": [
+          "She was the nursemaid. The master's affair with her gave a stillborn son, Walter; the cult murdered her soon after."
+        ],
+        "type": "monster"
+      },
+      "abilities": {
+        "str": 1,
+        "dex": 14,
+        "con": 11,
+        "int": 10,
+        "wis": 10,
+        "cha": 11
+      },
+      "ac": 12,
+      "max_hp": 22,
+      "attacks": [
+        {
+          "name": "Life Drain",
+          "to_hit": 4,
+          "damage": "3d6",
+          "range": 5
+        }
+      ],
+      "inventory": [],
+      "attitude": -100,
+      "greeting": "*silence*",
+      "hostile_line": "*it comes for you*",
+      "memories": {
+        "locations": {
+          "dh_nursemaid": [
+            "The baby. Where is the baby."
+          ]
+        }
+      },
+      "talkable": false,
+      "aggressive": true,
+      "skills": {
+        "insight": 0
+      }
+    },
+    "balcony_armor": {
+      "name": "Black Animated Armor",
+      "short": "BLA",
+      "kind": "monster",
+      "race": "Construct",
+      "class": "Animated Armor",
+      "location": "dh_balcony",
+      "pos": [
+        0.3,
+        0.3
+      ],
+      "description": "A suit of black plate armour draped in cobwebs. It moves the moment anyone comes near.",
+      "fixed": {
+        "temperament": "mindless",
+        "values": {
+          "volatility": 10,
+          "power": 3,
+          "courage": 10,
+          "greed": 0,
+          "honesty": 0,
+          "loyalty": 10,
+          "trust": 0
+        },
+        "speech": "None.",
+        "type": "monster"
+      },
+      "abilities": {
+        "str": 14,
+        "dex": 11,
+        "con": 13,
+        "int": 1,
+        "wis": 3,
+        "cha": 1
+      },
+      "ac": 18,
+      "max_hp": 33,
+      "attacks": [
+        {
+          "name": "Slam",
+          "to_hit": 4,
+          "damage": "1d6+2",
+          "range": 5
+        }
+      ],
+      "inventory": [],
+      "attitude": -100,
+      "greeting": "*silence*",
+      "hostile_line": "*it comes for you*",
+      "memories": {
+        "locations": {
+          "dh_balcony": [
+            "Guard. Fight until destroyed."
+          ]
+        }
+      },
+      "talkable": false,
+      "aggressive": true,
+      "multiattack": 2,
+      "start_distance": 5,
+      "skills": {
+        "insight": -4
+      }
+    },
+    "animated_broom": {
+      "name": "Broom of Animated Attack",
+      "short": "BRM",
+      "kind": "monster",
+      "race": "Construct",
+      "class": "Animated Object",
+      "location": "dh_storage",
+      "pos": [
+        0.5,
+        0.25
+      ],
+      "description": "A cobwebbed broom that leaps up and beats at anyone who comes within reach.",
+      "fixed": {
+        "temperament": "mindless",
+        "values": {
+          "volatility": 10,
+          "power": 3,
+          "courage": 10,
+          "greed": 0,
+          "honesty": 0,
+          "loyalty": 10,
+          "trust": 0
+        },
+        "speech": "None.",
+        "type": "monster"
+      },
+      "abilities": {
+        "str": 10,
+        "dex": 17,
+        "con": 10,
+        "int": 1,
+        "wis": 5,
+        "cha": 1
+      },
+      "ac": 15,
+      "max_hp": 17,
+      "attacks": [
+        {
+          "name": "Broomstick",
+          "to_hit": 5,
+          "damage": "1d4+3",
+          "range": 5
+        }
+      ],
+      "inventory": [],
+      "attitude": -100,
+      "greeting": "*silence*",
+      "hostile_line": "*it comes for you*",
+      "memories": {
+        "locations": {
+          "dh_storage": [
+            "Sweep. Strike."
+          ]
+        }
+      },
+      "talkable": false,
+      "aggressive": true,
+      "multiattack": 2,
+      "start_distance": 5,
+      "skills": {
+        "insight": -3
+      }
+    },
+    "insect_swarm": {
+      "name": "Centipede Swarm",
+      "short": "SWC",
+      "kind": "monster",
+      "race": "Beast",
+      "class": "Swarm of Insects",
+      "location": "dh_family_crypts",
+      "pos": [
+        0.7,
+        0.3
+      ],
+      "description": "A seething mass of centipedes boiling in the back wall of Elisabeth Durst's crypt.",
+      "fixed": {
+        "temperament": "mindless",
+        "values": {
+          "volatility": 10,
+          "power": 3,
+          "courage": 10,
+          "greed": 0,
+          "honesty": 0,
+          "loyalty": 10,
+          "trust": 0
+        },
+        "speech": "None.",
+        "type": "monster"
+      },
+      "abilities": {
+        "str": 3,
+        "dex": 13,
+        "con": 10,
+        "int": 1,
+        "wis": 7,
+        "cha": 1
+      },
+      "ac": 12,
+      "max_hp": 22,
+      "attacks": [
+        {
+          "name": "Bites",
+          "to_hit": 3,
+          "damage": "4d4",
+          "range": 5
+        }
+      ],
+      "inventory": [],
+      "attitude": -60,
+      "greeting": "*silence*",
+      "hostile_line": "*it comes for you*",
+      "memories": {
+        "locations": {
+          "dh_family_crypts": [
+            "Dark. Warm meat."
+          ]
+        }
+      },
+      "talkable": false,
+      "skills": {
+        "insight": -2
+      }
+    },
+    "grick": {
+      "name": "Grick",
+      "short": "GRK",
+      "kind": "monster",
+      "race": "Monstrosity",
+      "class": "Grick",
+      "location": "dh_dining_hall",
+      "pos": [
+        0.5,
+        0.8
+      ],
+      "description": "A worm-like body as thick as a man, four barbed tentacles round a snapping beak, sliding out of the dark alcove.",
+      "fixed": {
+        "temperament": "patient ambusher",
+        "values": {
+          "volatility": 9,
+          "power": 4,
+          "courage": 6,
+          "greed": 0,
+          "honesty": 0,
+          "loyalty": 0,
+          "trust": 0
+        },
+        "speech": "None.",
+        "type": "monster"
+      },
+      "abilities": {
+        "str": 14,
+        "dex": 14,
+        "con": 11,
+        "int": 3,
+        "wis": 14,
+        "cha": 5
+      },
+      "ac": 14,
+      "max_hp": 27,
+      "attacks": [
+        {
+          "name": "Tentacles",
+          "to_hit": 4,
+          "damage": "2d6+2",
+          "range": 5
+        },
+        {
+          "name": "Beak",
+          "to_hit": 4,
+          "damage": "1d6+2",
+          "range": 5
+        }
+      ],
+      "inventory": [],
+      "attitude": -100,
+      "greeting": "*silence*",
+      "hostile_line": "*it comes for you*",
+      "memories": {
+        "locations": {
+          "dh_dining_hall": [
+            "Wait in the alcove. Strike the first that comes close."
+          ]
+        }
+      },
+      "talkable": false,
+      "aggressive": true,
+      "multiattack": 2,
+      "start_distance": 5,
+      "skills": {
+        "insight": 2
+      }
+    },
+    "cult_ghouls": {
+      "name": "Cultist Ghouls",
+      "short": "CGH",
+      "kind": "monster",
+      "race": "Undead",
+      "class": "Ghoul (four)",
+      "location": "dh_ghoul_crossing",
+      "pos": [
+        0.5,
+        0.5
+      ],
+      "description": "Four grey, starved things that were once cultists, clawing up out of the dirt floor.",
+      "fixed": {
+        "temperament": "ravenous",
+        "values": {
+          "volatility": 10,
+          "power": 4,
+          "courage": 10,
+          "greed": 8,
+          "honesty": 0,
+          "loyalty": 3,
+          "trust": 0
+        },
+        "speech": "Hisses and gibbers.",
+        "type": "monster"
+      },
+      "abilities": {
+        "str": 13,
+        "dex": 15,
+        "con": 10,
+        "int": 7,
+        "wis": 10,
+        "cha": 6
+      },
+      "ac": 12,
+      "max_hp": 88,
+      "attacks": [
+        {
+          "name": "Claws (paralysing)",
+          "to_hit": 4,
+          "damage": "2d4+2",
+          "range": 5
+        },
+        {
+          "name": "Bite",
+          "to_hit": 2,
+          "damage": "2d6+2",
+          "range": 5
+        }
+      ],
+      "inventory": [],
+      "attitude": -100,
+      "greeting": "*silence*",
+      "hostile_line": "*it comes for you*",
+      "memories": {
+        "locations": {
+          "dh_ghoul_crossing": [
+            "Flesh. The master gives us flesh."
+          ]
+        }
+      },
+      "talkable": false,
+      "aggressive": true,
+      "multiattack": 3,
+      "start_distance": 5,
+      "skills": {
+        "insight": 0
+      }
+    },
+    "cult_shadows": {
+      "name": "Cultist Shadows",
+      "short": "CSH",
+      "kind": "monster",
+      "race": "Undead",
+      "class": "Shadow (five)",
+      "location": "dh_shrine",
+      "pos": [
+        0.5,
+        0.72
+      ],
+      "description": "Five shadows of former cultists that peel off the walls around the statue the moment it is touched.",
+      "fixed": {
+        "temperament": "jealous of the living",
+        "values": {
+          "volatility": 10,
+          "power": 4,
+          "courage": 9,
+          "greed": 6,
+          "honesty": 0,
+          "loyalty": 8,
+          "trust": 0
+        },
+        "speech": "Whispers.",
+        "type": "monster"
+      },
+      "abilities": {
+        "str": 6,
+        "dex": 14,
+        "con": 13,
+        "int": 6,
+        "wis": 10,
+        "cha": 8
+      },
+      "ac": 12,
+      "max_hp": 80,
+      "attacks": [
+        {
+          "name": "Strength Drain",
+          "to_hit": 4,
+          "damage": "2d6+2",
+          "range": 5
+        }
+      ],
+      "inventory": [],
+      "attitude": -100,
+      "greeting": "*silence*",
+      "hostile_line": "*it comes for you*",
+      "memories": {
+        "locations": {
+          "dh_shrine": [
+            "The orb is his. Touch it and join us."
+          ]
+        }
+      },
+      "talkable": false,
+      "multiattack": 3,
+      "start_distance": 10,
+      "skills": {
+        "insight": 0
+      }
+    },
+    "door_mimic": {
+      "name": "Door Mimic",
+      "short": "DMI",
+      "kind": "monster",
+      "race": "Monstrosity",
+      "class": "Mimic",
+      "location": "dh_leaders_den",
+      "pos": [
+        0.18,
+        0.78
+      ],
+      "description": "The door in the southwest corner. Its wood is a little too glossy, and it is breathing.",
+      "fixed": {
+        "temperament": "hungry, sly",
+        "values": {
+          "volatility": 8,
+          "power": 4,
+          "courage": 6,
+          "greed": 7,
+          "honesty": 0,
+          "loyalty": 0,
+          "trust": 0
+        },
+        "speech": "None.",
+        "type": "monster"
+      },
+      "abilities": {
+        "str": 17,
+        "dex": 12,
+        "con": 15,
+        "int": 5,
+        "wis": 13,
+        "cha": 8
+      },
+      "ac": 12,
+      "max_hp": 58,
+      "attacks": [
+        {
+          "name": "Pseudopod (sticky)",
+          "to_hit": 5,
+          "damage": "1d8+3",
+          "range": 5
+        },
+        {
+          "name": "Bite",
+          "to_hit": 5,
+          "damage": "1d8+3",
+          "range": 5
+        }
+      ],
+      "inventory": [],
+      "attitude": -100,
+      "greeting": "*silence*",
+      "hostile_line": "*it comes for you*",
+      "memories": {
+        "locations": {
+          "dh_leaders_den": [
+            "Be the door. Something will touch the door."
+          ]
+        }
+      },
+      "talkable": false,
+      "blocks_exit": "quarters",
+      "start_distance": 5,
+      "skills": {
+        "insight": 1
+      }
+    },
+    "gustav_ghost": {
+      "name": "Gustav Durst",
+      "short": "GDU",
+      "kind": "npc",
+      "race": "Ghost",
+      "class": "Cult Leader",
+      "location": "dh_leaders_quarters",
+      "pos": [
+        0.2,
+        0.3
+      ],
+      "description": "The ghost of a stern aristocrat in a tattered black robe, bursting out of the earthen wall.",
+      "fixed": {
+        "temperament": "cold, contemptuous, still hungry for the master's favour",
+        "values": {
+          "volatility": 7,
+          "power": 7,
+          "courage": 6,
+          "greed": 8,
+          "honesty": 2,
+          "loyalty": 2,
+          "trust": 0
+        },
+        "ideal": "Immortality, at any price.",
+        "bond": "The cult.",
+        "flaw": "Strahd spurned him and he cannot bear it.",
+        "speech": "Clipped, superior, a man used to servants.",
+        "secrets": [
+          "He and Elisabeth led the cult. They took these goods from adventurers lured to Barovia and killed.",
+          "He fathered a stillborn son, Walter, with the nursemaid. The cult killed her.",
+          "He forgot his own children in the attic."
+        ],
+        "type": "spirit"
+      },
+      "abilities": {
+        "str": 7,
+        "dex": 13,
+        "con": 10,
+        "int": 10,
+        "wis": 12,
+        "cha": 17
+      },
+      "ac": 11,
+      "max_hp": 45,
+      "attacks": [
+        {
+          "name": "Withering Touch",
+          "to_hit": 5,
+          "damage": "4d6",
+          "range": 5
+        }
+      ],
+      "inventory": [],
+      "attitude": -100,
+      "greeting": "...",
+      "hostile_line": "Thieves. Put it back.",
+      "memories": {
+        "locations": {
+          "dh_leaders_quarters": [
+            "Those things in the footlocker are ours. Our offerings."
+          ]
+        }
+      },
+      "bound": "Bound to the cult's dungeon.",
+      "aggressive": false,
+      "skills": {
+        "insight": 1
+      }
+    },
+    "elisabeth_ghost": {
+      "name": "Elisabeth Durst",
+      "short": "EDU",
+      "kind": "npc",
+      "race": "Ghost",
+      "class": "Cult Leader",
+      "location": "dh_leaders_quarters",
+      "pos": [
+        0.8,
+        0.3
+      ],
+      "description": "The ghost of a proud, hard-faced woman in a tattered black robe, reaching out of the wall.",
+      "fixed": {
+        "temperament": "bitter, cruel",
+        "values": {
+          "volatility": 7,
+          "power": 7,
+          "courage": 6,
+          "greed": 7,
+          "honesty": 2,
+          "loyalty": 3,
+          "trust": 0
+        },
+        "ideal": "Power over death.",
+        "bond": "The cult, not her family.",
+        "flaw": "Never forgave Gustav, or the baby.",
+        "speech": "Cold and scornful.",
+        "secrets": [
+          "She scorned the baby Walter, her husband's child by the nursemaid."
+        ],
+        "type": "spirit"
+      },
+      "abilities": {
+        "str": 7,
+        "dex": 13,
+        "con": 10,
+        "int": 10,
+        "wis": 12,
+        "cha": 17
+      },
+      "ac": 11,
+      "max_hp": 45,
+      "attacks": [
+        {
+          "name": "Withering Touch",
+          "to_hit": 5,
+          "damage": "4d6",
+          "range": 5
+        }
+      ],
+      "inventory": [],
+      "attitude": -100,
+      "greeting": "...",
+      "hostile_line": "You will feed the altar.",
+      "memories": {
+        "locations": {
+          "dh_leaders_quarters": [
+            "Gustav brought ruin on us. And then the master turned us away."
+          ]
+        }
+      },
+      "bound": "Bound to the cult's dungeon.",
+      "aggressive": false,
+      "skills": {
+        "insight": 1
+      }
+    },
+    "lorghoth": {
+      "name": "Lorghoth the Decayer",
+      "short": "LOR",
+      "kind": "monster",
+      "race": "Plant",
+      "class": "Shambling Mound",
+      "location": "dh_ritual_chamber",
+      "pos": [
+        0.14,
+        0.5
+      ],
+      "description": "A half-submerged heap of rotting refuse in the west breach - until it rises: a hulking mass of slime, weeds and filth.",
+      "fixed": {
+        "temperament": "asleep, then relentless",
+        "values": {
+          "volatility": 10,
+          "power": 8,
+          "courage": 10,
+          "greed": 0,
+          "honesty": 0,
+          "loyalty": 10,
+          "trust": 0
+        },
+        "speech": "None.",
+        "secrets": [
+          "The cult woke it to devour those who refused the rite. It will not leave the dungeon."
+        ],
+        "type": "monster"
+      },
+      "abilities": {
+        "str": 18,
+        "dex": 8,
+        "con": 16,
+        "int": 5,
+        "wis": 10,
+        "cha": 5
+      },
+      "ac": 15,
+      "max_hp": 136,
+      "attacks": [
+        {
+          "name": "Slam",
+          "to_hit": 7,
+          "damage": "2d8+4",
+          "range": 5
+        }
+      ],
+      "inventory": [],
+      "attitude": -100,
+      "greeting": "*silence*",
+      "hostile_line": "*it comes for you*",
+      "memories": {
+        "locations": {
+          "dh_ritual_chamber": [
+            "Sleep, until the chant calls."
+          ]
+        }
+      },
+      "talkable": false,
+      "multiattack": 2,
+      "start_distance": 15,
+      "skills": {
+        "insight": 0
+      }
     }
   },
   "locks": [
@@ -23791,12 +26368,6 @@
       "target": "sister_maren",
       "scenario": "tithe",
       "msg": "Sister Maren's hands stop short of the coffer. \"The Guild's wax is unbroken. By covenant law only the Lantern Guild's sworn agent may lay it back on the altar. Bring me their agent.\" She will not touch it."
-    },
-    {
-      "action": "use",
-      "item": "heart_locket",
-      "scenario": "hollow",
-      "msg": "You strain at the locket's clasp until your fingers bleed. It does not even scratch. The binding answers only to Hollow blood."
     },
     {
       "action": "take",
@@ -23816,6 +26387,12 @@
       "target": "soulhearth",
       "scenario": "kelemvor",
       "msg": "Soulhearth's hand stops above the seal. \"My ward never touched you at the threshold. A seal laid in my hands by one it has not anointed would crack the binding anew.\" He will not take it."
+    },
+    {
+      "action": "use",
+      "item": "ritual_altar",
+      "scenario": "death_house",
+      "msg": "You climb the dais, but the chanting never pauses and no apparitions come. Whatever this rite wants, it is not waiting for you."
     }
   ],
   "scenarios": {
@@ -23887,86 +26464,6 @@
             ]
           }
         }
-      }
-    },
-    "hollow": {
-      "id": "hollow",
-      "title": "The Hollow Inheritance",
-      "start": "greymist_road",
-      "clock": 1080,
-      "background": "You were raised far from the valley and never knew your family. A month ago an unsigned letter found you, along with an iron signet ring: you are the last living blood of the Hollow family. The letter begged you to come home and break what Lady Ysolde bound.",
-      "mission": "Find Lady Ysolde's heart-locket in the cellar of Hollow House and break it at the cellar shrine (use heart locket in the cellar).",
-      "items": [
-        {
-          "id": "hollow_letter",
-          "qty": 1
-        },
-        {
-          "id": "signet_ring",
-          "qty": 1
-        }
-      ],
-      "goal": {
-        "action": "use",
-        "item": "heart_locket",
-        "target": "hollow_cellar",
-        "kills": [
-          "lady_ysolde"
-        ]
-      },
-      "ending": "Your blood touches the locket and it splits like an eggshell. Lady Ysolde's scream fills the manor and then is simply gone. Upstairs, a small girl yawns, says goodnight to her doll, and fades. By morning the mist has lifted from the Greymist road for the first time in forty years.",
-      "attitude": {
-        "widow_hesk": 25,
-        "tamsin": 40,
-        "lady_ysolde": -20
-      },
-      "player_memories": {
-        "characters": {
-          "widow_hesk": [
-            "The letter said to ask for 'the old woman at the fork' on the Greymist road."
-          ],
-          "lady_ysolde": [
-            "The letter named her: Lady Ysolde Hollow, my great-great-grandmother, who would not die."
-          ]
-        },
-        "locations": {
-          "greymist_road": [
-            "I arrived at dusk. The mist followed me up the road like a dog."
-          ]
-        }
-      },
-      "npc_memories": {
-        "widow_hesk": {
-          "characters": {
-            "player": [
-              "I sent the letter and the ring. This is the Hollow heir - I can see Ysolde's chin on them. Poor duckling."
-            ]
-          }
-        },
-        "tamsin": {
-          "characters": {
-            "player": [
-              "This one smells like family. Like home. Button likes them."
-            ]
-          }
-        },
-        "lady_ysolde": {
-          "characters": {
-            "player": [
-              "My blood has come home at last. I felt it cross the mist. Soon I will be warm."
-            ]
-          }
-        },
-        "hollow_armor": {
-          "characters": {
-            "player": [
-              "Hollow blood. The binding stirs, uncertain."
-            ]
-          }
-        }
-      },
-      "portraits": {
-        "hollow_armor": "character-images/Gemini_Generated_Image_5e72f4edb20ce681(6).png"
       }
     },
     "jadetoad": {
@@ -24202,6 +26699,90 @@
         "raging_zombie": "character-images/monsters/Gemini_Generated_Image_d99f455b66d5af8d(4).png",
         "chapel_skeletons": "character-images/monsters/Gemini_Generated_Image_f1ff5fc36323b9f9(7).png",
         "flameskull": "character-images/monsters/kelemvor_flameskull.png"
+      }
+    },
+    "death_house": {
+      "id": "death_house",
+      "title": "Death House",
+      "start": "barovia_village",
+      "clock": 1080,
+      "background": "You were walking the Greymist Road when a cold fog rose around you and would not let you turn back. When it thinned you were on a gravel road you had never seen, leading into a silent village called Barovia. Now, in its empty street, two children are crying.",
+      "mission": "Find the 'monster' beneath the Durst family's row house, reach the ritual chamber under it, climb the dais and either appease the cult or defy it and destroy Lorghoth.",
+      "items": [
+        {
+          "id": "torch",
+          "qty": 2
+        },
+        {
+          "id": "rations",
+          "qty": 1
+        }
+      ],
+      "goal": [
+        {
+          "id": "denied",
+          "action": "kill",
+          "target": "lorghoth",
+          "ending": "Lorghoth collapses into a heap of rotting weeds and the chanting stops dead. For a heartbeat there is only dripping water. Then the whole house groans like a ship in a storm: Death House means to keep you. Windows brick themselves shut, doorways sprout swinging scythe-blades, black smoke pours from the hearths and rats boil out of the rotting walls. Get out alive."
+        },
+        {
+          "id": "appeased",
+          "action": "sacrifice",
+          "target": "dh_ritual_chamber",
+          "ending": "The thirteen voids bow as one and fade, and their chant returns: \"He is the Ancient. He is the Land.\" The dungeon falls quiet. Far away, something old and patient is pleased with you. When you climb back up, the house lets you pass, and the fog outside has drawn back from the road."
+        }
+      ],
+      "ending": "Lorghoth collapses into a heap of rotting weeds and the chanting stops dead. For a heartbeat there is only dripping water. Then the whole house groans like a ship in a storm: Death House means to keep you. Windows brick themselves shut, doorways sprout swinging scythe-blades, black smoke pours from the hearths and rats boil out of the rotting walls. Get out alive.",
+      "attitude": {
+        "rose_illusion": 35,
+        "thorn_illusion": 35,
+        "rose_ghost": 20,
+        "thorn_ghost": 20
+      },
+      "player_memories": {
+        "characters": {
+          "rose_illusion": [
+            "A girl called Rose begged me: there is a monster in their house, and she will not go back in until it is gone."
+          ]
+        },
+        "locations": {
+          "barovia_village": [
+            "The fog swallowed the road behind me. Each house it eats is gone from sight; only the Durst house stays clear."
+          ]
+        }
+      },
+      "npc_memories": {
+        "rose_illusion": {
+          "characters": {
+            "player": [
+              "A grown-up! Maybe they can make the monster go away."
+            ]
+          }
+        },
+        "thorn_illusion": {
+          "characters": {
+            "player": [
+              "A stranger. Rose says they will help."
+            ]
+          }
+        }
+      },
+      "portraits": {
+        "rose_illusion": "character-images/deathhouse_rose_illusion.png",
+        "thorn_illusion": "character-images/deathhouse_thorn_illusion.png",
+        "rose_ghost": "character-images/deathhouse_rose_ghost.png",
+        "thorn_ghost": "character-images/deathhouse_thorn_ghost.png",
+        "nursemaid_specter": "character-images/NPC/Gemini_Generated_Image_56d7704ed9574e23.png",
+        "gustav_ghost": "character-images/deathhouse_gustav_ghost.png",
+        "elisabeth_ghost": "character-images/deathhouse_elisabeth_ghost.png",
+        "balcony_armor": "character-images/Gemini_Generated_Image_5e72f4edb20ce681(6).png",
+        "animated_broom": "character-images/monsters/deathhouse_animated_broom.png",
+        "insect_swarm": "character-images/monsters/deathhouse_insect_swarm.png",
+        "grick": "character-images/monsters/Gemini_Generated_Image_d99f455b66d5af8d(1).png",
+        "cult_ghouls": "character-images/monsters/Gemini_Generated_Image_d99f455b66d5af8d(4).png",
+        "cult_shadows": "character-images/monsters/deathhouse_cult_shadows.png",
+        "door_mimic": "character-images/monsters/Gemini_Generated_Image_f1ff5fc36323b9f9(3).png",
+        "lorghoth": "character-images/monsters/Gemini_Generated_Image_d99f455b66d5af8d(6).png"
       }
     }
   },
@@ -28479,8 +31060,7 @@
     },
     "sister_maren": {
       "oswin": 30,
-      "captain_varn": 20,
-      "lady_ysolde": -50
+      "captain_varn": 20
     },
     "captain_varn": {
       "brannoc": 55,
@@ -28497,21 +31077,7 @@
     },
     "widow_hesk": {
       "elder_fennick": 80,
-      "tamsin": 40,
-      "lady_ysolde": -40,
       "sister_maren": 20
-    },
-    "tamsin": {
-      "lady_ysolde": -60,
-      "hollow_armor": -30
-    },
-    "lady_ysolde": {
-      "tamsin": -20,
-      "hollow_armor": 50,
-      "sister_maren": -20
-    },
-    "hollow_armor": {
-      "lady_ysolde": 100
     },
     "elder_fennick": {
       "widow_hesk": 80,
@@ -28636,6 +31202,28 @@
     "cailyassa": {
       "samulkin": 10,
       "gromlik": 30
+    },
+    "rose_illusion": {
+      "thorn_illusion": 90
+    },
+    "thorn_illusion": {
+      "rose_illusion": 100
+    },
+    "rose_ghost": {
+      "thorn_ghost": 90,
+      "gustav_ghost": -60,
+      "elisabeth_ghost": -60
+    },
+    "thorn_ghost": {
+      "rose_ghost": 100,
+      "gustav_ghost": -50,
+      "elisabeth_ghost": -50
+    },
+    "gustav_ghost": {
+      "elisabeth_ghost": 20
+    },
+    "elisabeth_ghost": {
+      "gustav_ghost": -30
     }
   }
 }

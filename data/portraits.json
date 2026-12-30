@@ -7,8 +7,8 @@
       "labels": [
         [
           "Greymist",
-          0.33,
-          0.14
+          0.4,
+          0.33
         ],
         [
           "Harrowgate",
@@ -17,98 +17,93 @@
         ],
         [
           "Temple of Dawn",
-          0.295,
+          0.21,
           0.41
         ],
         [
           "Rusty Lantern",
-          0.31,
+          0.24,
           0.55
         ],
         [
           "Harrowgate Square",
-          0.235,
+          0.18,
           0.51
         ],
         [
           "Harrow Keep",
-          0.14,
-          0.16
+          0.2,
+          0.2
         ],
         [
           "Tithe Crypt",
-          0.1,
-          0.88
+          0.2,
+          0.86
         ],
         [
           "Harrowgate Cemetery",
-          0.13,
+          0.11,
           0.79
         ],
         [
-          "Hollow House",
-          0.54,
-          0.1
-        ],
-        [
-          "Cellar Shrine",
-          0.54,
-          0.22
-        ],
-        [
           "Greymist Road",
-          0.38,
-          0.3
+          0.35,
+          0.44
         ],
         [
           "Saltmere Docks",
-          0.72,
-          0.33
+          0.65,
+          0.42
         ],
         [
           "Reedwater",
-          0.58,
-          0.46
+          0.57,
+          0.53
         ],
         [
           "Frogmire",
-          0.43,
-          0.68
+          0.4,
+          0.73
         ],
         [
           "Sunken Shrine",
-          0.6,
-          0.62
+          0.62,
+          0.75
         ],
         [
           "Shadar-kai Caravel",
           0.91,
-          0.65
+          0.75
         ],
         [
           "Changing Island",
-          0.83,
-          0.5
+          0.84,
+          0.54
         ],
         [
           "Styx Sea",
-          0.8,
-          0.85
+          0.93,
+          0.58
         ],
         [
           "Derelict Drow Galley",
-          0.76,
-          0.63
+          0.79,
+          0.46
         ],
         [
           "Ebon Downs",
-          0.35,
-          0.86
+          0.52,
+          0.9
         ],
         [
           "Temple of Kelemvor",
-          0.68,
-          0.81
+          0.72,
+          0.84
+        ],
+        [
+          "Village of Barovia",
+          0.53,
+          0.21
         ]
       ]
     },
@@ -228,6 +223,197 @@
           0.73
         ]
       ]
+    },
+    {
+      "name": "Death House",
+      "image": "map/death_house.png",
+      "labels": [
+        [
+          "Entrance and Foyer",
+          0.06,
+          0.53
+        ],
+        [
+          "Main Hall",
+          0.15,
+          0.5
+        ],
+        [
+          "Den of Wolves",
+          0.15,
+          0.35
+        ],
+        [
+          "Kitchen and Pantry",
+          0.155,
+          0.63
+        ],
+        [
+          "Dining Room",
+          0.15,
+          0.78
+        ],
+        [
+          "Upper Hall",
+          0.315,
+          0.35
+        ],
+        [
+          "Servants' Room",
+          0.27,
+          0.5
+        ],
+        [
+          "Library",
+          0.29,
+          0.65
+        ],
+        [
+          "Secret Room",
+          0.36,
+          0.63
+        ],
+        [
+          "Conservatory",
+          0.315,
+          0.78
+        ],
+        [
+          "Balcony",
+          0.44,
+          0.47
+        ],
+        [
+          "Master Suite",
+          0.49,
+          0.33
+        ],
+        [
+          "Bathroom",
+          0.455,
+          0.63
+        ],
+        [
+          "Storage Room",
+          0.53,
+          0.62
+        ],
+        [
+          "Nursemaid's Suite",
+          0.48,
+          0.78
+        ],
+        [
+          "Attic Hall",
+          0.65,
+          0.33
+        ],
+        [
+          "Spare Bedroom",
+          0.61,
+          0.5
+        ],
+        [
+          "Attic Storage Room",
+          0.695,
+          0.5
+        ],
+        [
+          "Small Spare Bedroom",
+          0.63,
+          0.65
+        ],
+        [
+          "Children's Room",
+          0.65,
+          0.78
+        ],
+        [
+          "Secret Stairs",
+          0.695,
+          0.65
+        ],
+        [
+          "Dungeon Level Access",
+          0.72,
+          0.19
+        ],
+        [
+          "Family Crypts",
+          0.79,
+          0.15
+        ],
+        [
+          "Cult Initiates' Quarters",
+          0.87,
+          0.09
+        ],
+        [
+          "Well and Cultist Quarters",
+          0.89,
+          0.18
+        ],
+        [
+          "Hidden Spiked Pit",
+          0.77,
+          0.33
+        ],
+        [
+          "Dining Hall and Larder",
+          0.87,
+          0.33
+        ],
+        [
+          "Ghoulish Crossing",
+          0.85,
+          0.45
+        ],
+        [
+          "Stairs Down",
+          0.8,
+          0.53
+        ],
+        [
+          "Darklord's Shrine",
+          0.79,
+          0.44
+        ],
+        [
+          "Hidden Trapdoor",
+          0.75,
+          0.48
+        ],
+        [
+          "Cult Leaders' Den",
+          0.785,
+          0.57
+        ],
+        [
+          "Cult Leaders' Quarters",
+          0.82,
+          0.64
+        ],
+        [
+          "Reliquary",
+          0.93,
+          0.45
+        ],
+        [
+          "Prison",
+          0.93,
+          0.59
+        ],
+        [
+          "Portcullis",
+          0.86,
+          0.67
+        ],
+        [
+          "Ritual Chamber",
+          0.87,
+          0.81
+        ]
+      ]
     }
   ],
   "dm": "Gemini_Generated_Image_5d9572a8c6b72ca8.png",
@@ -238,8 +424,6 @@
     "captain_varn": "character-images/Gemini_Generated_Image_dc5138799bb7d428(7).png",
     "oswin": "character-images/Gemini_Generated_Image_dc5138799bb7d428(2).png",
     "widow_hesk": "character-images/Gemini_Generated_Image_5e72f4edb20ce681(3).png",
-    "tamsin": "character-images/Gemini_Generated_Image_7e63ad126481d08a(5).png",
-    "lady_ysolde": "character-images/Gemini_Generated_Image_7e63ad126481d08a(3).png",
     "elder_fennick": "character-images/Gemini_Generated_Image_5e72f4edb20ce681(4).png",
     "nessa": "character-images/Gemini_Generated_Image_dc5138799bb7d428(1).png",
     "chief_gulpmaw": "character-images/Gemini_Generated_Image_dc5138799bb7d428(4).png",
@@ -254,7 +438,6 @@
     "lady_corvina": "character-images/NPC/Gemini_Generated_Image_56d7704ed9574e23(4).png",
     "granny_wenna": "character-images/NPC/Gemini_Generated_Image_56d7704ed9574e23(6).png",
     "aldric_pretender": "character-images/NPC/Gemini_Generated_Image_56d7704ed9574e23(5).png",
-    "grey_maid": "character-images/NPC/Gemini_Generated_Image_56d7704ed9574e23.png",
     "marta_reedcutter": "character-images/NPC/Gemini_Generated_Image_56d7704ed9574e23(2).png",
     "grandfather_pike": "character-images/NPC/Gemini_Generated_Image_56d7704ed9574e23(7).png",
     "vargo": "character-images/monsters/sixfaces_vargo.png",

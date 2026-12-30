@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "vellmoor"
-version = "0.4.1"
+version = "0.4.2"
 description = "Terminal fantasy RPG with LLM-voiced NPCs"
 readme = "README.md"
 requires-python = ">=3.10"

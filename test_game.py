@@ -126,23 +126,24 @@ def test_refuses_foreign_folder():
 
 
 def test_world_tracking_read_and_movement():
-    g, d = new_game("hollow")
+    g, d = new_game("death_house")
     start = engine.read_json(Path(d) / "world_start.json")
-    assert "player" in start["locations"]["greymist_road"]["characters"]
-    assert start["objects"]["hollow_letter"]["at"] == ["character:player"]
-    assert "hidden:hollow_house" in start["objects"]["ysolde_diary"]["at"]
-    assert "harrowgate_square" in start["connections"]["greymist_road"]
+    assert "player" in start["locations"]["barovia_village"]["characters"]
+    assert "hidden:dh_secret_room" in start["objects"]["strahd_letter"]["at"]
+    assert "greymist_road" in start["connections"]["barovia_village"]
     # /read
-    assert "Blood of Hollow" in texts(g.handle("/read letter"))
-    assert "nothing to read" in texts(g.handle("/read potion"))
+    g.add_item(g.player, "strahd_letter")
+    assert "worms writhing" in texts(g.handle("/read letter"))
+    assert "nothing to read" in texts(g.handle("/read rations"))
     # moving updates the live world; the start snapshot never changes
+    g.handle("/go mists")
     g.handle("/go harrowgate")
     g.handle("/drop letter")
     w = engine.read_json(Path(d) / "world.json")
     assert "player" in w["locations"]["harrowgate_square"]["characters"]
-    assert "player" not in w["locations"]["greymist_road"]["characters"]
-    assert w["objects"]["hollow_letter"]["at"] == ["location:harrowgate_square"]
-    assert "hollow_letter" in w["locations"]["harrowgate_square"]["objects"]
+    assert "player" not in w["locations"]["barovia_village"]["characters"]
+    assert "location:harrowgate_square" in w["objects"]["strahd_letter"]["at"]
+    assert "strahd_letter" in w["locations"]["harrowgate_square"]["objects"]
     assert engine.read_json(Path(d) / "world_start.json") == start
     # no skipping: square -> sunken shrine isn't a connection
     try:
@@ -207,10 +208,10 @@ def test_npcs_move():
     g.handle("/talk pell follow me")
     assert "follows you" in texts(g.handle("/go square")) and pell["location"] == "harrowgate_square"
     # bound / guarding characters never leave
-    g.player["location"] = "hollow_house"
-    g.chars["tamsin"]["attitude"] = 90
+    g.player["location"] = "dh_childrens_room"
+    g.chars["rose_ghost"]["attitude"] = 90
     llm.reply = "Yes!\n[follow]"
-    assert "cannot leave" in texts(g.handle("/talk tamsin come with me"))
+    assert "cannot leave" in texts(g.handle("/talk rose come with me"))
     # fixed schedule: Varn goes to the temple at noon, back at 13:00
     varn = g.chars["captain_varn"]
     g.state["clock"] = g.state["npc_clock"] = 11 * 60 + 50
@@ -229,8 +230,8 @@ def test_npcs_move():
 
 def test_npc_types_change_persuasion():
     g, _ = new_game("tithe")
-    need = {cid: g.persuade_need(cid) for cid in ("tamsin", "oswin", "captain_varn", "giant_frog")}
-    assert need["tamsin"] == 30 and need["oswin"] == 27  # child +0, commoner +5
+    need = {cid: g.persuade_need(cid) for cid in ("thorn_illusion", "oswin", "captain_varn", "giant_frog")}
+    assert need["thorn_illusion"] == 22 and need["oswin"] == 27  # child +0, commoner +5
     assert need["captain_varn"] == 94  # guard: 34 + 60, very hard
     assert need["giant_frog"] is None  # monsters never
     varn = g.chars["captain_varn"]
@@ -330,11 +331,11 @@ def test_npc_reply_obeys_persuasion_rules():
     out = texts(g.handle("/say are you coming with me?"))
     assert "Persuasion check" not in out and "you AGREE" in seen[-1] and maren["following"]
     # bound (a spirit tied to her house): no roll, and she's told she can't leave, so she doesn't promise to come
-    tamsin = g.chars["tamsin"]
-    g.player["location"], tamsin["attitude"] = tamsin["location"], 90
-    out = texts(g.handle("/talk tamsin come with me to the cellar"))
-    assert "Persuasion check" not in out and "you cannot leave" in seen[-1] and "Hollow House" in seen[-1]
-    assert not tamsin.get("following")
+    rose = g.chars["rose_ghost"]
+    g.player["location"], rose["attitude"] = rose["location"], 90
+    out = texts(g.handle("/talk rose come with me to the cellar"))
+    assert "Persuasion check" not in out and "you cannot leave" in seen[-1] and "cannot leave the house" in seen[-1]
+    assert not rose.get("following")
 
 
 def test_threats_roll_intimidation_against_npc():
@@ -490,7 +491,7 @@ def test_npc_addressing_another_npc_gets_an_answer():
 
 def test_quest_detected_without_tag_and_names_resolve():
     llm = ScriptLLM()
-    g, _ = new_game("hollow", llm=llm)
+    g, _ = new_game("death_house", llm=llm)
     g.player["location"] = "temple_of_dawn"
     replies = iter(["Go to the Rusty Lantern and find Brannoc, who holds the sealed coffer.\n[attitude:1]",
                     "[quest:The Sealed Coffer | Find Brannoc at the tavern. | visit The Rusty Lantern; talk Brannoc Teel | 10 gold]"])
@@ -507,7 +508,7 @@ def test_quest_detected_without_tag_and_names_resolve():
 
 
 def test_give_gold():
-    g, _ = new_game("hollow")
+    g, _ = new_game("death_house")
     g.player["location"] = "rusty_lantern"
     set_gold(g.player, 10)
     set_gold(g.chars["brannoc"], 0)
@@ -545,7 +546,7 @@ def test_give_gold():
 
 def test_shops_and_npc_gifts():
     llm = ScriptLLM()
-    g, _ = new_game("hollow", llm=llm)
+    g, _ = new_game("death_house", llm=llm)
     g.player["location"] = "rusty_lantern"
     set_gold(g.player, 10)
     out = texts(g.handle("/shop"))
@@ -729,7 +730,7 @@ def test_sealed_doors_braziers_and_traps():
 
 
 def test_locks():
-    g, _ = new_game("hollow")
+    g, _ = new_game("death_house")
     g.add_item(g.player, "tithe_coffer")
     g.player["location"] = "temple_of_dawn"
     out = texts(g.handle("/give tithe coffer to maren"))
@@ -744,15 +745,48 @@ def test_locks():
     assert "MISSION COMPLETE" in texts(g2.handle("/give tithe coffer to maren"))
 
 
-def test_hollow_goal_and_guard():
-    g, _ = new_game("hollow")
-    g.player["location"] = "hollow_cellar"
-    out = texts(g.handle("/take locket"))
-    assert "initiative" in out.lower()  # guardian attacks
+def test_death_house_secrets_and_endings():
+    engine.d20 = lambda adv=0: (20, "d20[20]")
+    other, _ = new_game("tithe")  # the rite is locked to other scenarios
+    other.player["location"] = "dh_ritual_chamber"
+    assert "no apparitions come" in texts(other.handle("/use altar"))
+    g, _ = new_game("death_house")
+    # a successful /search opens the secret door; the dollhouse reveals the stairs; bones laid to rest free the ghosts
+    g.player["location"] = "dh_library"
+    assert g.locs["dh_library"]["exits"]["secret"].get("locked")
+    page = g.map_overlay(engine.map_page("Library")[0])
+    shown = [l[0] for l in page["art"]["labels"]]
+    assert not {"Secret Room", "Secret Stairs", "Ritual Chamber"} & set(shown) and "error" in g.map_find("secret room")
+    g.handle("/search")
+    assert not g.locs["dh_library"]["exits"]["secret"].get("locked")
+    assert "Secret Room" in [l[0] for l in g.map_overlay(page["page"])["art"]["labels"]]
+    g.player["location"] = "dh_childrens_room"
+    g.handle("/use dollhouse")
+    assert not g.locs["dh_attic_storage"]["exits"]["east"].get("locked")
+    g.handle("/take rose")
+    g.player["location"] = "dh_family_crypts"
+    assert "at peace" in texts(g.handle("/use rose remains")) and not g.chars["rose_ghost"]["alive"]
+    # deny: climb the dais, walk away -> Lorghoth wakes; destroying it completes the mission and arms the house
+    g.player["location"] = "dh_ritual_chamber"
+    assert "One must die" in texts(g.handle("/use altar"))
+    g.handle("/use wheel")
+    out = texts(g.handle("/go portcullis"))
+    assert "we awaken thee" in out and g.combat and g.loc_id() == "dh_ritual_chamber"
+    g.hurt("lorghoth", 999)
+    assert g.state["completed"] and g.state["ending_id"] == "denied"
     g.combat = None
-    g.chars["lady_ysolde"]["alive"] = False
-    g.handle("/take locket")
-    assert "MISSION COMPLETE" in texts(g.handle("/use heart locket"))
+    g.player["location"], g.player["hp"] = "dh_attic_storage", 999
+    assert "scythe-blades" in texts(g.handle("/go hall"))
+    # appease: a life taken on the dais
+    g2, _ = new_game("death_house")
+    g2.player["location"] = "dh_ritual_chamber"
+    g2.handle("/use altar")
+    g2.chars["grick"]["location"] = "dh_ritual_chamber"
+    g2.hurt("grick", 999)
+    assert g2.state["ending_id"] == "appeased" and g2.chars["lorghoth"]["alive"]
+    g3, _ = new_game("death_house")  # before the ending the house lets you walk
+    g3.player["location"] = "dh_attic_storage"
+    assert "scythe-blades" not in texts(g3.handle("/go hall"))
 
 
 def test_combat_runs():
@@ -1082,7 +1116,7 @@ def test_tab_complete():
 
 def test_dm_box_does_not_repeat_the_place():
     import vellmoor
-    g, _ = new_game("hollow")
+    g, _ = new_game("death_house")
     t = vellmoor.TUI.__new__(vellmoor.TUI)
     t.g, t.dm, t.dlg, t.sys, t.voice = g, [], [], [], type("V", (), {"on": False, "stop": lambda s: None})()
     t.type_out = lambda *a, **k: None
@@ -1184,15 +1218,15 @@ def test_spells_and_item_magic_have_codes():
 
 
 def test_typed_codes_work_as_names():
-    g, _ = new_game("hollow")
+    g, _ = new_game("death_house")
     g.player["location"] = "greymist_road"
     assert g.match_char("(oh)")[0] == "widow_hesk" and g.match_char("(OH) hello")[0] == "widow_hesk"
     assert "Talk to whom" not in texts(g.handle("/talk (OH)"))
     assert g.focus == "widow_hesk"
     g.handle("/bye")
     assert g.focus is None  # the portrait goes back to showing the place
-    g.handle("/go [HH]")
-    assert g.loc_id() == "hollow_house"
+    g.handle("/go [BVL]")
+    assert g.loc_id() == "barovia_village"
     g.player["location"] = "rusty_lantern"
     g.loc()["items"].append({"id": "potion_healing", "qty": 1})
     g.handle("/take {PH}")
@@ -1201,7 +1235,7 @@ def test_typed_codes_work_as_names():
 
 def test_references_barter_and_reach():
     llm = ScriptLLM()
-    g, _ = new_game("hollow", llm=llm)
+    g, _ = new_game("death_house", llm=llm)
     assert g.cite("Marta (Reed-Cutter) and Nessa Reed") == "Marta (MR) (Reed-Cutter) and Nessa Reed (NR)"  # not inside hyphenated words
     g.player["location"] = "rusty_lantern"
     shorts = [g.short(k, i) for k in ("locs", "chars", "items") for i in g.table(k)]
