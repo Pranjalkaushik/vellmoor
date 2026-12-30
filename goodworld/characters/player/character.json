@@ -15,10 +15,6 @@
       "qty": 1
     },
     {
-      "id": "potion_healing",
-      "qty": 2
-    },
-    {
       "id": "gold",
       "qty": 8
     },
@@ -37,7 +33,6 @@
     "off_hand": null,
     "armor": null,
     "belt": [
-      "potion_healing",
       "dagger"
     ]
   },
@@ -77,7 +72,7 @@
   },
   "max_hp": 8,
   "hp": 8,
-  "xp": 0,
+  "xp": 25,
   "slots": [
     2,
     0,
@@ -108,9 +103,9 @@
     "magic_missile"
   ],
   "cast_ability": "int",
-  "location": "rusty_lantern",
+  "location": "greymist_road",
   "background": "You were raised far from the valley and never knew your family. A month ago an unsigned letter found you, along with an iron signet ring: you are the last living blood of the Hollow family. The letter begged you to come home and break what Lady Ysolde bound.",
-  "prep_open": false,
+  "prep_open": true,
   "swaps": 0,
   "spellbook": [
     "magic_missile"

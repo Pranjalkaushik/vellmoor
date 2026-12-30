@@ -78,7 +78,7 @@
   "kind": "npc",
   "race": "Human",
   "class": "Innkeeper (retired soldier)",
-  "location": "rusty_lantern",
+  "location": "greymist_road",
   "description": "A broad, grey-bearded man with a soldier's limp and a bar towel always over one shoulder.",
   "abilities": {
     "str": 14,
@@ -108,6 +108,6 @@
   "shop_stocked": true,
   "following": true,
   "locked": {
-    "persuasion": 88
+    "persuasion": 153
   }
 }

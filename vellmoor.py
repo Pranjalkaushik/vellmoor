@@ -585,6 +585,25 @@ class TUI:
             else:
                 self.put(y + 1 + i, x + 2, r[0][:iw], r[1])
 
+    def positions_panel(self, y, x, h, w, st):
+        """Who stands where in this place: (CODE) people and (YOU); in a fight only
+        the combatants. Labels that would overlap slide to the nearest free row."""
+        self.box(y, x, h, w, "Battlefield" if self.g.combat else "Positions", self.pairs["combat"] if self.g.combat else None)
+        iw, ih = w - 2, h - 2
+        style = {"you": self.pairs["good"] | curses.A_BOLD, "ally": self.pairs["good"], "foe": self.pairs["err"] | curses.A_BOLD}
+        order = {"you": 0, "foe": 1, "ally": 1, "dead": 3}
+        taken = {}  # row -> [(start, end)]
+        for label, fx, fy, kind in sorted(st["positions"], key=lambda r: order.get(r[3], 2)):
+            label = label[:iw]
+            cx = round(fx * (iw - len(label)))
+            row = round(fy * (ih - 1))
+            for r in sorted(range(ih), key=lambda r: abs(r - row)):  # nearest row where it doesn't overlap
+                if all(cx + len(label) < a or cx > b for a, b in taken.get(r, [])):
+                    taken.setdefault(r, []).append((cx, cx + len(label)))
+                    shown = "".join(ch + "\u0336" for ch in label) if kind == "dead" else label  # dead: struck through
+                    self.put(y + 1 + r, x + 1 + cx, shown, self.pairs["err"] if kind == "dead" else style.get(kind) or self.attr(kind))
+                    break
+
     def effects_panel(self, y, x, h, w, st):
         """Active effects on you: spells, conditions, concentration, felt item magic and curses."""
         fx = st["effects"]
@@ -696,9 +715,11 @@ class TUI:
                     self.put(y + ch_h - 3, port_w - 2 - len(hp), hp, curses.A_BOLD)
                 self.put(y + ch_h - 2, 2, f"{engine.attitude_label(fc['attitude'])} {fc['attitude']:+d}"
                          + ("" if fc["alive"] else "  (dead)"), self.attr(f"npc:{fc['attitude']}"))
-            self.box(y, port_w, ch_h, W - port_w, "Dialogue" + (f" with {st['talking']}" if st["talking"] else "")
+            dw = W - 2 * port_w  # dialogue between the portrait and the position box
+            self.box(y, port_w, ch_h, dw, "Dialogue" + (f" with {st['talking']}" if st["talking"] else "")
                      + (f" (scrolled {self.scroll['dlg']})" if self.scroll["dlg"] else ""), act("dlg"))
-            self.log_in(y + 1, port_w + 2, ch_h - 2, W - port_w - 4, self.dlg, "dlg")
+            self.log_in(y + 1, port_w + 2, ch_h - 2, dw - 4, self.dlg, "dlg")
+            self.positions_panel(y, W - port_w, ch_h, port_w, st)
 
             # [6] inventory grid (after /inventory) or prompt history
             y += ch_h

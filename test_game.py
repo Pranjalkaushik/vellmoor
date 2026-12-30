@@ -329,6 +329,12 @@ def test_npc_reply_obeys_persuasion_rules():
     llm.chat = lambda system, messages, max_tokens=500, fast=False: seen.append(system) or "Aye, right behind you."
     out = texts(g.handle("/say are you coming with me?"))
     assert "Persuasion check" not in out and "you AGREE" in seen[-1] and maren["following"]
+    # bound (a spirit tied to her house): no roll, and she's told she can't leave, so she doesn't promise to come
+    tamsin = g.chars["tamsin"]
+    g.player["location"], tamsin["attitude"] = tamsin["location"], 90
+    out = texts(g.handle("/talk tamsin come with me to the cellar"))
+    assert "Persuasion check" not in out and "you cannot leave" in seen[-1] and "Hollow House" in seen[-1]
+    assert not tamsin.get("following")
 
 
 def test_threats_roll_intimidation_against_npc():
@@ -1228,6 +1234,42 @@ def test_references_barter_and_reach():
         out = texts(g.handle("/talk brannoc trade?"))
         assert ("You trade Gold Coin" in out) == ok, out
     assert g.gold(g.player) == before == 4 and any(e["id"] == "rations" for e in g.player["inventory"])
+
+
+def test_positions_follow_entries_and_combat():
+    g, _ = new_game("tithe")
+    assert g.loc_id() == "harrowgate_square"
+    g.handle("/go tavern")  # arrive at the tavern's door from the square
+    assert g.loc_id() == "rusty_lantern" and g.player["pos"] == g.seed["locations"]["rusty_lantern"]["entries"]["harrowgate_square"]
+    shown = g.status()["positions"]
+    assert not any(k == "exit" for *_, k in shown) and any(l == "(BT)" for l, *_ in shown)
+    # talking: you walk over to them, your party gathers beside you, nobody on top of anyone
+    g.chars["pell"]["following"] = True
+    g.chars["pell"]["location"] = "rusty_lantern"
+    g.handle("/talk brannoc hello")
+    me, bt, pq = g.player["pos"], g.pos("brannoc"), g.pos("pell")
+    feet = lambda a, b: ((a[0] - b[0]) * 60) ** 2 + ((a[1] - b[1]) * 40) ** 2
+    assert feet(me, bt) <= 11 ** 2 and feet(pq, me) <= 11 ** 2 and min(feet(me, bt), feet(pq, me), feet(pq, bt)) >= 4 ** 2
+    g.handle("/bye")
+    g.chars["pell"]["following"], g.chars["hob_carter"]["alive"] = False, False
+    assert ("(HOC)", "dead") in [(l, k) for l, _, _, k in g.status()["positions"]]  # the dead stay, drawn struck out
+    # a fight: only the combatants, each at their combat distance; approaching moves you toward them
+    g.chars["brannoc"]["pos"] = [0.9, 0.5]
+    g.player["pos"] = [0.1, 0.5]
+    g.start_combat(["brannoc"], dist=40)
+    assert {l for l, *_ in g.status()["positions"]} == {"(YOU)", "(BT)"}
+    g.combat["turn"], g.combat["move"], before = "player", 30, g.player["pos"][0]
+    g.handle("/approach (BT) 10")
+    assert g.player["pos"][0] > before and g.combat["dist"]["brannoc"] == 30
+    g.status()
+    assert abs(g.feet_between("player", "brannoc") - 30) <= 5
+    # gear in a fight: only hands/belt items can be used, and equipping takes your turn
+    g.combat["turn"] = "player"
+    g.player["equipped"]["belt"] = []
+    g.add_item(g.player, "potion_healing", 1)
+    assert "only use items on your belt or in your hands" in texts(g.handle("/use potion"))
+    out = texts(g.handle("/equip potion belt"))
+    assert "took your turn" in out and "potion_healing" in g.player["equipped"]["belt"], out
 
 
 if __name__ == "__main__":

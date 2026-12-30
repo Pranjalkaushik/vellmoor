@@ -9,6 +9,7 @@ Save folder layout:
   characters/<id>/memory/locations/<location_id>/*.md memories about a place
 """
 import json
+import math
 import random
 import re
 import shutil
@@ -17,6 +18,7 @@ from pathlib import Path
 from dice import d20, double_dice, roll
 from enchant import BERSERK_OK, ItemEffects
 from refs import References
+import layout
 import voice
 from spells import PREPARED, XP_LEVELS, Spellcasting, kill_xp
 
@@ -281,12 +283,12 @@ HELP = [
     ("/quest", "quest log (also /quests, /q, Ctrl+Q)"), ("/read <item|n>", "read writing on something you carry (letters, diaries, engravings)"),
     ("/listen [name]", "overhear two NPCs talking to each other (only if some are)"),
     ("/do <action>", "describe a free-form action for the narrator"),
-    ("/inventory", "show numbered inventory slots (also /inv, /i)"), ("/equip <item> [main|off|belt]", "hold or belt an item"),
+    ("/inventory", "show numbered inventory slots (also /inv, /i)"), ("/equip <item> [main|off|belt]", "hold or belt an item (in a fight: takes your turn)"),
     ("/unequip <item>", "put item back in the pack"), ("/take <item>", "pick up from the ground"),
     ("/shop [name]", "see what a shopkeeper here sells, with prices"), ("/buy <item> [xN] [from name]", "ask the price, then /yes to buy"),
     ("/sell <item> [xN] [to name]", "get an offer (more gold the better they like you; not if they dislike you), then /yes"),
     ("/drop <item>", "drop an item"), ("/give <item> to <name>", "hand an item over (or /give 10 gold to <name>)"),
-    ("/loot <corpse>", "take everything from a dead body"), ("/use <item>", "drink a potion / use an item (also /drink)"),
+    ("/loot <corpse>", "take everything from a dead body"), ("/use <item>", "drink a potion / use an item (also /drink; in a fight only from hands or belt)"),
     ("/search", "Perception check for hidden things"), ("/rest [short]", "long rest (8 h): HP, slots; short (1 h): hit dice, warlock slots"),
     ("/sheet", "your character sheet"), ("/mission", "your scenario and goal"), ("/roll <dice>", "roll dice, e.g. /roll 2d6+3"),
     ("/attack [target]", "weapon attack (starts combat); no name = the focused opponent"),
@@ -410,6 +412,7 @@ class Game(Spellcasting, ItemEffects, References):
         if to not in self.world.get("connections", {}).get(here, []):
             raise ValueError(f"{self.chars[cid]['name']} can't go from {here} to {to}: not connected.")
         self.chars[cid]["location"] = to
+        self.chars[cid]["pos"] = list(self.entry(to, here))
         if cid == "player":
             self.player["prep_open"] = False  # 5e: prepared spells are chosen at the end of a long rest, not on the road
         self.locs[here]["characters"] = [c for c in self.locs[here].get("characters", []) if c != cid]
@@ -424,7 +427,74 @@ class Game(Spellcasting, ItemEffects, References):
             for fid, f in self.chars.items():
                 if f.get("following") and f["alive"] and f["location"] == here and not self.can_leave(fid):
                     self.move(fid, to)
+                    f["pos"] = self.near(self.player["pos"], fid)
                     self.say(f"{f['name']} follows you.", "react")
+
+    # ---------- positions inside a place (see layout.py) ----------
+    def entry(self, lid, frm):
+        """Where someone arriving at lid from frm appears: the seed's entry point (set at import), else worked out."""
+        return (self.seed["locations"].get(lid, {}).get("entries", {}).get(frm)
+                or layout.entries(lid, self.locs, map_page).get(frm) or [0.5, 0.92])
+
+    def pos(self, cid):
+        """[x, y] in the current place: as last placed, else the seed's spot (if still at their seed place), else a default."""
+        c, src = self.chars[cid], self.seed["characters"].get(cid, {})
+        if not c.get("pos"):
+            c["pos"] = list(src["pos"]) if src.get("pos") and src.get("location") == c["location"] else \
+                [0.5, 0.5] if cid == "player" else layout.default_pos(cid)
+        return c["pos"]
+
+    def near(self, at, cid):
+        """The closest free spot 5-10 ft from `at` (nobody else within 4 ft of it): beside whoever cid joins."""
+        others = [self.pos(o) for o in self.here(True) + ["player"] if o != cid and self.chars[o]["location"] == self.chars[cid]["location"]]
+        for dx, dy in ((5, 0), (-5, 0), (0, 5), (0, -5), (5, 5), (-5, 5), (5, -5), (-5, -5), (10, 0), (-10, 0)):
+            spot = [round(min(0.97, max(0.03, at[0] + dx / layout.FT_W)), 3), round(min(0.97, max(0.03, at[1] + dy / layout.FT_H)), 3)]
+            if all(abs(spot[0] - o[0]) * layout.FT_W >= 4 or abs(spot[1] - o[1]) * layout.FT_H >= 4 for o in others):
+                return spot
+        return spot
+
+    def join(self, cid):
+        """Talking to cid: you walk over to them, and your party gathers beside you."""
+        if self.combat or self.chars[cid]["location"] != self.loc_id():
+            return
+        self.player["pos"] = self.near(self.pos(cid), "player")
+        for fid in self.here(True):
+            if self.chars[fid].get("following"):
+                self.chars[fid]["pos"] = self.near(self.player["pos"], fid)
+
+    def step_toward(self, a, b, feet):
+        """a moved `feet` toward b (negative: away), in place fractions."""
+        dx, dy = (b[0] - a[0]) * layout.FT_W, (b[1] - a[1]) * layout.FT_H
+        n = math.hypot(dx, dy) or 1
+        return [round(min(0.97, max(0.03, a[0] + dx / n * feet / layout.FT_W)), 3),
+                round(min(0.97, max(0.03, a[1] + dy / n * feet / layout.FT_H)), 3)]
+
+    def feet_between(self, a, b):
+        """Distance between two people here, in 5-ft squares as combat counts it (at least 5)."""
+        pa, pb = self.pos(a), self.pos(b)
+        return max(5, 5 * round(math.hypot((pa[0] - pb[0]) * layout.FT_W, (pa[1] - pb[1]) * layout.FT_H) / 5))
+
+    def positions(self):
+        """Who stands where, for the position box: [(label, x, y, kind)]. In a fight only the combatants, each foe set at
+        their combat distance from you (along the line from you to where they stood)."""
+        me = self.pos("player")
+        if self.combat:
+            cb = self.combat
+            for i, (cid, d) in enumerate(cb["dist"].items()):
+                if not self.chars[cid]["alive"]:
+                    continue  # the fallen stay where they fell
+                q = self.pos(cid)
+                if q == me:  # no direction yet: fan them out
+                    q = [me[0] + math.cos(i * 2.4), me[1] + math.sin(i * 2.4)]
+                self.chars[cid]["pos"] = self.step_toward(me, q, d)
+            who = [(c, "ally") for c in cb["allies"] if self.chars[c]["alive"]] + [(c, "foe") for c in self.foes()] \
+                + [(c, "dead") for c in cb["dist"] if not self.chars[c]["alive"]]
+        else:
+            who = [(c, f"npc:{self.chars[c]['attitude']}") for c in self.here(True)] + [(c, "dead") for c in self.here(False)]
+        for cid, kind in who:
+            c = self.chars[cid]
+            yield f"({c.get('short') or self.seed['characters'].get(cid, {}).get('short') or c['name'][:3].upper()})", *self.pos(cid), kind
+        yield "(YOU)", *me, "you"
 
     def path(self, a, b):
         """Shortest route a -> b over world connections (list of stops after a), or None."""
@@ -836,7 +906,7 @@ class Game(Spellcasting, ItemEffects, References):
                 "prompts": self.state.get("prompts", []),
                 "talking": self.chars[self.talking]["name"] if self.talking else None,
                 "combat": self.combat_line(), "mission": sc.get("title", ""), "completed": self.state.get("completed"),
-                "effects": self.active_effects(), "period": self.day_period(),
+                "effects": self.active_effects(), "period": self.day_period(), "positions": list(self.positions()),
                 "teams": ([p["name"]] + [self.chars[c]["name"] for c in self.combat.get("allies", []) if self.chars[c]["alive"]],
                           [self.chars[c]["name"] for c in self.foes()]) if self.combat else
                          ([p["name"]] + [c["name"] for c in self.chars.values() if c.get("following") and c["alive"]], [])}  # your party
@@ -1261,6 +1331,8 @@ Nobody moves, fights or hands anything over."""
             + "   - /explain {code} for details, /equip <item> [main|off|belt]", "good")
 
     def cmd_equip(self, arg):
+        if self.combat and not self.my_turn():
+            return
         p, eq = self.player, self.player["equipped"]
         words = arg.split()
         slot = words.pop() if words and words[-1] in ("main", "off", "belt") else None
@@ -1300,8 +1372,17 @@ Nobody moves, fights or hands anything over."""
                 return
             eq["off_hand"] = iid
         self.say(f"{it.get('name', iid)} -> {slot}.", "good")
+        self.gear_turn()
+
+    def gear_turn(self):
+        """In a fight, changing what you hold or wear takes your whole turn."""
+        if self.combat:
+            self.say("(Changing your gear took your turn.)", "dim")
+            self.end_player_turn()
 
     def cmd_unequip(self, arg, quiet=False):
+        if self.combat and not quiet and not self.my_turn():
+            return
         eq = self.player["equipped"]
         e = self.match_item(arg, self.player["inventory"]) if not quiet else {"id": arg}
         if not e:
@@ -1317,6 +1398,7 @@ Nobody moves, fights or hands anything over."""
             eq["belt"].remove(e["id"])
         if not quiet:
             self.say(f"{self.item_name(e['id'])} goes back in your pack.", "sys")
+            self.gear_turn()
 
     def cmd_take(self, arg):
         loc = self.loc()
@@ -1754,6 +1836,7 @@ Nobody moves, fights or hands anything over."""
             self.say(f"{c['name']} doesn't understand you. {c['greeting']}", f"npc:{c['attitude']}")
         else:
             self.talking = self.focus = cid
+            self.join(cid)
             self.portrait(cid)
             if rest:
                 self.speak(cid, rest)
@@ -1770,6 +1853,7 @@ Nobody moves, fights or hands anything over."""
             self.say(f"{self.chars[cid]['name']} doesn't understand you.", "err")
             return
         self.talking = cid
+        self.join(cid)
         self.portrait(cid)
         self.speak(cid, rest)
 
@@ -2137,11 +2221,14 @@ PERSUASION THIS TURN (decided by the game's rules - obey it): {self.persuasion_t
             self.say(f'You: "{text}"', "you")
         threat = not event and bool(THREAT_RE.search(text))
         asking = not event and bool(PERSUADE_RE.search(text))
-        along = c.get("following") and not event and re.search(r"\b(come|coming|follow|join|along|with me)\b", text, re.I)
-        self._persuasion = (self.intimidation_outcome(cid) if threat else
+        come = not event and re.search(r"\b(come|coming|follow|join|along|with me)\b", text, re.I)
+        along = come and c.get("following")
+        stuck = come and not along and self.can_leave(cid)  # bound spirit, door guard...: no roll can move them
+        self._persuasion = ({"ok": False, "why": f"you cannot leave, whatever is said: {stuck}", "show": []} if stuck else
+                            self.intimidation_outcome(cid) if threat else
                             {"ok": True, "why": "you already travel with the player", "show": []} if along else  # no new roll
                             self.persuasion_outcome(cid) if self.llm or asking else None)
-        asking = asking and not along
+        asking = asking and not (along or stuck)
         if threat or asking:  # the player is trying: show the roll now, before the reply
             for line in self._persuasion["show"]:
                 self.say(*line)
@@ -2321,7 +2408,7 @@ PERSUASION THIS TURN (decided by the game's rules - obey it): {self.persuasion_t
         order = sorted(init, key=lambda c: (-init[c], c != "player"))
         self.talking, self.focus = None, ids[0]
         self.combat = {"order": order, "i": -1, "round": 1, "turn": None, "move": 0, "disengaged": False, "dodging": False,
-                       "dist": {c: dist or self.chars[c].get("start_distance", 30) for c in ids}, "death": [0, 0],
+                       "dist": {c: dist or self.chars[c].get("start_distance") or self.feet_between("player", c) for c in ids}, "death": [0, 0],
                        "allies": allies, "engaged": {}, "by": by or ids[0], "loc": self.loc_id(), "killed": []}
         self.say("Roll initiative! " + ", ".join(f"{self.chars[c]['name'] if c != 'player' else 'You'} {shown[c]}={init[c]}"
                                                  + (" (ally)" if c in allies else "") for c in order), "combat")
@@ -2678,6 +2765,7 @@ PERSUASION THIS TURN (decided by the game's rules - obey it): {self.persuasion_t
             self.say("You can't move closer." if cb["dist"][cid] > 5 else "You're already next to them.", "err")
             return
         cb["dist"][cid] -= step  # shortcut: 1-D distances; moving toward one foe doesn't change others
+        self.player["pos"] = self.step_toward(self.pos("player"), self.pos(cid), step)
         cb["move"] -= step
         self.say(f"You move {step} ft toward {self.chars[cid]['name']} (now {cb['dist'][cid]} ft). {cb['move']} ft left.", "combat")
 
@@ -2700,6 +2788,9 @@ PERSUASION THIS TURN (decided by the game's rules - obey it): {self.persuasion_t
             return
         for cid in self.foes():
             cb["dist"][cid] += step
+        near = min(self.foes(), key=lambda c: cb["dist"][c], default=None)
+        if near:  # back away from the closest foe
+            self.player["pos"] = self.step_toward(self.pos("player"), self.pos(near), -step)
         cb["move"] -= step
         self.say(f"You fall back {step} ft. {cb['move']} ft left.", "combat")
 

@@ -16,10 +16,10 @@
     "armor": null,
     "belt": []
   },
-  "attitude": -40,
+  "attitude": -60,
   "talkable": false,
   "aggressive": false,
-  "alive": true,
+  "alive": false,
   "greeting": "*the armor does not move*",
   "hostile_line": "*the empty helm turns toward you*",
   "fixed": {
@@ -58,6 +58,8 @@
     "insight": -4
   },
   "id": "hollow_armor",
-  "hp": 22,
-  "home": "hollow_house"
+  "hp": 0,
+  "home": "hollow_house",
+  "died_at": 1381,
+  "effects": []
 }

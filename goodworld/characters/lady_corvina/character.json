@@ -21,7 +21,7 @@
     "armor": null,
     "belt": []
   },
-  "attitude": 0,
+  "attitude": 1,
   "talkable": true,
   "aggressive": false,
   "alive": true,

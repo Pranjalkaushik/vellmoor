@@ -125,10 +125,8 @@
       "short": "RL",
       "setting": "interior",
       "characters": [
-        "brannoc",
         "hob_carter",
-        "pell",
-        "player"
+        "pell"
       ],
       "starting_memories": {
         "brannoc": {
@@ -394,6 +392,8 @@
       "short": "GR",
       "setting": "exterior",
       "characters": [
+        "brannoc",
+        "player",
         "widow_hesk"
       ],
       "starting_memories": {
