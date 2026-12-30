@@ -1,0 +1,119 @@
+{
+  "game": "vellmoor-save",
+  "started": true,
+  "scenario": {
+    "id": "tithe",
+    "title": "The Unpaid Tithe",
+    "start": "harrowgate_square",
+    "clock": 480,
+    "background": "You are a sworn agent of the Lantern Guild of Harrowgate, debt-collectors and keepers of the town's covenants. You carry the Guild's brass seal. Three nights ago the tithe coffer that keeps Harrowgate's dead asleep was stolen from the crypt altar, and the graves have begun to heave.",
+    "mission": "Recover the Tithe Coffer and return it to Sister Maren at the Temple of Dawn (give tithe coffer to Maren).",
+    "items": [
+      {
+        "id": "guild_seal",
+        "qty": 1
+      }
+    ],
+    "goal": {
+      "action": "give",
+      "item": "tithe_coffer",
+      "target": "sister_maren"
+    },
+    "ending": "Sister Maren breaks the Guild wax with your seal and carries the coffer down to the crypt. That night the graves of Harrowgate settle, one by one, and the town sleeps. The Guild writes your name in its ledger - in the column for debts paid.",
+    "attitude": {
+      "sister_maren": 40,
+      "captain_varn": 15,
+      "brannoc": 20
+    },
+    "player_memories": {
+      "characters": {
+        "sister_maren": [
+          "Sister Maren came to the Guild hall herself and asked for an agent. The Guild sent me."
+        ],
+        "captain_varn": [
+          "Captain Varn grudgingly agreed to let the Guild handle the tithe. She suspects a thief."
+        ]
+      },
+      "locations": {
+        "harrowgate_square": [
+          "I've worked Harrowgate for the Guild for two years. I know its alleys and its debtors."
+        ]
+      }
+    },
+    "npc_memories": {
+      "sister_maren": {
+        "characters": {
+          "player": [
+            "I went to the Lantern Guild and asked for their sworn agent. They sent this one. Only they may return the coffer."
+          ]
+        }
+      },
+      "captain_varn": {
+        "characters": {
+          "player": [
+            "The Guild's agent is looking into the tithe. Fine. Less work for my guards."
+          ]
+        }
+      },
+      "brannoc": {
+        "characters": {
+          "player": [
+            "This one works for the Guild. Pays their tab, which is more than most."
+          ]
+        }
+      },
+      "pell": {
+        "characters": {
+          "player": [
+            "That's a Guild agent. Guild agents collect debts. Act natural, Pell. ACT NATURAL."
+          ]
+        }
+      }
+    }
+  },
+  "clock": 480,
+  "completed": false,
+  "dead": false,
+  "log": [
+    [
+      "== Harrowgate Square ==  (Day 1 08:00)",
+      "good"
+    ],
+    [
+      "Cobbles slick with drizzle ring a dry fountain topped by a bronze lantern-bearer. Shuttered shops lean together and a notice board flutters with bounties. Smoke curls from the Rusty Lantern tavern, the Temple of Dawn's white bell-tower rises behind it, and the cemetery gate creaks at the end of a muddy lane, and a steep cobbled lane climbs to the grey walls of Harrow Keep.",
+      "place"
+    ],
+    [
+      "  Captain Ilsa Varn (Guard Captain) - neutral",
+      "tag:15"
+    ],
+    [
+      "  Wick (Street Urchin) - neutral  [local - ask around]",
+      "tag:10"
+    ],
+    [
+      "  Guardsman Brisk (Town Guard) - neutral  [local - ask around]",
+      "tag:5"
+    ],
+    [
+      "Exits: tavern [RL], temple [TD], cemetery [HC], greymist [GR] (4 mi), reedwater [REE] (6 mi), keep [HK]",
+      "sys"
+    ],
+    [
+      "You know no spells. (/spells)",
+      "err"
+    ]
+  ],
+  "npc_clock": 480,
+  "talking": null,
+  "turn": 4,
+  "prompts": [
+    "/look",
+    "/cast <ADHW>",
+    "/map",
+    "/scene"
+  ],
+  "convo_clock": 480,
+  "convos": [],
+  "fx_clock": 480
+}

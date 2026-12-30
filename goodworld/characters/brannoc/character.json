@@ -1,0 +1,113 @@
+{
+  "level": 2,
+  "speed": 30,
+  "inventory": [
+    {
+      "id": "club",
+      "qty": 1
+    },
+    {
+      "id": "potion_healing",
+      "qty": 1
+    },
+    {
+      "id": "rations",
+      "qty": 10
+    },
+    {
+      "id": "ale",
+      "qty": 39
+    },
+    {
+      "id": "torch",
+      "qty": 5
+    },
+    {
+      "id": "rope",
+      "qty": 2
+    },
+    {
+      "id": "gold",
+      "qty": 42
+    }
+  ],
+  "attacks": [
+    {
+      "name": "Club",
+      "to_hit": 4,
+      "damage": "1d4+2",
+      "range": 5,
+      "long": 5
+    }
+  ],
+  "equipped": {
+    "main_hand": null,
+    "off_hand": null,
+    "armor": null,
+    "belt": []
+  },
+  "attitude": 40,
+  "talkable": true,
+  "aggressive": false,
+  "alive": true,
+  "greeting": "Come in out of the wet, friend. Ale's two copper, gossip's free.",
+  "hostile_line": "Out. Now. Before I fetch the captain.",
+  "fixed": {
+    "temperament": "calm, dry humour, protective of his regulars",
+    "values": {
+      "volatility": 3,
+      "power": 3,
+      "courage": 6,
+      "greed": 4,
+      "honesty": 7,
+      "loyalty": 8,
+      "trust": 6
+    },
+    "ideal": "A warm room and a fair price for everyone.",
+    "bond": "His tavern and the town of Harrowgate.",
+    "flaw": "Can't resist passing on gossip.",
+    "speech": "Short sentences, calls everyone 'friend', soldier slang.",
+    "secrets": [
+      "He noticed Pell paying for drinks with old tithe silver two nights ago."
+    ],
+    "type": "merchant",
+    "combat_class": "fighter",
+    "level": 2
+  },
+  "name": "Brannoc Teel",
+  "kind": "npc",
+  "race": "Human",
+  "class": "Innkeeper (retired soldier)",
+  "location": "rusty_lantern",
+  "description": "A broad, grey-bearded man with a soldier's limp and a bar towel always over one shoulder.",
+  "abilities": {
+    "str": 14,
+    "dex": 10,
+    "con": 13,
+    "int": 10,
+    "wis": 12,
+    "cha": 11
+  },
+  "ac": 10,
+  "max_hp": 18,
+  "shop": {
+    "ale": 1,
+    "rations": 1,
+    "torch": 1,
+    "rope": 2
+  },
+  "short": "BT",
+  "skills": {
+    "insight": 3
+  },
+  "id": "brannoc",
+  "proficiency": 2,
+  "class_stats": "fighter",
+  "hp": 18,
+  "home": "rusty_lantern",
+  "shop_stocked": true,
+  "following": true,
+  "locked": {
+    "persuasion": 88
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "level": 1,
+  "speed": 30,
+  "inventory": [],
+  "attacks": [
+    {
+      "name": "Bite",
+      "to_hit": 9,
+      "damage": "4d10+5",
+      "range": 5
+    },
+    {
+      "name": "Claws",
+      "to_hit": 9,
+      "damage": "2d6+5",
+      "range": 5
+    }
+  ],
+  "equipped": {
+    "main_hand": null,
+    "off_hand": null,
+    "armor": null,
+    "belt": []
+  },
+  "attitude": -20,
+  "talkable": true,
+  "aggressive": false,
+  "alive": true,
+  "greeting": "(a slick voice in your skull) Little boat. Come no closer... unless you would like to strike a bargain?",
+  "hostile_line": "(telepathic hissing) Sink. Sink and forget.",
+  "fixed": {
+    "temperament": "cunning, mercenary, faithless",
+    "values": {
+      "volatility": 5,
+      "power": 6,
+      "courage": 5,
+      "greed": 9,
+      "honesty": 1,
+      "loyalty": 2,
+      "trust": 2
+    },
+    "speech": "Telepathic, oily, full of promises.",
+    "secrets": [
+      "Ordered to let nothing leave the island that might spread the curse. They sink any ship that touches it.",
+      "They want the adventurers to find and free surviving yugoloths inside, the oinoloth Malika Tahoun above all, and promise treasure they never mean to give. The strike team went ashore on the 'beautiful island' face."
+    ],
+    "type": "monster"
+  },
+  "name": "Hydroloths",
+  "kind": "monster",
+  "race": "Yugoloth",
+  "class": "Hydroloth (three)",
+  "location": "styx_sea",
+  "description": "Three invisible, frog-like fiends gliding under the black water; only ripples and bubbles show where they are.",
+  "abilities": {
+    "str": 21,
+    "dex": 21,
+    "con": 16,
+    "int": 19,
+    "wis": 10,
+    "cha": 14
+  },
+  "ac": 15,
+  "max_hp": 135,
+  "bound": "Bound by contract to guard the black water.",
+  "multiattack": 2,
+  "short": "HYD",
+  "skills": {
+    "insight": 0
+  },
+  "id": "hydroloths",
+  "hp": 135,
+  "home": "styx_sea"
+}

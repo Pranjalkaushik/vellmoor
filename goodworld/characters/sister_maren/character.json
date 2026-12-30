@@ -1,0 +1,103 @@
+{
+  "level": 2,
+  "speed": 30,
+  "inventory": [
+    {
+      "id": "mace",
+      "qty": 1
+    },
+    {
+      "id": "holy_symbol",
+      "qty": 1
+    },
+    {
+      "id": "potion_healing",
+      "qty": 4
+    },
+    {
+      "id": "gold",
+      "qty": 12
+    }
+  ],
+  "attacks": [
+    {
+      "name": "Mace",
+      "to_hit": 2,
+      "damage": "1d6+0",
+      "range": 5,
+      "long": 5
+    },
+    {
+      "name": "Sacred Flame",
+      "save": "dex",
+      "dc": 13,
+      "damage": "1d8",
+      "range": 60,
+      "long": 60
+    }
+  ],
+  "equipped": {
+    "main_hand": null,
+    "off_hand": null,
+    "armor": null,
+    "belt": []
+  },
+  "attitude": 5,
+  "talkable": true,
+  "aggressive": false,
+  "alive": true,
+  "greeting": "Dawn keep you. Speak plainly; the dead are restless and I have little time.",
+  "hostile_line": "Leave this house of Dawn.",
+  "fixed": {
+    "temperament": "stern, principled, kinder than she looks",
+    "values": {
+      "volatility": 2,
+      "power": 5,
+      "courage": 7,
+      "greed": 1,
+      "honesty": 9,
+      "loyalty": 9,
+      "trust": 4
+    },
+    "ideal": "Covenants must be kept, or the world unravels.",
+    "bond": "The Temple of Dawn and the sleeping dead of Harrowgate.",
+    "flaw": "Rigid; will not bend a rule even to save time.",
+    "speech": "Formal, measured, quotes scripture of the Dawn.",
+    "secrets": [
+      "As a girl she was an acolyte who served at Hollow House and saw Lady Ysolde's black candles.",
+      "By covenant law she may only accept the returned tithe coffer from the Lantern Guild's sworn agent, sealed in Guild wax. She will refuse it from anyone else, however kindly, and tell them to bring the Guild's agent."
+    ],
+    "type": "clergy",
+    "combat_class": "cleric",
+    "level": 2
+  },
+  "name": "Sister Maren",
+  "kind": "npc",
+  "race": "Human",
+  "class": "Priest of Dawn",
+  "location": "temple_of_dawn",
+  "description": "A tall, stern woman in white with ink-stained fingers and tired eyes.",
+  "abilities": {
+    "str": 10,
+    "dex": 10,
+    "con": 12,
+    "int": 13,
+    "wis": 16,
+    "cha": 13
+  },
+  "ac": 10,
+  "max_hp": 15,
+  "shop": {
+    "potion_healing": 50
+  },
+  "short": "SM",
+  "skills": {
+    "insight": 5
+  },
+  "id": "sister_maren",
+  "proficiency": 2,
+  "class_stats": "cleric",
+  "hp": 15,
+  "home": "temple_of_dawn",
+  "shop_stocked": true
+}

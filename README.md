@@ -42,7 +42,8 @@ Optional: `sudo apt install espeak-ng` lets NPCs speak aloud with `/voice`.
 
 1. **Connect an LLM**: pick a provider, or "No LLM - play offline". API keys are read from `ANTHROPIC_API_KEY`,
    `GEMINI_API_KEY`, `OPENAI_API_KEY` or `OPENROUTER_API_KEY` if set. Settings are saved in `~/.config/vellmoor/`.
-2. **New game**: give a folder for the save files.
+2. **New game**: name your world. It is saved under `~/.local/share/vellmoor/worlds/<name>` (type a full path to
+   keep it somewhere else).
 3. **Create your character**: name, race, one of 12 classes (Fighter, Wizard, Rogue, Cleric, Druid, Ranger, Barbarian,
    Paladin, Monk, Bard, Sorcerer, Warlock) and ability scores.
 

@@ -324,6 +324,11 @@ def test_npc_reply_obeys_persuasion_rules():
     llm.chat = lambda system, messages, max_tokens=500, fast=False: seen.append(system) or "Lead on.\n[follow]"
     out = texts(g.handle("/say come with me"))
     assert "you AGREE" in seen[-1] and "Persuasion check: d20[20]" in out and maren["following"]
+    # already following: asking again is not a new roll (a fumble here used to make them refuse)
+    engine.d20 = lambda adv=0: (1, "d20[1]")
+    llm.chat = lambda system, messages, max_tokens=500, fast=False: seen.append(system) or "Aye, right behind you."
+    out = texts(g.handle("/say are you coming with me?"))
+    assert "Persuasion check" not in out and "you AGREE" in seen[-1] and maren["following"]
 
 
 def test_threats_roll_intimidation_against_npc():

@@ -1,0 +1,127 @@
+{
+  "level": 1,
+  "speed": 30,
+  "inventory": [
+    {
+      "id": "longsword",
+      "qty": 1
+    },
+    {
+      "id": "shield",
+      "qty": 1
+    },
+    {
+      "id": "chain_mail",
+      "qty": 1
+    },
+    {
+      "id": "handaxe",
+      "qty": 1
+    },
+    {
+      "id": "potion_healing",
+      "qty": 2
+    },
+    {
+      "id": "torch",
+      "qty": 2
+    },
+    {
+      "id": "gold",
+      "qty": 10
+    },
+    {
+      "id": "guild_seal",
+      "qty": 1
+    }
+  ],
+  "attacks": [],
+  "equipped": {
+    "main_hand": "longsword",
+    "off_hand": "shield",
+    "armor": "chain_mail",
+    "belt": [
+      "potion_healing",
+      "handaxe"
+    ]
+  },
+  "attitude": 100,
+  "talkable": true,
+  "aggressive": false,
+  "alive": true,
+  "greeting": "...",
+  "hostile_line": "Leave.",
+  "fixed": {
+    "note": "Set at character creation; never changed by the game or the LLM.",
+    "race": "Human",
+    "class": "Fighter",
+    "base_abilities": [
+      15,
+      14,
+      13,
+      12,
+      10,
+      8
+    ]
+  },
+  "id": "player",
+  "name": "pl",
+  "kind": "player",
+  "race": "Human",
+  "class": "Fighter",
+  "race_id": "human",
+  "class_id": "fighter",
+  "abilities": {
+    "str": 16,
+    "dex": 14,
+    "con": 15,
+    "int": 9,
+    "wis": 13,
+    "cha": 11
+  },
+  "max_hp": 12,
+  "hp": 12,
+  "xp": 0,
+  "slots": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "effects": [],
+  "temp_hp": 0,
+  "hit_dice": 1,
+  "conc": null,
+  "reaction": null,
+  "proficiency": 2,
+  "weapon_prof": [
+    "simple",
+    "martial"
+  ],
+  "skills": [
+    "athletics",
+    "perception",
+    "intimidation"
+  ],
+  "spells": [],
+  "cast_ability": null,
+  "location": "harrowgate_square",
+  "background": "You are a sworn agent of the Lantern Guild of Harrowgate, debt-collectors and keepers of the town's covenants. You carry the Guild's brass seal. Three nights ago the tithe coffer that keeps Harrowgate's dead asleep was stolen from the crypt altar, and the graves have begun to heave.",
+  "prep_open": true,
+  "swaps": 0,
+  "short": "PLS",
+  "true_abilities": {
+    "str": 16,
+    "dex": 14,
+    "con": 15,
+    "int": 9,
+    "wis": 13,
+    "cha": 11
+  },
+  "felt_effects": []
+}

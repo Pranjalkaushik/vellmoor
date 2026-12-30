@@ -1,0 +1,63 @@
+{
+  "level": 1,
+  "speed": 30,
+  "inventory": [],
+  "attacks": [
+    {
+      "name": "Slam",
+      "to_hit": 4,
+      "damage": "1d6+2",
+      "range": 5
+    }
+  ],
+  "equipped": {
+    "main_hand": null,
+    "off_hand": null,
+    "armor": null,
+    "belt": []
+  },
+  "attitude": -60,
+  "talkable": false,
+  "aggressive": false,
+  "alive": true,
+  "greeting": "*the armor does not move*",
+  "hostile_line": "*the empty helm turns toward you*",
+  "fixed": {
+    "temperament": "silent, obedient to its binding",
+    "values": {
+      "volatility": 10,
+      "power": 5,
+      "courage": 10,
+      "greed": 0,
+      "honesty": 0,
+      "loyalty": 10,
+      "trust": 0
+    },
+    "type": "monster"
+  },
+  "name": "Hollow Sentinel",
+  "kind": "monster",
+  "race": "Construct",
+  "class": "Animated Armor",
+  "location": "hollow_house",
+  "description": "A suit of black plate with a serpent crest. The visor is empty. It stands motionless before the cellar door.",
+  "abilities": {
+    "str": 14,
+    "dex": 11,
+    "con": 13,
+    "int": 1,
+    "wis": 3,
+    "cha": 1
+  },
+  "ac": 18,
+  "max_hp": 22,
+  "start_distance": 5,
+  "blocks_exit": "cellar",
+  "short": "HOS",
+  "skills": {
+    "insight": -4
+  },
+  "id": "hollow_armor",
+  "hp": 22,
+  "home": "hollow_house"
+}

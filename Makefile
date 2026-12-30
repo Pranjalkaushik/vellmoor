@@ -17,7 +17,7 @@ VERSION := $(shell sed -n 's/^version = "\(.*\)"/\1/p' pyproject.toml)
 
 .PHONY: start build test release version
 
-# make start: build the image and play. Saves go to ./saves (pick /saves/<name> in the game); LLM settings persist in
+# make start: build the image and play. Worlds are saved in ./saves/<name>; LLM settings persist in
 # ~/.config/vellmoor. API keys are passed through from your shell. Host networking lets Ollama / LM Studio on localhost work.
 start: build
 	mkdir -p $(SAVES) $(CONFIG)

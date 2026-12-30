@@ -1,0 +1,87 @@
+{
+  "level": 9,
+  "speed": 30,
+  "inventory": [
+    {
+      "id": "spiked_chain",
+      "qty": 1
+    },
+    {
+      "id": "studded_leather",
+      "qty": 1
+    },
+    {
+      "id": "potion_healing",
+      "qty": 2
+    }
+  ],
+  "attacks": [
+    {
+      "name": "Spiked Chain",
+      "to_hit": 4,
+      "damage": "2d4+4",
+      "range": 5,
+      "long": 5
+    }
+  ],
+  "equipped": {
+    "main_hand": null,
+    "off_hand": null,
+    "armor": null,
+    "belt": []
+  },
+  "attitude": -10,
+  "talkable": true,
+  "aggressive": false,
+  "alive": true,
+  "greeting": "Stay back! ...You are not from the water. Who are you?",
+  "hostile_line": "I will not be taken. Not by you.",
+  "fixed": {
+    "temperament": "frightened, wary, fiercely loyal once trusted",
+    "values": {
+      "volatility": 6,
+      "power": 3,
+      "courage": 6,
+      "greed": 2,
+      "honesty": 7,
+      "loyalty": 9,
+      "trust": 3
+    },
+    "ideal": "No friend is left in the dark.",
+    "bond": "Her dead friend Astilbe.",
+    "flaw": "Remembers almost nothing since she sighted the island.",
+    "speech": "Whispers, halting, often stops mid-sentence as if a thought just vanished.",
+    "secrets": [
+      "The Styx sea has wiped her memory of everything since the island was sighted. She warns of creatures in the water that ate her friends.",
+      "The one memory the water could not take: she volunteered because she dreamed her dead friend Astilbe was on the island and could be rescued. She will join anyone who promises to help find Astilbe."
+    ],
+    "type": "soldier",
+    "combat_class": "monk",
+    "level": 9
+  },
+  "name": "Fern",
+  "kind": "npc",
+  "race": "Shadar-kai",
+  "class": "Shadow Dancer",
+  "location": "shadarkai_caravel",
+  "description": "A gaunt grey-skinned elf in wet black leathers, clutching a spiked chain, a cap of water breathing on her head.",
+  "abilities": {
+    "str": 12,
+    "dex": 18,
+    "con": 14,
+    "int": 14,
+    "wis": 11,
+    "cha": 12
+  },
+  "ac": 16,
+  "max_hp": 66,
+  "short": "FER",
+  "skills": {
+    "insight": 4
+  },
+  "id": "fern",
+  "proficiency": 4,
+  "class_stats": "monk",
+  "hp": 66,
+  "home": "shadarkai_caravel"
+}

@@ -1,0 +1,86 @@
+{
+  "level": 3,
+  "speed": 30,
+  "inventory": [
+    {
+      "id": "spear",
+      "qty": 1
+    },
+    {
+      "id": "silver_frog_brooch",
+      "qty": 1
+    },
+    {
+      "id": "gold",
+      "qty": 30
+    }
+  ],
+  "attacks": [
+    {
+      "name": "Spear",
+      "to_hit": 4,
+      "damage": "1d6+2",
+      "range": 5,
+      "long": 5
+    }
+  ],
+  "equipped": {
+    "main_hand": null,
+    "off_hand": null,
+    "armor": null,
+    "belt": []
+  },
+  "attitude": -40,
+  "talkable": true,
+  "aggressive": false,
+  "alive": true,
+  "greeting": "*BRROOAK* Dry-skin dares enter Great Gulpmaw's shrine? Speak, before Gulpmaw is hungry.",
+  "hostile_line": "Great Gulpmaw will eat you whole!",
+  "fixed": {
+    "temperament": "greedy, vain, boastful",
+    "values": {
+      "volatility": 7,
+      "power": 6,
+      "courage": 5,
+      "greed": 10,
+      "honesty": 3,
+      "loyalty": 2,
+      "trust": 2
+    },
+    "speech": "Booming, pompous broken Common, refers to himself in the third person as 'Great Gulpmaw'.",
+    "secrets": [
+      "He cannot move the Toad either; the witchlight burns him.",
+      "He would trade almost anything for more 'frog treasures'.",
+      "He will fight anyone who touches the Toad."
+    ],
+    "type": "leader",
+    "combat_class": "barbarian",
+    "level": 3
+  },
+  "name": "Chief Gulpmaw",
+  "kind": "npc",
+  "race": "Mirefolk",
+  "class": "Chieftain",
+  "location": "sunken_shrine",
+  "description": "A huge, bloated frog-man on a driftwood throne, wearing a silver frog brooch on a necklace of shells, a barbed spear across his knees.",
+  "abilities": {
+    "str": 15,
+    "dex": 12,
+    "con": 14,
+    "int": 9,
+    "wis": 11,
+    "cha": 10
+  },
+  "ac": 13,
+  "max_hp": 32,
+  "start_distance": 15,
+  "short": "CHG",
+  "skills": {
+    "insight": 2
+  },
+  "id": "chief_gulpmaw",
+  "proficiency": 2,
+  "class_stats": "barbarian",
+  "hp": 32,
+  "home": "sunken_shrine"
+}

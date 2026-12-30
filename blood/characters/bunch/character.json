@@ -1,0 +1,74 @@
+{
+  "level": 1,
+  "speed": 30,
+  "inventory": [],
+  "attacks": [
+    {
+      "name": "Bite",
+      "to_hit": 5,
+      "damage": "1d8+3",
+      "range": 5
+    },
+    {
+      "name": "Claws",
+      "to_hit": 5,
+      "damage": "1d4+3",
+      "range": 5
+    }
+  ],
+  "equipped": {
+    "main_hand": null,
+    "off_hand": null,
+    "armor": null,
+    "belt": []
+  },
+  "attitude": 0,
+  "talkable": true,
+  "aggressive": false,
+  "alive": true,
+  "greeting": "Welcome, welcome to Acheron! Name? Cause of death? And what did you do when you were alive?",
+  "hostile_line": "Oh dear. Oh dear, dear. I shall have to tell the master.",
+  "fixed": {
+    "temperament": "unctuous, curious, scheming",
+    "values": {
+      "volatility": 4,
+      "power": 3,
+      "courage": 3,
+      "greed": 8,
+      "honesty": 2,
+      "loyalty": 6,
+      "trust": 3
+    },
+    "speech": "Bureaucratic, cheerful, asks endless questions as if filling in forms for the newly dead.",
+    "secrets": [
+      "Not a devil: came for the endless bones, which it mines with speak with dead.",
+      "Vargo charged it with finding the cleverest visitors. Its 'welcome questions' and riddles are intelligence tests. It pays special attention to wizards.",
+      "If visitors seem troublesome, it tells them Vargo can send them home, and leads them into a trap."
+    ],
+    "type": "monster"
+  },
+  "name": "Bunch",
+  "kind": "monster",
+  "race": "Berbalang",
+  "class": "Berbalang",
+  "location": "cube_reception",
+  "description": "A naked, red-skinned humanoid with a grotesque hairless head and long bat wings, lounging behind the desk like a clerk.",
+  "abilities": {
+    "str": 9,
+    "dex": 16,
+    "con": 9,
+    "int": 17,
+    "wis": 11,
+    "cha": 10
+  },
+  "ac": 14,
+  "max_hp": 38,
+  "multiattack": 2,
+  "short": "BUN",
+  "skills": {
+    "insight": 0
+  },
+  "id": "bunch",
+  "hp": 38,
+  "home": "cube_reception"
+}

@@ -1,0 +1,93 @@
+{
+  "level": 1,
+  "speed": 30,
+  "inventory": [
+    {
+      "id": "quarterstaff",
+      "qty": 1
+    },
+    {
+      "id": "potion_healing",
+      "qty": 1
+    },
+    {
+      "id": "gold",
+      "qty": 25
+    }
+  ],
+  "attacks": [
+    {
+      "name": "Quarterstaff",
+      "to_hit": 1,
+      "damage": "1d6-1",
+      "range": 5,
+      "long": 5
+    },
+    {
+      "name": "Produce Flame",
+      "to_hit": 4,
+      "damage": "1d8",
+      "range": 5,
+      "long": 5
+    }
+  ],
+  "equipped": {
+    "main_hand": null,
+    "off_hand": null,
+    "armor": null,
+    "belt": []
+  },
+  "attitude": 10,
+  "talkable": true,
+  "aggressive": false,
+  "alive": true,
+  "greeting": "Welcome to Reedwater, stranger. Mind the planks - the water's higher than it ought to be.",
+  "hostile_line": "Reedwater has enough troubles without you.",
+  "fixed": {
+    "temperament": "gentle, worried, patient",
+    "values": {
+      "volatility": 2,
+      "power": 3,
+      "courage": 5,
+      "greed": 1,
+      "honesty": 9,
+      "loyalty": 9,
+      "trust": 5
+    },
+    "ideal": "The village before the self.",
+    "bond": "Reedwater, his son Arlo, and his sister Hesk.",
+    "flaw": "Too trusting of old friends.",
+    "speech": "Slow, thoughtful, fishing metaphors.",
+    "secrets": [
+      "He sent the blessed reed token to the one outsider he trusts, a scout who saved his son. Only that token's bearer can lift the Toad from its witchlight."
+    ],
+    "type": "leader",
+    "combat_class": "druid",
+    "level": 1
+  },
+  "name": "Elder Fennick",
+  "kind": "npc",
+  "race": "Human",
+  "class": "Village Elder",
+  "location": "reedwater",
+  "description": "A thin old fisherman with a long white braid, leaning on a heron-headed staff.",
+  "abilities": {
+    "str": 8,
+    "dex": 10,
+    "con": 10,
+    "int": 12,
+    "wis": 15,
+    "cha": 13
+  },
+  "ac": 10,
+  "max_hp": 8,
+  "short": "EF",
+  "skills": {
+    "insight": 4
+  },
+  "id": "elder_fennick",
+  "proficiency": 2,
+  "class_stats": "druid",
+  "hp": 8,
+  "home": "reedwater"
+}

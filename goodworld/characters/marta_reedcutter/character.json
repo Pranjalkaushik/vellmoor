@@ -1,0 +1,72 @@
+{
+  "level": 1,
+  "speed": 30,
+  "inventory": [
+    {
+      "id": "gold",
+      "qty": 2
+    }
+  ],
+  "attacks": [
+    {
+      "name": "Fists",
+      "to_hit": 2,
+      "damage": "1d2",
+      "range": 5
+    }
+  ],
+  "equipped": {
+    "main_hand": null,
+    "off_hand": null,
+    "armor": null,
+    "belt": []
+  },
+  "attitude": 10,
+  "talkable": true,
+  "aggressive": false,
+  "alive": true,
+  "greeting": "Oh! A visitor - mind the planks, the water's up again. Are you here to help?",
+  "hostile_line": "Stay away from my children!",
+  "fixed": {
+    "temperament": "warm, worried, practical",
+    "values": {
+      "volatility": 3,
+      "power": 2,
+      "courage": 5,
+      "greed": 3,
+      "honesty": 8,
+      "loyalty": 7,
+      "trust": 6
+    },
+    "ideal": "Look after your neighbours and they'll look after you.",
+    "bond": "Her two little ones.",
+    "flaw": "Frets about everything.",
+    "speech": "Quick, kind, practical, a little breathless.",
+    "secrets": [],
+    "type": "commoner"
+  },
+  "name": "Marta Reedcutter",
+  "kind": "npc",
+  "generic": true,
+  "race": "Human",
+  "class": "Reed-Cutter",
+  "location": "reedwater",
+  "description": "A red-haired woman with a long braid, a green bodice and a basket on her arm, mud to the knees.",
+  "abilities": {
+    "str": 10,
+    "dex": 11,
+    "con": 11,
+    "int": 10,
+    "wis": 12,
+    "cha": 11
+  },
+  "ac": 10,
+  "max_hp": 4,
+  "short": "MR",
+  "skills": {
+    "insight": 1
+  },
+  "id": "marta_reedcutter",
+  "hp": 4,
+  "home": "reedwater"
+}

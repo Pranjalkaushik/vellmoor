@@ -134,12 +134,19 @@ def choose_scenario(ui, seed):
     return sc[ui.menu("Choose your scenario", "Where does your story begin?", [s["title"] for s in sc], previews)]
 
 
+def worlds_dir():
+    """Where named worlds live. In Docker only /saves reaches your disk (make start)."""
+    return "/saves" if os.path.isdir("/saves") else os.path.expanduser("~/.local/share/vellmoor/worlds")
+
+
 def save_path(typed):
-    """A typed save folder -> absolute path. In Docker only /saves reaches your disk, so a relative name means /saves/<name>
-    (otherwise it would land in the image's /app, which isn't yours to write)."""
+    """A world name (or, for those who want one, a folder path) -> absolute save folder. A plain name is a folder under
+    worlds_dir(); an old relative save folder that exists here still opens."""
     path = os.path.expanduser(typed.strip())
     if path and not os.path.isabs(path):
-        path = os.path.join("/saves", path.removeprefix("saves/")) if os.path.isdir("/saves") else os.path.abspath(path)
+        here = os.path.abspath(path)
+        path = here if engine.is_save_dir(here) and not os.path.isdir("/saves") else \
+            os.path.join(worlds_dir(), path.removeprefix("saves/"))
     return path
 
 
@@ -148,14 +155,13 @@ def setup(ui):
     cfg = load_cfg()
     llm = setup_llm(ui, cfg)
     last = cfg.get("last_save", "")
-    opts = ["Start a new game"] + ([f"Continue ({last})", "Continue another save folder"] if last else ["Continue a save folder"])
+    opts = ["Start a new game"] + ([f"Continue {os.path.basename(last)}", "Continue another world"] if last else ["Continue a world"])
     i = ui.menu("Vellmoor", "Continue or start a new game?", opts)
     if i == 0:
         while True:
             docker = os.path.isdir("/saves")  # inside the container only /saves reaches your disk (make start)
-            path = save_path(ui.ask("New game", "Paste the folder where the game should save its files"
-                                    + (" (in Docker: a folder under /saves, e.g. /saves/game1)" if docker else "")))
-            err = engine.check_new_game_dir(path) if path else "Please enter a folder."
+            path = save_path(ui.ask("New game", "Name your world - every tale is kept in its own world (e.g. Ashen Vale)"))
+            err = engine.check_new_game_dir(path) if path else "Your world needs a name."
             if not err:
                 try:  # fail here with a message, not later with a crash after character creation
                     Path(path).mkdir(parents=True, exist_ok=True)
@@ -164,7 +170,8 @@ def setup(ui):
             if err:
                 ui.say(err, "err")
                 continue
-            if engine.is_save_dir(path) and ui.menu("New game", "A save exists there and will be erased. Continue?", ["No", "Yes"]) != 1:
+            if engine.is_save_dir(path) and ui.menu("New game", f"A world named {os.path.basename(path)} already exists. Unmake it and begin anew?",
+                                                    ["No, pick another name", "Yes, erase it"]) != 1:
                 continue
             break
         seed = engine.load_seed()
@@ -176,9 +183,9 @@ def setup(ui):
         game = engine.Game(path, llm)
         game.start(choose_scenario(ui, seed))
     else:
-        path = save_path(last if (last and i == 1) else ui.ask("Continue", "Save folder"))
+        path = save_path(last if (last and i == 1) else ui.ask("Continue", "Which world do you return to?"))
         if not engine.is_save_dir(path) or not engine.read_json(Path(path) / "save.json").get("started"):
-            ui.menu("Continue", f"No game save found in {path}.", ["Quit"])
+            ui.menu("Continue", f"No world named {os.path.basename(path)} was found.", ["Quit"])
             return None
         game = engine.Game(path, llm)
         if game.state.get("dead"):
@@ -551,9 +558,10 @@ class TUI:
         if st["slots"]:
             left = self.g.player['slots']
             rows.append(('Slots ' + '  '.join(f'L{i + 1} ' + '●' * left[i] + '○' * (n - left[i]) for i, n in enumerate(self.g.max_slots()) if n), 0))
-        if st["teams"]:  # in a fight: your side (green) x their side (red), names wrapped whole
+        if st["teams"]:  # in a fight: your side (green) x their side (red); otherwise "Party:" and your side. Names wrapped whole
             mine, theirs = st["teams"]
-            segs = [(n + ("," if i < len(mine) - 1 else ""), self.pairs["good"] | bold) for i, n in enumerate(mine)] + [("x", bold)] \
+            segs = ([] if theirs else [("Party:", self.pairs["dim"])]) \
+                + [(n + ("," if i < len(mine) - 1 else ""), self.pairs["good"] | bold) for i, n in enumerate(mine)] + [("x", bold)] * bool(theirs) \
                 + [(n + ("," if i < len(theirs) - 1 else ""), self.pairs["err"] | bold) for i, n in enumerate(theirs)]
             line, used = [], 0
             for text, a in segs:
@@ -713,8 +721,7 @@ class TUI:
                         for j, ln in enumerate(textwrap.wrap(label, cw - 2)[:2]):
                             self.put(cy + 1 + j, cx + 1, ln, bold)
             else:
-                self.box(y, 0, grid_h, W, "Game log  (/help, D/N/G + Up/Down scroll)" if small
-                         else "Prompts and game log  (/inventory shows items here, /help, Ctrl+Q quests, D/N/G + Up/Down scroll DM/NPC/log)", act("sys"))
+                self.box(y, 0, grid_h, W, "Game Logs", act("sys"))
                 self.log_in(y + 1, 2, grid_h - 2, W - 4, self.sys, "sys")
 
             # [7-11] hands and belt
@@ -733,7 +740,7 @@ class TUI:
 
         # [12] input
         y += hands_h
-        self.box(y, 0, input_h, W, "Action" if small or phone else "Action  (<command> <prompt>, e.g. /say hello, /do climb the wall, /explain {PH})", self.pairs["you"])
+        self.box(y, 0, input_h, W, "Action" if small or phone else "Action  (<command> <prompt>, e.g /help)", self.pairs["you"])
         prompt = f"[{st['talking']}] > " if st["talking"] else "> "
         if waiting:
             self.put(y + 1, 2, waiting, self.pairs["dim"] | curses.A_BLINK)

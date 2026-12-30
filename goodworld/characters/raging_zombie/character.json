@@ -1,0 +1,62 @@
+{
+  "level": 1,
+  "speed": 30,
+  "inventory": [],
+  "attacks": [
+    {
+      "name": "Morningstar",
+      "to_hit": 6,
+      "damage": "2d8+4",
+      "range": 5
+    }
+  ],
+  "equipped": {
+    "main_hand": null,
+    "off_hand": null,
+    "armor": null,
+    "belt": []
+  },
+  "attitude": -100,
+  "talkable": false,
+  "aggressive": true,
+  "alive": true,
+  "greeting": "*a dry rattle in the dark*",
+  "hostile_line": "*the dead surge forward*",
+  "fixed": {
+    "temperament": "mindless, hungry",
+    "values": {
+      "volatility": 10,
+      "power": 3,
+      "courage": 10,
+      "greed": 0,
+      "honesty": 0,
+      "loyalty": 10,
+      "trust": 0
+    },
+    "speech": "Groans and moans.",
+    "type": "monster"
+  },
+  "name": "Raging Zombie",
+  "short": "RZ",
+  "kind": "monster",
+  "race": "Undead",
+  "class": "Ogre Zombie (man-sized)",
+  "location": "side_crypt",
+  "description": "A swollen, howling corpse that bursts from the broken sarcophagus swinging a spiked morningstar.",
+  "abilities": {
+    "str": 19,
+    "dex": 6,
+    "con": 18,
+    "int": 3,
+    "wis": 6,
+    "cha": 5
+  },
+  "ac": 8,
+  "max_hp": 85,
+  "skills": {
+    "insight": -2
+  },
+  "id": "raging_zombie",
+  "hp": 85,
+  "home": "side_crypt"
+}

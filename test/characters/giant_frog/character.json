@@ -1,0 +1,62 @@
+{
+  "level": 1,
+  "speed": 30,
+  "inventory": [],
+  "attacks": [
+    {
+      "name": "Bite",
+      "to_hit": 3,
+      "damage": "1d6+1",
+      "range": 5
+    }
+  ],
+  "equipped": {
+    "main_hand": null,
+    "off_hand": null,
+    "armor": null,
+    "belt": []
+  },
+  "attitude": -100,
+  "talkable": false,
+  "aggressive": true,
+  "alive": true,
+  "greeting": "*CROAK*",
+  "hostile_line": "*CROAK*",
+  "fixed": {
+    "temperament": "hungry animal",
+    "values": {
+      "volatility": 8,
+      "power": 3,
+      "courage": 5,
+      "greed": 0,
+      "honesty": 0,
+      "loyalty": 0,
+      "trust": 0
+    },
+    "type": "monster"
+  },
+  "name": "Giant Frog",
+  "kind": "monster",
+  "race": "Beast",
+  "class": "Giant Frog",
+  "location": "frogmire",
+  "description": "A frog the size of a pony, with a mouth big enough to swallow a child, half-submerged among the sedge.",
+  "abilities": {
+    "str": 12,
+    "dex": 13,
+    "con": 11,
+    "int": 2,
+    "wis": 10,
+    "cha": 3
+  },
+  "ac": 11,
+  "max_hp": 18,
+  "start_distance": 10,
+  "short": "GF",
+  "skills": {
+    "insight": 0
+  },
+  "id": "giant_frog",
+  "hp": 18,
+  "home": "frogmire"
+}

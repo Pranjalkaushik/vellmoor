@@ -1,0 +1,69 @@
+{
+  "level": 1,
+  "speed": 30,
+  "inventory": [],
+  "attacks": [
+    {
+      "name": "Life Drain",
+      "to_hit": 4,
+      "damage": "2d6",
+      "range": 5
+    }
+  ],
+  "equipped": {
+    "main_hand": null,
+    "off_hand": null,
+    "armor": null,
+    "belt": []
+  },
+  "attitude": -20,
+  "talkable": true,
+  "aggressive": false,
+  "alive": true,
+  "greeting": "A visitor. How long it has been since anything warm came down those stairs, little candle.",
+  "hostile_line": "You will be cold soon, little candle.",
+  "fixed": {
+    "temperament": "proud, manipulative, terrified of oblivion",
+    "values": {
+      "volatility": 5,
+      "power": 7,
+      "courage": 4,
+      "greed": 8,
+      "honesty": 2,
+      "loyalty": 1,
+      "trust": 1
+    },
+    "speech": "Aristocratic, silky, condescending, calls the living 'little candle'.",
+    "secrets": [
+      "Her soul is bound in the heart-locket on the shrine; if it is broken by Hollow blood she ends.",
+      "She means to possess her last living descendant's body.",
+      "She will attack anyone who tries to take the locket."
+    ],
+    "type": "spirit"
+  },
+  "name": "Lady Ysolde Hollow",
+  "kind": "monster",
+  "race": "Undead",
+  "class": "Shade",
+  "location": "hollow_cellar",
+  "description": "A tall woman of grey smoke in a high-collared gown, her face beautiful and hungry, hovering over the shrine basin.",
+  "abilities": {
+    "str": 1,
+    "dex": 14,
+    "con": 11,
+    "int": 12,
+    "wis": 10,
+    "cha": 15
+  },
+  "ac": 12,
+  "max_hp": 18,
+  "start_distance": 15,
+  "bound": "Ysolde's shade is bound to her shrine.",
+  "short": "LYH",
+  "skills": {
+    "insight": 2
+  },
+  "id": "lady_ysolde",
+  "hp": 18,
+  "home": "hollow_cellar"
+}

@@ -1,0 +1,72 @@
+{
+  "level": 1,
+  "speed": 30,
+  "inventory": [
+    {
+      "id": "gold",
+      "qty": 1
+    }
+  ],
+  "attacks": [
+    {
+      "name": "Fists",
+      "to_hit": 2,
+      "damage": "1d2",
+      "range": 5
+    }
+  ],
+  "equipped": {
+    "main_hand": null,
+    "off_hand": null,
+    "armor": null,
+    "belt": []
+  },
+  "attitude": 15,
+  "talkable": true,
+  "aggressive": false,
+  "alive": true,
+  "greeting": "Mind the soft soil, duckling. The dead are restless and they don't like being stepped on.",
+  "hostile_line": "Shoo! I've lived too long to be frightened of you!",
+  "fixed": {
+    "temperament": "kindly, morbid, sharp",
+    "values": {
+      "volatility": 2,
+      "power": 2,
+      "courage": 7,
+      "greed": 2,
+      "honesty": 7,
+      "loyalty": 5,
+      "trust": 6
+    },
+    "ideal": "Every plant has a use, even the ones that grow on the dead.",
+    "bond": "Her late husband, buried by the north yew.",
+    "flaw": "Talks about death far too cheerfully.",
+    "speech": "Gentle, rambling, calls everyone 'duckling'.",
+    "secrets": [],
+    "type": "mystic"
+  },
+  "name": "Granny Wenna",
+  "kind": "npc",
+  "generic": true,
+  "race": "Human",
+  "class": "Herb-Woman",
+  "location": "harrowgate_cemetery",
+  "description": "A tiny old woman in a tartan shawl with a basket of yew sprigs and grave-moss, smiling with three teeth.",
+  "abilities": {
+    "str": 6,
+    "dex": 8,
+    "con": 9,
+    "int": 12,
+    "wis": 15,
+    "cha": 11
+  },
+  "ac": 10,
+  "max_hp": 4,
+  "short": "GW",
+  "skills": {
+    "insight": 4
+  },
+  "id": "granny_wenna",
+  "hp": 4,
+  "home": "harrowgate_cemetery"
+}

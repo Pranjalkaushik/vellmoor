@@ -1,0 +1,91 @@
+{
+  "level": 9,
+  "speed": 30,
+  "inventory": [
+    {
+      "id": "quarterstaff",
+      "qty": 1
+    },
+    {
+      "id": "spellbook",
+      "qty": 1
+    }
+  ],
+  "attacks": [
+    {
+      "name": "Quarterstaff",
+      "to_hit": 3,
+      "damage": "1d6-1",
+      "range": 5,
+      "long": 5
+    },
+    {
+      "name": "Fire Bolt",
+      "to_hit": 7,
+      "damage": "2d10",
+      "range": 120,
+      "long": 120
+    }
+  ],
+  "equipped": {
+    "main_hand": null,
+    "off_hand": null,
+    "armor": null,
+    "belt": []
+  },
+  "attitude": -10,
+  "talkable": true,
+  "aggressive": false,
+  "alive": true,
+  "greeting": "You are not yet whole. That will be corrected.",
+  "hostile_line": "Resistance is a curved line. I will straighten it.",
+  "fixed": {
+    "temperament": "calm, logical, serenely converted",
+    "values": {
+      "volatility": 1,
+      "power": 5,
+      "courage": 7,
+      "greed": 2,
+      "honesty": 5,
+      "loyalty": 10,
+      "trust": 2
+    },
+    "ideal": "Order. All things should be made whole and square.",
+    "bond": "The Archquadrone and its appointed voice, the skull lord.",
+    "flaw": "Cannot imagine anyone not wanting to be pixelated.",
+    "speech": "Flat, precise, no flourishes; once a warm and curious scholar.",
+    "secrets": [
+      "Pixelated: lawful neutral, telepathic only with other pixelated creatures, serves Vargo and the Archquadrone.",
+      "He is the third mind attuned to the Six-Face Throne and can speak to Vargo telepathically at any distance. He betrays rescuers to Vargo, even old friends.",
+      "Styx water or destroying the Heart Engine would restore him to himself."
+    ],
+    "type": "mystic",
+    "combat_class": "wizard",
+    "level": 9
+  },
+  "name": "Sladek the Blue",
+  "kind": "npc",
+  "race": "Water Genasi",
+  "class": "Pixelated Mage",
+  "location": "cube_surgery",
+  "description": "A tall figure of blue blocks in a conically cubic wizard's hat, bent over coloured alchemical flames.",
+  "abilities": {
+    "str": 9,
+    "dex": 14,
+    "con": 11,
+    "int": 17,
+    "wis": 12,
+    "cha": 11
+  },
+  "ac": 12,
+  "max_hp": 38,
+  "short": "SB",
+  "skills": {
+    "insight": 5
+  },
+  "id": "sladek",
+  "proficiency": 4,
+  "class_stats": "wizard",
+  "hp": 38,
+  "home": "cube_surgery"
+}

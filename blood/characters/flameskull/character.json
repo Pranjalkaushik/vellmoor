@@ -1,0 +1,67 @@
+{
+  "level": 1,
+  "speed": 30,
+  "inventory": [],
+  "attacks": [
+    {
+      "name": "Fire Ray",
+      "to_hit": 5,
+      "damage": "3d6",
+      "range": 30
+    }
+  ],
+  "equipped": {
+    "main_hand": null,
+    "off_hand": null,
+    "armor": null,
+    "belt": []
+  },
+  "attitude": -100,
+  "talkable": true,
+  "aggressive": true,
+  "alive": true,
+  "greeting": "*a dry rattle in the dark*",
+  "hostile_line": "*the dead surge forward*",
+  "fixed": {
+    "temperament": "spiteful, arrogant, starved for freedom",
+    "values": {
+      "volatility": 8,
+      "power": 8,
+      "courage": 7,
+      "greed": 6,
+      "honesty": 1,
+      "loyalty": 2,
+      "trust": 0
+    },
+    "speech": "Shrieking, mocking laughter; boasts of Thay.",
+    "secrets": [
+      "In life it was a Thayan mage buried here in disguise; it reforms in an hour unless holy water is sprinkled on its remains."
+    ],
+    "type": "monster"
+  },
+  "name": "Flameskull",
+  "short": "FS",
+  "kind": "monster",
+  "race": "Undead",
+  "class": "Flameskull (Thayan mage)",
+  "location": "final_crypt",
+  "description": "A blackened human skull wreathed in green flame, hammering at its sarcophagus lid until it bursts free and hovers, cackling.",
+  "abilities": {
+    "str": 1,
+    "dex": 17,
+    "con": 14,
+    "int": 16,
+    "wis": 10,
+    "cha": 11
+  },
+  "ac": 13,
+  "max_hp": 40,
+  "multiattack": 2,
+  "start_distance": 20,
+  "skills": {
+    "insight": 0
+  },
+  "id": "flameskull",
+  "hp": 40,
+  "home": "final_crypt"
+}

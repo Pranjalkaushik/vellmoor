@@ -1,0 +1,113 @@
+{
+  "level": 6,
+  "speed": 30,
+  "inventory": [
+    {
+      "id": "mace",
+      "qty": 1
+    },
+    {
+      "id": "chain_mail",
+      "qty": 1
+    },
+    {
+      "id": "shield",
+      "qty": 1
+    },
+    {
+      "id": "holy_symbol",
+      "qty": 1
+    },
+    {
+      "id": "potion_healing",
+      "qty": 4
+    },
+    {
+      "id": "gold",
+      "qty": 20
+    }
+  ],
+  "attacks": [
+    {
+      "name": "Mace",
+      "to_hit": 5,
+      "damage": "1d6+2",
+      "range": 5,
+      "long": 5
+    },
+    {
+      "name": "Sacred Flame",
+      "save": "dex",
+      "dc": 14,
+      "damage": "2d8",
+      "range": 60,
+      "long": 60
+    }
+  ],
+  "equipped": {
+    "main_hand": null,
+    "off_hand": null,
+    "armor": null,
+    "belt": []
+  },
+  "attitude": 10,
+  "talkable": true,
+  "aggressive": false,
+  "alive": true,
+  "greeting": "The scales keep you. Are you the help I sent for? Then sit, and listen.",
+  "hostile_line": "Go. Kelemvor will weigh you soon enough.",
+  "fixed": {
+    "temperament": "grim, tired, quietly kind once trusted",
+    "values": {
+      "volatility": 2,
+      "power": 5,
+      "courage": 8,
+      "greed": 1,
+      "honesty": 8,
+      "loyalty": 9,
+      "trust": 5
+    },
+    "ideal": "The dead deserve rest, and the living deserve to be safe from them.",
+    "bond": "The temple of Ebon Downs and the few acolytes still holding it.",
+    "flaw": "Carries every death of Grimhollow as his own failure; will not leave his post even to sleep.",
+    "speech": "Few words, straight to the point; blesses by the scales.",
+    "secrets": [
+      "He suspects the rising was not chance: a lich called Idris is gathering the dead of the Downs into an army.",
+      "Grave robbers broke into the crypts and smashed the seals; he does not know who they were, only that one wore a cleric's regalia.",
+      "The warmth at the temple threshold is his ward. It marks everyone who passes it, and only those it has anointed may lay a seal back in his hands."
+    ],
+    "type": "clergy",
+    "combat_class": "cleric",
+    "level": 6
+  },
+  "name": "Doomguide Soulhearth",
+  "short": "DS",
+  "kind": "npc",
+  "race": "Human",
+  "class": "Doomguide of Kelemvor",
+  "location": "kelemvor_temple",
+  "description": "A broad, weary man in battered plate and a chain coif, his moustache gone grey, the scales of Kelemvor on his breastplate.",
+  "abilities": {
+    "str": 15,
+    "dex": 10,
+    "con": 14,
+    "int": 11,
+    "wis": 17,
+    "cha": 12
+  },
+  "ac": 18,
+  "max_hp": 45,
+  "shop": {
+    "potion_healing": 50
+  },
+  "bound": "Will not leave the temple while the crypts are open.",
+  "skills": {
+    "insight": 6
+  },
+  "id": "soulhearth",
+  "proficiency": 3,
+  "class_stats": "cleric",
+  "hp": 45,
+  "home": "kelemvor_temple",
+  "shop_stocked": true
+}

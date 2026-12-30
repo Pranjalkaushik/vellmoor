@@ -838,7 +838,8 @@ class Game(Spellcasting, ItemEffects, References):
                 "combat": self.combat_line(), "mission": sc.get("title", ""), "completed": self.state.get("completed"),
                 "effects": self.active_effects(), "period": self.day_period(),
                 "teams": ([p["name"]] + [self.chars[c]["name"] for c in self.combat.get("allies", []) if self.chars[c]["alive"]],
-                          [self.chars[c]["name"] for c in self.foes()]) if self.combat else None}
+                          [self.chars[c]["name"] for c in self.foes()]) if self.combat else
+                         ([p["name"]] + [c["name"] for c in self.chars.values() if c.get("following") and c["alive"]], [])}  # your party
 
     def active_effects(self):
         """What is on the player right now, for the effects panel: spells and conditions, concentration, and the
@@ -2136,8 +2137,11 @@ PERSUASION THIS TURN (decided by the game's rules - obey it): {self.persuasion_t
             self.say(f'You: "{text}"', "you")
         threat = not event and bool(THREAT_RE.search(text))
         asking = not event and bool(PERSUADE_RE.search(text))
+        along = c.get("following") and not event and re.search(r"\b(come|coming|follow|join|along|with me)\b", text, re.I)
         self._persuasion = (self.intimidation_outcome(cid) if threat else
+                            {"ok": True, "why": "you already travel with the player", "show": []} if along else  # no new roll
                             self.persuasion_outcome(cid) if self.llm or asking else None)
+        asking = asking and not along
         if threat or asking:  # the player is trying: show the roll now, before the reply
             for line in self._persuasion["show"]:
                 self.say(*line)

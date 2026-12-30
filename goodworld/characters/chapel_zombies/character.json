@@ -1,0 +1,63 @@
+{
+  "level": 1,
+  "speed": 30,
+  "inventory": [],
+  "attacks": [
+    {
+      "name": "Slam",
+      "to_hit": 3,
+      "damage": "1d6+1",
+      "range": 5
+    }
+  ],
+  "equipped": {
+    "main_hand": null,
+    "off_hand": null,
+    "armor": null,
+    "belt": []
+  },
+  "attitude": -100,
+  "talkable": false,
+  "aggressive": false,
+  "alive": true,
+  "greeting": "*a dry rattle in the dark*",
+  "hostile_line": "*the dead surge forward*",
+  "fixed": {
+    "temperament": "mindless, hungry",
+    "values": {
+      "volatility": 10,
+      "power": 3,
+      "courage": 10,
+      "greed": 0,
+      "honesty": 0,
+      "loyalty": 10,
+      "trust": 0
+    },
+    "speech": "Groans and moans.",
+    "type": "monster"
+  },
+  "name": "Feeding Zombies",
+  "short": "CZ",
+  "kind": "monster",
+  "race": "Undead",
+  "class": "Zombie (two)",
+  "location": "crypt_chapel",
+  "description": "Two zombies hunched in the western alcove, gnawing on a dead cleric and ignoring everything else.",
+  "abilities": {
+    "str": 13,
+    "dex": 6,
+    "con": 16,
+    "int": 3,
+    "wis": 6,
+    "cha": 5
+  },
+  "ac": 8,
+  "max_hp": 44,
+  "multiattack": 2,
+  "skills": {
+    "insight": -2
+  },
+  "id": "chapel_zombies",
+  "hp": 44,
+  "home": "crypt_chapel"
+}

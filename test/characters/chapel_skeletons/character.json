@@ -1,0 +1,70 @@
+{
+  "level": 1,
+  "speed": 30,
+  "inventory": [],
+  "attacks": [
+    {
+      "name": "Shortsword",
+      "to_hit": 4,
+      "damage": "1d6+2",
+      "range": 5
+    },
+    {
+      "name": "Shortbow",
+      "to_hit": 4,
+      "damage": "1d6+2",
+      "range": 80
+    }
+  ],
+  "equipped": {
+    "main_hand": null,
+    "off_hand": null,
+    "armor": null,
+    "belt": []
+  },
+  "attitude": -100,
+  "talkable": false,
+  "aggressive": true,
+  "alive": true,
+  "greeting": "*a dry rattle in the dark*",
+  "hostile_line": "*the dead surge forward*",
+  "fixed": {
+    "temperament": "mindless, hungry",
+    "values": {
+      "volatility": 10,
+      "power": 3,
+      "courage": 10,
+      "greed": 0,
+      "honesty": 0,
+      "loyalty": 10,
+      "trust": 0
+    },
+    "speech": "Groans and moans.",
+    "type": "monster"
+  },
+  "name": "Chapel Skeletons",
+  "short": "CSK",
+  "kind": "monster",
+  "race": "Undead",
+  "class": "Skeleton (six)",
+  "location": "crypt_chapel",
+  "description": "Six armoured skeletons that step out from behind the great pillar, rusted blades raised.",
+  "abilities": {
+    "str": 10,
+    "dex": 14,
+    "con": 15,
+    "int": 6,
+    "wis": 8,
+    "cha": 5
+  },
+  "ac": 13,
+  "max_hp": 52,
+  "multiattack": 3,
+  "start_distance": 20,
+  "skills": {
+    "insight": -1
+  },
+  "id": "chapel_skeletons",
+  "hp": 52,
+  "home": "crypt_chapel"
+}

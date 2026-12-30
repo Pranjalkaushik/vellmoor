@@ -1,0 +1,81 @@
+{
+  "level": 1,
+  "speed": 30,
+  "inventory": [
+    {
+      "id": "spear",
+      "qty": 1
+    },
+    {
+      "id": "gold",
+      "qty": 3
+    }
+  ],
+  "attacks": [
+    {
+      "name": "Spear",
+      "to_hit": 3,
+      "damage": "1d6+1",
+      "range": 5,
+      "long": 5
+    }
+  ],
+  "equipped": {
+    "main_hand": null,
+    "off_hand": null,
+    "armor": null,
+    "belt": []
+  },
+  "attitude": 5,
+  "talkable": true,
+  "aggressive": false,
+  "alive": true,
+  "greeting": "Evening. Keep your blade sheathed in town and we'll get along. Move along.",
+  "hostile_line": "That's it - you're coming with me!",
+  "fixed": {
+    "temperament": "dutiful, weary, by-the-book",
+    "values": {
+      "volatility": 3,
+      "power": 3,
+      "courage": 6,
+      "greed": 2,
+      "honesty": 7,
+      "loyalty": 8,
+      "trust": 4
+    },
+    "ideal": "Keep the peace, go home alive.",
+    "bond": "Captain Varn, who pulled him out of a ditch.",
+    "flaw": "Grumbles constantly about double shifts.",
+    "speech": "Clipped, formal, ends with 'move along'.",
+    "secrets": [],
+    "type": "guard",
+    "combat_class": "fighter",
+    "level": 1
+  },
+  "name": "Guardsman Brisk",
+  "kind": "npc",
+  "generic": true,
+  "race": "Human",
+  "class": "Town Guard",
+  "location": "harrowgate_square",
+  "description": "A tired guardsman in a dented kettle helm and Harrowgate blue, leaning on a halberd.",
+  "abilities": {
+    "str": 13,
+    "dex": 10,
+    "con": 12,
+    "int": 9,
+    "wis": 10,
+    "cha": 9
+  },
+  "ac": 10,
+  "max_hp": 11,
+  "short": "GB",
+  "skills": {
+    "insight": 2
+  },
+  "id": "guardsman_brisk",
+  "proficiency": 2,
+  "class_stats": "fighter",
+  "hp": 11,
+  "home": "harrowgate_square"
+}

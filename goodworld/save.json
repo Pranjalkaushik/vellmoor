@@ -1,0 +1,1190 @@
+{
+  "game": "vellmoor-save",
+  "started": true,
+  "scenario": {
+    "id": "hollow",
+    "title": "The Hollow Inheritance",
+    "start": "greymist_road",
+    "clock": 1080,
+    "background": "You were raised far from the valley and never knew your family. A month ago an unsigned letter found you, along with an iron signet ring: you are the last living blood of the Hollow family. The letter begged you to come home and break what Lady Ysolde bound.",
+    "mission": "Find Lady Ysolde's heart-locket in the cellar of Hollow House and break it at the cellar shrine (use heart locket in the cellar).",
+    "items": [
+      {
+        "id": "hollow_letter",
+        "qty": 1
+      },
+      {
+        "id": "signet_ring",
+        "qty": 1
+      }
+    ],
+    "goal": {
+      "action": "use",
+      "item": "heart_locket",
+      "target": "hollow_cellar",
+      "kills": [
+        "lady_ysolde"
+      ]
+    },
+    "ending": "Your blood touches the locket and it splits like an eggshell. Lady Ysolde's scream fills the manor and then is simply gone. Upstairs, a small girl yawns, says goodnight to her doll, and fades. By morning the mist has lifted from the Greymist road for the first time in forty years.",
+    "attitude": {
+      "widow_hesk": 25,
+      "tamsin": 40,
+      "lady_ysolde": -20
+    },
+    "player_memories": {
+      "characters": {
+        "widow_hesk": [
+          "The letter said to ask for 'the old woman at the fork' on the Greymist road."
+        ],
+        "lady_ysolde": [
+          "The letter named her: Lady Ysolde Hollow, my great-great-grandmother, who would not die."
+        ]
+      },
+      "locations": {
+        "greymist_road": [
+          "I arrived at dusk. The mist followed me up the road like a dog."
+        ]
+      }
+    },
+    "npc_memories": {
+      "widow_hesk": {
+        "characters": {
+          "player": [
+            "I sent the letter and the ring. This is the Hollow heir - I can see Ysolde's chin on them. Poor duckling."
+          ]
+        }
+      },
+      "tamsin": {
+        "characters": {
+          "player": [
+            "This one smells like family. Like home. Button likes them."
+          ]
+        }
+      },
+      "lady_ysolde": {
+        "characters": {
+          "player": [
+            "My blood has come home at last. I felt it cross the mist. Soon I will be warm."
+          ]
+        }
+      },
+      "hollow_armor": {
+        "characters": {
+          "player": [
+            "Hollow blood. The binding stirs, uncertain."
+          ]
+        }
+      }
+    },
+    "portraits": {
+      "hollow_armor": "character-images/Gemini_Generated_Image_5e72f4edb20ce681(6).png"
+    }
+  },
+  "clock": 1235,
+  "completed": false,
+  "dead": false,
+  "log": [
+    [
+      "== The Greymist Road ==  (Day 1 18:00)",
+      "good"
+    ],
+    [
+      "A rutted road climbing between dead birches. Mist pools in the hollows and swallows sound. A crooked hut with a smoking chimney sits by a fork; one way climbs to a dark manor on the ridge, another drops toward the marsh.",
+      "place"
+    ],
+    [
+      "  Old Hesk (Hedge Seer) - friendly",
+      "tag:25"
+    ],
+    [
+      "Exits: harrowgate [HS] (4 mi), manor [HH] (1 mi), reedwater [REE] (3 mi)",
+      "sys"
+    ],
+    [
+      "You travel 4 miles (80 min).",
+      "dim"
+    ],
+    [
+      "== Harrowgate Square ==  (Day 1 19:20)",
+      "good"
+    ],
+    [
+      "Cobbles slick with drizzle ring a dry fountain topped by a bronze lantern-bearer. Shuttered shops lean together and a notice board flutters with bounties. Smoke curls from the Rusty Lantern tavern, the Temple of Dawn's white bell-tower rises behind it, and the cemetery gate creaks at the end of a muddy lane, and a steep cobbled lane climbs to the grey walls of Harrow Keep.",
+      "place"
+    ],
+    [
+      "  Captain Ilsa Varn (Guard Captain) - neutral",
+      "tag:0"
+    ],
+    [
+      "  Wick (Street Urchin) - neutral  [local - ask around]",
+      "tag:10"
+    ],
+    [
+      "  Guardsman Brisk (Town Guard) - neutral  [local - ask around]",
+      "tag:5"
+    ],
+    [
+      "Exits: tavern [RL], temple [TD], cemetery [HC], greymist [GR] (4 mi), reedwater [REE] (6 mi), keep [HK]",
+      "sys"
+    ],
+    [
+      "Captain Ilsa Varn: State your business.",
+      "npc:0"
+    ],
+    [
+      "(Type to speak. /bye to stop.)",
+      "dim"
+    ],
+    [
+      "You: \"hi, I'm here looking to buy weapons and armor\"",
+      "you"
+    ],
+    [
+      "Captain Ilsa Varn: Keep your hands where I can see them, Pranjal. I have a longsword {LON} and a breastplate {BRE} for sale, but coin talks and I don't know you yet.",
+      "npc:0"
+    ],
+    [
+      "(Captain Ilsa Varn (guard) won't be persuaded: needs relationship +94, you have +0.)",
+      "dim"
+    ],
+    [
+      "You: \"how much?\"",
+      "you"
+    ],
+    [
+      "Captain Ilsa Varn: The longsword {LON} is fifteen gold coins {GC}, and the breastplate {BRE} is four hundred. Pay up or move along.",
+      "npc:0"
+    ],
+    [
+      "Inventory: {QUA} Quarterstaff, {DAG} Dagger, {SEL} Spellbook, {PH} Potion of Healing x2, {GC} Gold Coin x10, {LHH} Letter to the Hollow Heir, {HSR} Hollow Signet Ring   - /explain {code} for details, /equip <item> [main|off|belt]",
+      "good"
+    ],
+    [
+      "You: \"how much damage does {LON} do?\"",
+      "you"
+    ],
+    [
+      "Captain Ilsa Varn: It's a standard military-issue longsword {LON}. It hits hard enough to keep you alive if you know how to swing it.",
+      "npc:0"
+    ],
+    [
+      "You: \"would you give me a better price for the {BRE} ?\"",
+      "you"
+    ],
+    [
+      "(Captain Ilsa Varn (guard) won't be persuaded: needs relationship +94, you have +0.)",
+      "dim"
+    ],
+    [
+      "Captain Ilsa Varn: Four hundred gold coins {GC} is a fair price for a solid breastplate {BRE} in this valley. I don't give discounts to strangers.",
+      "npc:0"
+    ],
+    [
+      "== Harrowgate Square ==  (Day 1 19:24)",
+      "good"
+    ],
+    [
+      "Cobbles slick with drizzle ring a dry fountain topped by a bronze lantern-bearer. Shuttered shops lean together and a notice board flutters with bounties. Smoke curls from the Rusty Lantern tavern, the Temple of Dawn's white bell-tower rises behind it, and the cemetery gate creaks at the end of a muddy lane, and a steep cobbled lane climbs to the grey walls of Harrow Keep.",
+      "place"
+    ],
+    [
+      "  Captain Ilsa Varn (Guard Captain) - neutral",
+      "tag:0"
+    ],
+    [
+      "  Wick (Street Urchin) - neutral  [local - ask around]",
+      "tag:10"
+    ],
+    [
+      "  Guardsman Brisk (Town Guard) - neutral  [local - ask around]",
+      "tag:5"
+    ],
+    [
+      "Exits: tavern [RL], temple [TD], cemetery [HC], greymist [GR] (4 mi), reedwater [REE] (6 mi), keep [HK]",
+      "sys"
+    ],
+    [
+      "== The Rusty Lantern ==  (Day 1 19:25)",
+      "good"
+    ],
+    [
+      "A low-beamed tavern that smells of peat smoke, spilled ale and wet wool. A dented lantern hangs over the bar, never lit. A few locals hunch over their cups and stop talking when strangers come in.",
+      "place"
+    ],
+    [
+      "  Brannoc Teel (Innkeeper (retired soldier)) - neutral",
+      "tag:10"
+    ],
+    [
+      "  Hob the Carter (Carter) - neutral  [local - ask around]",
+      "tag:10"
+    ],
+    [
+      "  Pell Quickfinger (Rogue (pickpocket)) - neutral",
+      "tag:0"
+    ],
+    [
+      "  Brannoc Teel and Hob the Carter are talking to each other. (/listen)",
+      "dim"
+    ],
+    [
+      "Exits: square [HS]",
+      "sys"
+    ],
+    [
+      "Pell Quickfinger: Oh! Hello, hello. Lovely weather for, er, staying indoors. Pell. Pell's the name. Did you want something?",
+      "npc:0"
+    ],
+    [
+      "(Type to speak. /bye to stop.)",
+      "dim"
+    ],
+    [
+      "You: \"just want to make friends in a bar\"",
+      "you"
+    ],
+    [
+      "Pell Quickfinger: Well met, friend! *Pell Quickfinger (PQ) flashes a quick, nervous grin and adjusts his oversized green coat.* Pull up a seat here at The Rusty Lantern [RL], but mind your pockets\u2014not that I'm accusing anyone, just a habit in these parts!",
+      "npc:0"
+    ],
+    [
+      "You: \"what do you do ?\"",
+      "you"
+    ],
+    [
+      "Pell Quickfinger: Friends, is it? Well, a friendly face is hard to find in Harrowgate [HS] these days. *Pell Quickfinger (PQ) glances around The Rusty Lantern [RL] nervously.*",
+      "npc:0"
+    ],
+    [
+      "You: \"how long have you lived in [HS] ?\"",
+      "you"
+    ],
+    [
+      "Pell Quickfinger: Oh, long enough to know which cobblestones in Harrowgate [HS] are loose and which guards are looking the other way! *Pell Quickfinger (PQ) chuckles nervously, fingers tapping against his green coat.*",
+      "npc:0"
+    ],
+    [
+      "You: \"i like your coat\"",
+      "you"
+    ],
+    [
+      "Pell Quickfinger: Oh, this old thing? *Pell Quickfinger (PQ) pulls his oversized green coat tighter around himself with a grin.* Got it off a very generous fellow who didn't need it anymore, if you take my meaning! Say, since you've got such good taste, care to buy a poor halfling a drink here at The Rusty Lantern [RL]?",
+      "npc:0"
+    ],
+    [
+      "(Pell Quickfinger seems warmer toward you: neutral)",
+      "npc:1"
+    ],
+    [
+      "== The Rusty Lantern ==  (Day 1 19:29)",
+      "good"
+    ],
+    [
+      "A low-beamed tavern that smells of peat smoke, spilled ale and wet wool. A dented lantern hangs over the bar, never lit. A few locals hunch over their cups and stop talking when strangers come in.",
+      "place"
+    ],
+    [
+      "  Brannoc Teel (Innkeeper (retired soldier)) - neutral",
+      "tag:10"
+    ],
+    [
+      "  Hob the Carter (Carter) - neutral  [local - ask around]",
+      "tag:10"
+    ],
+    [
+      "  Pell Quickfinger (Rogue (pickpocket)) - neutral",
+      "tag:1"
+    ],
+    [
+      "  Brannoc Teel and Hob the Carter are talking to each other. (/listen)",
+      "dim"
+    ],
+    [
+      "Exits: square [HS]",
+      "sys"
+    ],
+    [
+      "You listen in on Brannoc Teel and Hob the Carter...",
+      "dim"
+    ],
+    [
+      "Hob the Carter: Mind the damp on the Greymist road tonight, friend. Parsnip nearly threw a shoe in the muck near Hollow house.",
+      "npc:10"
+    ],
+    [
+      "Brannoc Teel: *wipes a pewter mug with a stained cloth* Aye, the mist has been creeping early. Bad for trade, worse for bones.",
+      "npc:10"
+    ],
+    [
+      "Hob the Carter: Saw stranger folk heading west before dusk too. Not the sort that pay honest tolls, if you take my meaning.",
+      "npc:10"
+    ],
+    [
+      "Brannoc Teel: *leans across the bar and lowers his voice* Speaking of coin, friend, you wouldn't believe what Pell was dropping here two nights back.",
+      "npc:10"
+    ],
+    [
+      "You: \"what is (BT) talking about you dropping somthing 2 night back\"",
+      "you"
+    ],
+    [
+      "Pell Quickfinger: What's that? Brannoc Teel (BT) is just letting his imagination run wild after a few too many ales at The Rusty Lantern [RL]! *Pell Quickfinger (PQ) laughs nervously, shifting his feet and avoiding eye contact.*",
+      "npc:1"
+    ],
+    [
+      "(Pell Quickfinger seems colder toward you: neutral)",
+      "npc:0"
+    ],
+    [
+      "You: \"you wait here i'll get you something to drink, friend\"",
+      "you"
+    ],
+    [
+      "Pell Quickfinger: Oh, an ale would hit the spot nicely, Pranjal! *Pell Quickfinger (PQ) flashes a wide, relieved grin and straightens his oversized green coat at The Rusty Lantern [RL].*",
+      "npc:0"
+    ],
+    [
+      "(Pell Quickfinger seems warmer toward you: neutral)",
+      "npc:1"
+    ],
+    [
+      "Brannoc Teel: Come in out of the wet, friend. Ale's two copper, gossip's free.",
+      "npc:10"
+    ],
+    [
+      "(Type to speak. /bye to stop.)",
+      "dim"
+    ],
+    [
+      "You: \"whats this about (PQ) dropping something?\"",
+      "you"
+    ],
+    [
+      "Brannoc Teel: *Wipes down the counter with the bar towel.* Nothin' much to tell, friend, except Pell Quickfinger (PQ) was flashin' some rather old tithe silver here at The Rusty Lantern [RL] the other night.",
+      "npc:10"
+    ],
+    [
+      "You: \"silver?\"",
+      "you"
+    ],
+    [
+      "Brannoc Teel: Aye, old valley coin, heavy and marked with the old crest. Not the sort a rogue like Pell Quickfinger (PQ) comes by honestly.",
+      "npc:10"
+    ],
+    [
+      "You: \"intresting...how did he get it?\"",
+      "you"
+    ],
+    [
+      "Brannoc Teel: That's the mystery, friend. Pell Quickfinger (PQ) won't say, and I don't go poking my nose too deep into a rogue's business unless it spills onto my floor.",
+      "npc:10"
+    ],
+    [
+      "You: \"let me try getting it out of him!\"",
+      "you"
+    ],
+    [
+      "Brannoc Teel: Go right ahead, friend, but watch your pockets while you do it.",
+      "npc:10"
+    ],
+    [
+      "You: \"is he a known pickpocket?\"",
+      "you"
+    ],
+    [
+      "Brannoc Teel: *Tosses the bar towel over my shoulder and chuckles dryly.* Known well enough around The Rusty Lantern [RL], friend. Pell Quickfinger (PQ) can lift a copper from a dead man's eye before he even hits the ground.",
+      "npc:10"
+    ],
+    [
+      "Usage: /buy <item> [xN] [from <name>]",
+      "err"
+    ],
+    [
+      "You: \"what do you sell\"",
+      "you"
+    ],
+    [
+      "(Brannoc Teel (merchant) won't be persuaded: needs relationship +36, you have +10.)",
+      "dim"
+    ],
+    [
+      "Brannoc Teel: I can offer you a mug of ale {MA} for 1 gold, a torch {TOR} for 1 gold, a ration {RAT} for 1 gold, or fifty feet of hempen rope {HR5F} for 2 gold, friend.",
+      "npc:10"
+    ],
+    [
+      "Brannoc Teel: That'll be 1 gold {GC} for the Mug of Ale {MA}. Do we have a deal?",
+      "npc:10"
+    ],
+    [
+      "(/yes to agree, /no to refuse)",
+      "dim"
+    ],
+    [
+      "Inventory: {QUA} Quarterstaff, {DAG} Dagger, {SEL} Spellbook, {PH} Potion of Healing x2, {GC} Gold Coin x9, {LHH} Letter to the Hollow Heir, {HSR} Hollow Signet Ring, {MA} Mug of Ale   - /explain {code} for details, /equip <item> [main|off|belt]",
+      "good"
+    ],
+    [
+      "Pell Quickfinger: Oh! Hello, hello. Lovely weather for, er, staying indoors. Pell. Pell's the name. Did you want something?",
+      "npc:1"
+    ],
+    [
+      "(Type to speak. /bye to stop.)",
+      "dim"
+    ],
+    [
+      "You: \"you still want the drink, friend?\"",
+      "you"
+    ],
+    [
+      "Pell Quickfinger: You bet I do, Pranjal! *Pell Quickfinger (PQ) eagerly rubs his hands together, his eyes darting toward the bar at The Rusty Lantern [RL].*",
+      "npc:1"
+    ],
+    [
+      "(Pell Quickfinger seems warmer toward you: neutral)",
+      "npc:2"
+    ],
+    [
+      "You give the Mug of Ale to Pell Quickfinger.",
+      "good"
+    ],
+    [
+      "Pell Quickfinger eagerly takes the mug of ale from Pranjal.",
+      "react"
+    ],
+    [
+      "Pell Quickfinger: Ah, you're a lifesaver, Pranjal! *Pell Quickfinger (PQ) takes a long, grateful gulp of the mug of ale {MA} at The Rusty Lantern [RL].*",
+      "npc:2"
+    ],
+    [
+      "(Pell Quickfinger seems warmer toward you: neutral)",
+      "npc:3"
+    ],
+    [
+      "You: \"would you accompany me?\"",
+      "you"
+    ],
+    [
+      "Pell Quickfinger: Oh, as much as I'd love the company, the air outside The Rusty Lantern [RL] is just terrible for my constitution tonight! *Pell Quickfinger (PQ) offers an apologetic grin, smoothing down his oversized green coat.*",
+      "npc:3"
+    ],
+    [
+      "(Pell Quickfinger seems warmer toward you: neutral)",
+      "npc:4"
+    ],
+    [
+      "(Pell Quickfinger (criminal) won't be persuaded: needs relationship +53, you have +3.)",
+      "dim"
+    ],
+    [
+      "Brannoc Teel: Come in out of the wet, friend. Ale's two copper, gossip's free.",
+      "npc:10"
+    ],
+    [
+      "(Type to speak. /bye to stop.)",
+      "dim"
+    ],
+    [
+      "You: \"would you accompany me?\"",
+      "you"
+    ],
+    [
+      "Brannoc Teel: Can't leave the bar unattended, friend. My place is right here at The Rusty Lantern [RL] keeping the fires burning.",
+      "npc:10"
+    ],
+    [
+      "(Brannoc Teel (merchant) won't be persuaded: needs relationship +36, you have +10.)",
+      "dim"
+    ],
+    [
+      "You: \"how long have you worked in [RL]\"",
+      "you"
+    ],
+    [
+      "Brannoc Teel: I've run The Rusty Lantern [RL] for twenty good years, friend. Seen many a traveler come and go through these doors.",
+      "npc:10"
+    ],
+    [
+      "You: \"have you ever heard (PQ) mention how hi got the silver?\"",
+      "you"
+    ],
+    [
+      "Brannoc Teel: Not a peep, friend. Pell Quickfinger (PQ) keeps his mouth shut tight when it comes to where his coin comes from.",
+      "npc:10"
+    ],
+    [
+      "Brannoc Teel: That'll be 1 gold {GC} for the Mug of Ale {MA}. Do we have a deal?",
+      "npc:10"
+    ],
+    [
+      "(/yes to agree, /no to refuse)",
+      "dim"
+    ],
+    [
+      "You give the Mug of Ale to Brannoc Teel.",
+      "good"
+    ],
+    [
+      "Brannoc Teel catches the mug of ale with a steady hand, wiping down the wood with his bar towel.",
+      "react"
+    ],
+    [
+      "Brannoc Teel: Obliged, friend. A quiet cup makes the evening go smoother.",
+      "npc:10"
+    ],
+    [
+      "(Brannoc Teel seems warmer toward you: neutral)",
+      "npc:11"
+    ],
+    [
+      "(The trade names something that doesn't exist; nothing changes hands.)",
+      "dim"
+    ],
+    [
+      "You: \"i really like you (BT) , tell me about your family\"",
+      "you"
+    ],
+    [
+      "Brannoc Teel: *Wipes down the scarred wooden counter with my bar towel and shakes my head.* Family's a long time gone, friend. The Rusty Lantern [RL] and the regulars are all the kin an old soldier needs now.",
+      "npc:11"
+    ],
+    [
+      "(Brannoc Teel seems warmer toward you: neutral)",
+      "npc:12"
+    ],
+    [
+      "You: \"its just you then ...so sad!\"",
+      "you"
+    ],
+    [
+      "Brannoc Teel: *Cough dryly and lean against the counter.* It's a quiet life, friend, but quiet keeps a man whole in Harrowgate [HS].",
+      "npc:12"
+    ],
+    [
+      "(Brannoc Teel seems warmer toward you: neutral)",
+      "npc:13"
+    ],
+    [
+      "You: \"do you have true friends?\"",
+      "you"
+    ],
+    [
+      "Brannoc Teel: *Tosses the bar towel over my shoulder and glances around the room.* The regulars who sit by the hearth at The Rusty Lantern [RL] are as close to true friends as a man finds in Harrowgate [HS]. We watch each other's backs when the mists roll in, friend.",
+      "npc:13"
+    ],
+    [
+      "(Brannoc Teel seems warmer toward you: neutral)",
+      "npc:14"
+    ],
+    [
+      "You: \"who would you call your bestest mate?\"",
+      "you"
+    ],
+    [
+      "Brannoc Teel: *Gives a dry, low chuckle and tosses the bar towel over my shoulder.* Bestest? We ain't children, friend. Hob the Carter (HOC) over by the corner is a steady hand when the kegs need unloading, if that's what you mean.",
+      "npc:14"
+    ],
+    [
+      "You: \"does he work for you?\"",
+      "you"
+    ],
+    [
+      "Brannoc Teel: *Wipes down the bar counter and shakes my head.* Hob the Carter (HOC) works for himself hauling freight, friend. He just drinks his ale here like everyone else at The Rusty Lantern [RL].",
+      "npc:14"
+    ],
+    [
+      "(Brannoc Teel seems warmer toward you: neutral)",
+      "npc:15"
+    ],
+    [
+      "You: \"you would know many a tales of travellers, could you tell me one?\"",
+      "you"
+    ],
+    [
+      "Brannoc Teel: *Leans both forearms on the bar and looks down with a dry grin.* Well, friend, they say old Pell Quickfinger (PQ) once tried to lift a pouch from a dead Wight in the Hollow House [HH], only for the skeleton to sit up and ask if he had change for a sovereign.",
+      "npc:15"
+    ],
+    [
+      "(Brannoc Teel seems warmer toward you: neutral)",
+      "npc:16"
+    ],
+    [
+      "You: \"(TW)?\"",
+      "you"
+    ],
+    [
+      "Brannoc Teel: *Wipes down the bar counter and gives a dry, puzzled look.* Never heard of any such thing, friend. Names can get twisted in the mists of the valley.",
+      "npc:16"
+    ],
+    [
+      "You: \"how much gold do you have...you seem awafully rich!\"",
+      "you"
+    ],
+    [
+      "Brannoc Teel: *Taps the wooden bar with a heavy finger and gives a dry grin.* An innkeeper's pockets are nobodies' business, friend, but I keep enough {GC} in the drawer to buy my ales and pay the guards their due.",
+      "npc:16"
+    ],
+    [
+      "You: \"guards ask for gold around here?\"",
+      "you"
+    ],
+    [
+      "Brannoc Teel: *Wipes down the bar counter with a slow, deliberate sweep of the rag.* Every town has its taxes, friend, and Harrowgate [HS] is no different when the magistrates need their coffers lined.",
+      "npc:16"
+    ],
+    [
+      "You: \"you are a honest man...you pay your taxes... people must love you!!!\"",
+      "you"
+    ],
+    [
+      "Brannoc Teel: *Coughs dryly and rests a hand on the counter.* Love is a strong word in these parts, friend. I just keep my head down and pay what's asked so the magistrates leave The Rusty Lantern [RL] be.",
+      "npc:16"
+    ],
+    [
+      "You: \"a true good samaritan you are\"",
+      "you"
+    ],
+    [
+      "Brannoc Teel: *Wipes down the bar towel over my shoulder and gives a dry chuckle.* Far from a saint, friend, just a man trying to keep the hearth lit at The Rusty Lantern [RL].",
+      "npc:16"
+    ],
+    [
+      "(Brannoc Teel seems warmer toward you: neutral)",
+      "npc:17"
+    ],
+    [
+      "Inventory: {QUA} Quarterstaff, {DAG} Dagger, {SEL} Spellbook, {PH} Potion of Healing x2, {GC} Gold Coin x8, {LHH} Letter to the Hollow Heir, {HSR} Hollow Signet Ring   - /explain {code} for details, /equip <item> [main|off|belt]",
+      "good"
+    ],
+    [
+      "You: \"what did you do before [RL]\"",
+      "you"
+    ],
+    [
+      "Brannoc Teel: *Sling the bar towel over my shoulder with a dry smile.* Served twenty years in the infantry, friend, before trading the spear for a mug at The Rusty Lantern [RL].",
+      "npc:17"
+    ],
+    [
+      "You: \"you were a knight!!!!!\"",
+      "you"
+    ],
+    [
+      "Brannoc Teel: *Laughs softly and wipes down the wooden bar at The Rusty Lantern [RL].* Not a knight, friend, just a foot-slogger with a battered shield and a long march behind him.",
+      "npc:17"
+    ],
+    [
+      "(Brannoc Teel seems warmer toward you: neutral)",
+      "npc:18"
+    ],
+    [
+      "You: \"you look like a knight\"",
+      "you"
+    ],
+    [
+      "Brannoc Teel: *Rests both hands on the bar and shakes my head with a dry smile.* Just grease and grit on this apron, friend, no shining steel for the likes of me here at The Rusty Lantern [RL].",
+      "npc:18"
+    ],
+    [
+      "You: \"If i were a king i would knight you 10 times\"",
+      "you"
+    ],
+    [
+      "Brannoc Teel: *Laughs heartily and tosses a fresh mug of ale {MA} onto the counter.* Well, friend, if you ever find a crown, send word to The Rusty Lantern [RL] and I'll still be right here pouring pints.",
+      "npc:18"
+    ],
+    [
+      "(Brannoc Teel seems warmer toward you: neutral)",
+      "npc:19"
+    ],
+    [
+      "You: \"do you fancy adventures?\"",
+      "you"
+    ],
+    [
+      "Brannoc Teel: *Wipes down the counter with a dry chuckle.* Adventures are for fools and the desperate, friend. Give me a quiet night and a full tap at The Rusty Lantern [RL] any day.",
+      "npc:19"
+    ],
+    [
+      "(Brannoc Teel seems warmer toward you: friendly)",
+      "npc:20"
+    ],
+    [
+      "You: \"who do you hold dear in this entire world apart from your job, customers or [RL] ?\"",
+      "you"
+    ],
+    [
+      "Brannoc Teel: *Stops wiping the counter for a moment, looking down at the scarred wood with a quiet sigh.* Just Harrowgate [HS], friend, and the ghosts of old comrades who don't need a bed at The Rusty Lantern [RL].",
+      "npc:20"
+    ],
+    [
+      "(Brannoc Teel seems warmer toward you: friendly)",
+      "npc:21"
+    ],
+    [
+      "You: \"you miss your comrades?\"",
+      "you"
+    ],
+    [
+      "Brannoc Teel: *Tosses the bar towel over my shoulder and gives a slow, heavy nod.* Every day, friend. Every single day.",
+      "npc:21"
+    ],
+    [
+      "(Brannoc Teel seems warmer toward you: friendly)",
+      "npc:22"
+    ],
+    [
+      "You: \"who was your best mate then?\"",
+      "you"
+    ],
+    [
+      "Brannoc Teel: *Taps a scarred finger against the wooden counter at The Rusty Lantern [RL] with a fond, distant look.* A lad named Thomas, friend. Could hold his liquor better than any man I ever saw, and twice as steady in a tight spot.",
+      "npc:22"
+    ],
+    [
+      "(Brannoc Teel seems warmer toward you: friendly)",
+      "npc:23"
+    ],
+    [
+      "You: \"were you always so intrested in alchol?\"",
+      "you"
+    ],
+    [
+      "Brannoc Teel: *Gives a dry, knowing chuckle and wipes down the counter at The Rusty Lantern [RL].* Not always, friend, but after a few years marching the mud of the Vale, you learn that a good mug of ale {MA} is worth more than a king's promise.",
+      "npc:23"
+    ],
+    [
+      "(Brannoc Teel seems warmer toward you: friendly)",
+      "npc:24"
+    ],
+    [
+      "You: \"who is the king in these lands?\"",
+      "you"
+    ],
+    [
+      "Brannoc Teel: *Wipes down the bar counter at The Rusty Lantern [RL] and lowers his voice.* Why, Aldric, King of the Vale (AKV) sits the throne, friend, though in these damp parts we mostly mind our own cups and pay our tithes on time.",
+      "npc:24"
+    ],
+    [
+      "(Brannoc Teel seems warmer toward you: friendly)",
+      "npc:25"
+    ],
+    [
+      "You: \"tell me somthing about (AKV) ?\"",
+      "you"
+    ],
+    [
+      "Brannoc Teel: *Leans across the bar at The Rusty Lantern [RL] with a low whistle.* Can't say I know much of Aldric, King of the Vale (AKV), friend. Kings sit high in their keeps while honest folk sweat for every copper piece.",
+      "npc:25"
+    ],
+    [
+      "(Brannoc Teel seems warmer toward you: friendly)",
+      "npc:26"
+    ],
+    [
+      "You: \"is he a good man?\"",
+      "you"
+    ],
+    [
+      "Brannoc Teel: *Gives a low, dry chuckle and straightens a mug on the bar at The Rusty Lantern [RL].* Can't say I've ever shared a flagon with Aldric, King of the Vale (AKV), friend. Power and goodness don't often sleep in the same bed, if you catch my drift.",
+      "npc:26"
+    ],
+    [
+      "You: \"you must know some secreats about the king dont you?\"",
+      "you"
+    ],
+    [
+      "Brannoc Teel: *Leans in close across the counter at The Rusty Lantern [RL] and lowers his voice.* Well, friend, I did notice Pell Quickfinger (PQ) paying for drinks with old tithe silver two nights ago, and that's about the closest thing to high-level coin moving through here.",
+      "npc:26"
+    ],
+    [
+      "You: \"are you sure you are no royality yourself?\"",
+      "you"
+    ],
+    [
+      "Brannoc Teel: *Gives a booming laugh and shakes his head, wiping the counter at The Rusty Lantern [RL].* Me, royalty, friend? Only king I ever served was mud on my boots and hardtack in my pack.",
+      "npc:26"
+    ],
+    [
+      "(Brannoc Teel seems warmer toward you: friendly)",
+      "npc:27"
+    ],
+    [
+      "You: \"who was your father?\"",
+      "you"
+    ],
+    [
+      "Brannoc Teel: *Gives a dry smile and taps the bar at The Rusty Lantern [RL].* Just a plain ploughman who worked himself to the bone, friend, nothing grand about my bloodline.",
+      "npc:27"
+    ],
+    [
+      "You: \"no no ... whats was his name?\"",
+      "you"
+    ],
+    [
+      "Brannoc Teel: *Scratches his grey beard thoughtfully behind the counter at The Rusty Lantern [RL].* My old man's name was Garreth, friend, just a simple man of the soil who knew how to keep a furrow straight.",
+      "npc:27"
+    ],
+    [
+      "You: \"thats a very strong name for a strong man!\"",
+      "you"
+    ],
+    [
+      "Brannoc Teel: *Gives a quiet, approving nod from behind the bar at The Rusty Lantern [RL].* Garreth was as stubborn as an ox, friend, and that's no bad thing in this damp vale.",
+      "npc:27"
+    ],
+    [
+      "(Brannoc Teel seems warmer toward you: friendly)",
+      "npc:28"
+    ],
+    [
+      "You: \"what did he do fo living?\"",
+      "you"
+    ],
+    [
+      "Brannoc Teel: *Wipes down the wooden bar at The Rusty Lantern [RL] with his old rag.* He broke the rocky earth day in and day out, friend, just trying to put bread on the table.",
+      "npc:28"
+    ],
+    [
+      "(Brannoc Teel seems warmer toward you: friendly)",
+      "npc:29"
+    ],
+    [
+      "You: \"where is he now?\"",
+      "you"
+    ],
+    [
+      "Brannoc Teel: *Leans against the wooden counter at The Rusty Lantern [RL] and looks down into his empty ale mug.* Garreth is long gone to his rest, friend, buried in the churchyard up on the hill.",
+      "npc:29"
+    ],
+    [
+      "You: \"so sad...do you miss him?\"",
+      "you"
+    ],
+    [
+      "Brannoc Teel: *Sighs deeply and rests a heavy hand on the wooden bar at The Rusty Lantern [RL].* Every day, friend, every single day.",
+      "npc:29"
+    ],
+    [
+      "(Brannoc Teel seems warmer toward you: friendly)",
+      "npc:30"
+    ],
+    [
+      "You: \"how can i help you?\"",
+      "you"
+    ],
+    [
+      "Brannoc Teel: *Nods slowly from behind the counter at The Rusty Lantern [RL].* Well, friend, if you've a mind to make yourself useful, maybe you can tell me why Pell (PQ) is flashing old tithe silver about like it's common copper.",
+      "npc:30"
+    ],
+    [
+      "(Brannoc Teel seems warmer toward you: friendly)",
+      "npc:31"
+    ],
+    [
+      "You: \"that i will soon tell you...he seems very closed offf and wont tell me nothing\"",
+      "you"
+    ],
+    [
+      "Brannoc Teel: Aye, Pell (PQ) can keep his mouth shut when he's got something to hide, friend. Let me know what you shake loose from him.",
+      "npc:31"
+    ],
+    [
+      "(Brannoc Teel seems warmer toward you: friendly)",
+      "npc:32"
+    ],
+    [
+      "You: \"what can i do to get him talking?\"",
+      "you"
+    ],
+    [
+      "Brannoc Teel: Buy Pell (PQ) a mug of ale {MA} or corner him outside The Rusty Lantern [RL] when he's not surrounded by his usual crowd, friend.",
+      "npc:32"
+    ],
+    [
+      "(Brannoc Teel seems warmer toward you: friendly)",
+      "npc:33"
+    ],
+    [
+      "You: \"does he have any friends?\"",
+      "you"
+    ],
+    [
+      "Brannoc Teel: Pell (PQ) keeps mostly to himself around The Rusty Lantern , friend. He talks to a few shady sorts, but he doesn't really have true friends.",
+      "npc:33"
+    ],
+    [
+      "(Brannoc Teel seems warmer toward you: friendly)",
+      "npc:34"
+    ],
+    [
+      "You: \"do you like (PQ) ?\"",
+      "you"
+    ],
+    [
+      "Brannoc Teel: *Wipes down the wooden bar at The Rusty Lantern [RL] with his rag.* I don't dislike Pell (PQ), friend, but men who flash mysterious silver don't usually bring peace to an inn.",
+      "npc:34"
+    ],
+    [
+      "(Brannoc Teel seems warmer toward you: friendly)",
+      "npc:35"
+    ],
+    [
+      "You: \"acompany me and we can find out together\"",
+      "you"
+    ],
+    [
+      "Brannoc Teel: I can't leave the floor of The Rusty Lantern [RL] just now, friend. You'll have to see what you can draw out of Pell (PQ) on your own.",
+      "npc:35"
+    ],
+    [
+      "(Brannoc Teel (merchant) won't be persuaded: needs relationship +36, you have +35.)",
+      "dim"
+    ],
+    [
+      "You: \"tell me, how is life treating you\"",
+      "you"
+    ],
+    [
+      "Brannoc Teel: Can't complain too loud, friend. The roof at The Rusty Lantern [RL] mostly holds the rain off, and the ale stays wet.",
+      "npc:35"
+    ],
+    [
+      "(Brannoc Teel seems warmer toward you: friendly)",
+      "npc:36"
+    ],
+    [
+      "(Brannoc Teel (merchant) won't be persuaded: needs relationship +36, you have +35.)",
+      "dim"
+    ],
+    [
+      "You: \"i love you ale...its so good..\"",
+      "you"
+    ],
+    [
+      "Brannoc Teel: Aye, it's a solid brew for steady times here at The Rusty Lantern [RL], friend. If you want another mug of ale {MA}, it's just one gold coin {GC}.",
+      "npc:36"
+    ],
+    [
+      "(Brannoc Teel seems warmer toward you: friendly)",
+      "npc:37"
+    ],
+    [
+      "You: \"acompany me and we will do some adventuring\"",
+      "you"
+    ],
+    [
+      "Brannoc Teel: Well, if you're set on it, friend, I suppose an old soldier can stretch his legs a bit. Let's see what we find out there.",
+      "npc:37"
+    ],
+    [
+      "(Brannoc Teel seems warmer toward you: friendly)",
+      "npc:40"
+    ],
+    [
+      "Persuasion check: d20[20]+0 = 20 vs DC 13 - success",
+      "dim"
+    ],
+    [
+      "Brannoc Teel will follow you.",
+      "react"
+    ],
+    [
+      "Saved.",
+      "good"
+    ],
+    [
+      "== The Rusty Lantern ==  (Day 1 20:34)",
+      "good"
+    ],
+    [
+      "A low-beamed tavern that smells of peat smoke, spilled ale and wet wool. A dented lantern hangs over the bar, never lit. A few locals hunch over their cups and stop talking when strangers come in.",
+      "place"
+    ],
+    [
+      "  Brannoc Teel (Innkeeper (retired soldier)) - friendly",
+      "tag:40"
+    ],
+    [
+      "  Hob the Carter (Carter) - neutral  [local - ask around]",
+      "tag:10"
+    ],
+    [
+      "  Pell Quickfinger (Rogue (pickpocket)) - neutral",
+      "tag:4"
+    ],
+    [
+      "  Pell Quickfinger and Hob the Carter are talking to each other. (/listen)",
+      "dim"
+    ],
+    [
+      "Exits: square [HS]",
+      "sys"
+    ],
+    [
+      "You: \"are you comming with me ?\"",
+      "you"
+    ],
+    [
+      "Brannoc Teel: Can't leave The Rusty Lantern [RL] unattended, friend. My place is right here behind the bar.",
+      "npc:40"
+    ],
+    [
+      "Persuasion check: d20[1]+0 = 1 vs DC 13 - fail",
+      "dim"
+    ],
+    [
+      "Brannoc Teel isn't convinced.",
+      "react"
+    ],
+    [
+      "(You can't try persuasion on Brannoc Teel again for 3 turn(s).)",
+      "dim"
+    ]
+  ],
+  "npc_clock": 1235,
+  "talking": "brannoc",
+  "turn": 85,
+  "prompts": [
+    "/buy",
+    "what do you sell",
+    "/buy {MA} 1 from (BT)",
+    "yes",
+    "/inv",
+    "/talk (PQ)",
+    "you still want the drink, friend?",
+    "/give {MA} to (PQ)",
+    "would you accompany me?",
+    "/talk (BT)",
+    "would you accompany me?",
+    "how long have you worked in [RL]",
+    "have you ever heard (PQ) mention how hi got the silver?",
+    "/buy {MA} 1 from (BT)",
+    "yes",
+    "/give {MA} to (BT)",
+    "i really like you (BT) , tell me about your family",
+    "its just you then ...so sad!",
+    "do you have true friends?",
+    "who would you call your bestest mate?",
+    "does he work for you?",
+    "you would know many a tales of travellers, could you tell me one?",
+    "(TW)?",
+    "how much gold do you have...you seem awafully rich!",
+    "guards ask for gold around here?",
+    "you are a honest man...you pay your taxes... people must love you!!!",
+    "a true good samaritan you are",
+    "/inv",
+    "what did you do before [RL]",
+    "you were a knight!!!!!",
+    "you look like a knight",
+    "If i were a king i would knight you 10 times",
+    "do you fancy adventures?",
+    "who do you hold dear in this entire world apart from your job, customers or [RL] ?",
+    "you miss your comrades?",
+    "who was your best mate then?",
+    "were you always so intrested in alchol?",
+    "who is the king in these lands?",
+    "tell me somthing about (AKV) ?",
+    "is he a good man?",
+    "you must know some secreats about the king dont you?",
+    "are you sure you are no royality yourself?",
+    "who was your father?",
+    "no no ... whats was his name?",
+    "thats a very strong name for a strong man!",
+    "what did he do fo living?",
+    "where is he now?",
+    "so sad...do you miss him?",
+    "how can i help you?",
+    "that i will soon tell you...he seems very closed offf and wont tell me nothing",
+    "what can i do to get him talking?",
+    "does he have any friends?",
+    "do you like (PQ) ?",
+    "acompany me and we can find out together",
+    "tell me, how is life treating you",
+    "i love you ale...its so good..",
+    "acompany me and we will do some adventuring",
+    "/save",
+    "/look",
+    "are you comming with me ?"
+  ],
+  "convo_clock": 1235,
+  "convos": [
+    {
+      "a": "pell",
+      "b": "hob_carter",
+      "loc": "rusty_lantern",
+      "topic": "whatever is on their minds",
+      "open": false,
+      "until": 1245,
+      "said": []
+    },
+    {
+      "a": "oswin",
+      "b": "granny_wenna",
+      "loc": "harrowgate_cemetery",
+      "topic": "whatever is on their minds",
+      "open": false,
+      "until": 1241,
+      "said": []
+    },
+    {
+      "a": "gromlik",
+      "b": "samulkin",
+      "loc": "warded_chamber",
+      "topic": "whatever is on their minds",
+      "open": false,
+      "until": 1249,
+      "said": []
+    },
+    {
+      "a": "nessa",
+      "b": "grandfather_pike",
+      "loc": "reedwater",
+      "topic": "whatever is on their minds",
+      "open": false,
+      "until": 1267,
+      "said": []
+    }
+  ],
+  "fx_clock": 1235,
+  "discussed": {
+    "chars": [
+      "pell",
+      "hob_carter",
+      "brannoc",
+      "crypt_wight",
+      "aldric_pretender"
+    ],
+    "locs": [
+      "rusty_lantern",
+      "harrowgate_square",
+      "hollow_house"
+    ],
+    "items": [
+      "longsword",
+      "breastplate",
+      "gold",
+      "ale",
+      "torch",
+      "rations",
+      "rope"
+    ]
+  },
+  "told": {
+    "captain_varn": [
+      "longsword",
+      "breastplate",
+      "gold"
+    ],
+    "pell": [
+      "ale"
+    ],
+    "brannoc": [
+      "ale",
+      "gold",
+      "torch",
+      "rations",
+      "rope"
+    ]
+  }
+}

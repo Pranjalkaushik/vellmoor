@@ -1,0 +1,72 @@
+{
+  "level": 1,
+  "speed": 30,
+  "inventory": [
+    {
+      "id": "gold",
+      "qty": 12
+    }
+  ],
+  "attacks": [
+    {
+      "name": "Fists",
+      "to_hit": 2,
+      "damage": "1d2",
+      "range": 5
+    }
+  ],
+  "equipped": {
+    "main_hand": null,
+    "off_hand": null,
+    "armor": null,
+    "belt": []
+  },
+  "attitude": 0,
+  "talkable": true,
+  "aggressive": false,
+  "alive": true,
+  "greeting": "You may approach. Few still remember how to address the Queen of the Vale.",
+  "hostile_line": "How dare you! Guards!",
+  "fixed": {
+    "temperament": "proud, nostalgic, melancholy",
+    "values": {
+      "volatility": 3,
+      "power": 5,
+      "courage": 4,
+      "greed": 3,
+      "honesty": 6,
+      "loyalty": 6,
+      "trust": 3
+    },
+    "ideal": "Bloodlines remember what towns forget.",
+    "bond": "The King, and the memory of better days at court.",
+    "flaw": "Looks down on common folk.",
+    "speech": "Elegant, slow, slightly condescending.",
+    "secrets": [],
+    "type": "leader"
+  },
+  "name": "Queen Corvina",
+  "kind": "npc",
+  "generic": true,
+  "race": "Human",
+  "class": "Queen of the Vale",
+  "location": "harrow_keep",
+  "description": "A queen in a blue velvet gown gone threadbare at the cuffs, a small tarnished crown pinned in her hair.",
+  "abilities": {
+    "str": 8,
+    "dex": 10,
+    "con": 9,
+    "int": 13,
+    "wis": 12,
+    "cha": 14
+  },
+  "ac": 10,
+  "max_hp": 4,
+  "short": "QC",
+  "skills": {
+    "insight": 3
+  },
+  "id": "lady_corvina",
+  "hp": 4,
+  "home": "harrow_keep"
+}

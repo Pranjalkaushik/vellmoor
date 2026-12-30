@@ -1,0 +1,67 @@
+{
+  "level": 1,
+  "speed": 30,
+  "inventory": [],
+  "attacks": [
+    {
+      "name": "Barbed Tail",
+      "to_hit": 5,
+      "damage": "1d12+2",
+      "range": 5
+    }
+  ],
+  "equipped": {
+    "main_hand": null,
+    "off_hand": null,
+    "armor": null,
+    "belt": []
+  },
+  "attitude": -40,
+  "talkable": true,
+  "aggressive": false,
+  "alive": true,
+  "greeting": "FREE US. Break the chalk. We will serve, we swear, we swear...",
+  "hostile_line": "MEAT!",
+  "fixed": {
+    "temperament": "furious, starving, treacherous",
+    "values": {
+      "volatility": 10,
+      "power": 3,
+      "courage": 7,
+      "greed": 6,
+      "honesty": 0,
+      "loyalty": 0,
+      "trust": 0
+    },
+    "speech": "Telepathic shrieks and wheedling demands.",
+    "secrets": [
+      "Summoned by the drow high priestess and forgotten when the ship was attacked. Any promise they make, they break: freed, they eat their rescuers."
+    ],
+    "type": "monster"
+  },
+  "name": "Bulezaus",
+  "kind": "monster",
+  "race": "Demon",
+  "class": "Bulezau (three)",
+  "location": "drow_galley",
+  "description": "Three goat-legged, rat-tailed demons pacing a chalk pentagram in a rotten-smelling cabin, flies crawling on their skin.",
+  "abilities": {
+    "str": 15,
+    "dex": 14,
+    "con": 15,
+    "int": 8,
+    "wis": 9,
+    "cha": 7
+  },
+  "ac": 14,
+  "max_hp": 52,
+  "bound": "Trapped inside the chalk pentagram.",
+  "multiattack": 3,
+  "short": "BUL",
+  "skills": {
+    "insight": -1
+  },
+  "id": "bulezaus",
+  "hp": 52,
+  "home": "drow_galley"
+}

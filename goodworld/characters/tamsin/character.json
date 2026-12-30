@@ -1,0 +1,63 @@
+{
+  "level": 1,
+  "speed": 30,
+  "inventory": [],
+  "attacks": [],
+  "equipped": {
+    "main_hand": null,
+    "off_hand": null,
+    "armor": null,
+    "belt": []
+  },
+  "attitude": 40,
+  "talkable": true,
+  "aggressive": false,
+  "alive": true,
+  "greeting": "*peeks from behind the banister* ...Are you here to play? Button says you look nice.",
+  "hostile_line": "*vanishes with a sob*",
+  "fixed": {
+    "temperament": "shy, lonely, frightened",
+    "values": {
+      "volatility": 5,
+      "power": 1,
+      "courage": 2,
+      "greed": 0,
+      "honesty": 9,
+      "loyalty": 8,
+      "trust": 5
+    },
+    "ideal": "Wants someone to play with and to finally sleep.",
+    "bond": "Her doll, Button.",
+    "flaw": "Hides when scared.",
+    "speech": "Whispers, childlike, talks to her doll as if it answers.",
+    "secrets": [
+      "Knows the heart locket sits in the cellar shrine and that Grandmother Ysolde guards it.",
+      "The black armor only lets Hollow family pass, but it can be beaten."
+    ],
+    "type": "child"
+  },
+  "name": "Tamsin Hollow",
+  "kind": "npc",
+  "race": "Ghost",
+  "class": "Child Spirit",
+  "location": "hollow_house",
+  "description": "A translucent girl of nine in a nightgown, clutching a rag doll, always half-hidden behind a banister.",
+  "abilities": {
+    "str": 1,
+    "dex": 12,
+    "con": 10,
+    "int": 10,
+    "wis": 12,
+    "cha": 14
+  },
+  "ac": 11,
+  "max_hp": 10,
+  "bound": "Tamsin's spirit cannot leave Hollow House.",
+  "short": "TH",
+  "skills": {
+    "insight": 1
+  },
+  "id": "tamsin",
+  "hp": 10,
+  "home": "hollow_house"
+}

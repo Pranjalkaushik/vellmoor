@@ -1,0 +1,126 @@
+{
+  "level": 2,
+  "speed": 30,
+  "inventory": [
+    {
+      "id": "longbow",
+      "qty": 1
+    },
+    {
+      "id": "shortsword",
+      "qty": 1
+    },
+    {
+      "id": "potion_healing",
+      "qty": 1
+    },
+    {
+      "id": "leather_armor",
+      "qty": 1
+    },
+    {
+      "id": "shortbow",
+      "qty": 1
+    },
+    {
+      "id": "rations",
+      "qty": 6
+    },
+    {
+      "id": "rope",
+      "qty": 1
+    },
+    {
+      "id": "gold",
+      "qty": 8
+    }
+  ],
+  "attacks": [
+    {
+      "name": "Shortsword",
+      "to_hit": 5,
+      "damage": "1d6+3",
+      "range": 5,
+      "long": 5
+    },
+    {
+      "name": "Longbow",
+      "to_hit": 5,
+      "damage": "1d8+3",
+      "range": 150,
+      "long": 600
+    },
+    {
+      "name": "Shortbow",
+      "to_hit": 5,
+      "damage": "1d6+3",
+      "range": 80,
+      "long": 320
+    }
+  ],
+  "equipped": {
+    "main_hand": null,
+    "off_hand": null,
+    "armor": null,
+    "belt": []
+  },
+  "attitude": 0,
+  "talkable": true,
+  "aggressive": false,
+  "alive": true,
+  "greeting": "If you're not here to help, get out of the way.",
+  "hostile_line": "Try it. I don't miss.",
+  "fixed": {
+    "temperament": "brave, impulsive, hot-headed",
+    "values": {
+      "volatility": 7,
+      "power": 4,
+      "courage": 9,
+      "greed": 3,
+      "honesty": 7,
+      "loyalty": 7,
+      "trust": 3
+    },
+    "ideal": "Strike first.",
+    "bond": "Reedwater; her father drowned in the last flood.",
+    "flaw": "Hates all Mirefolk, even peaceful ones.",
+    "speech": "Sharp, impatient, few words.",
+    "secrets": [
+      "She has scouted the frogmire and knows the giant frog hunts the eastern path."
+    ],
+    "type": "hunter",
+    "combat_class": "ranger",
+    "level": 2
+  },
+  "name": "Nessa Reed",
+  "kind": "npc",
+  "race": "Half-Elf",
+  "class": "Hunter",
+  "location": "reedwater",
+  "description": "A lean young half-elf with a longbow, mud to the knees and a scowl to match.",
+  "abilities": {
+    "str": 12,
+    "dex": 16,
+    "con": 12,
+    "int": 10,
+    "wis": 13,
+    "cha": 10
+  },
+  "ac": 14,
+  "max_hp": 18,
+  "shop": {
+    "shortbow": 25,
+    "rations": 1,
+    "rope": 2
+  },
+  "short": "NR",
+  "skills": {
+    "insight": 3
+  },
+  "id": "nessa",
+  "proficiency": 2,
+  "class_stats": "ranger",
+  "hp": 18,
+  "home": "reedwater",
+  "shop_stocked": true
+}

@@ -1,0 +1,90 @@
+{
+  "level": 6,
+  "speed": 30,
+  "inventory": [
+    {
+      "id": "greatsword",
+      "qty": 1
+    },
+    {
+      "id": "plate_armor",
+      "qty": 1
+    },
+    {
+      "id": "potion_healing",
+      "qty": 1
+    },
+    {
+      "id": "gold",
+      "qty": 12
+    }
+  ],
+  "attacks": [
+    {
+      "name": "Greatsword",
+      "to_hit": 6,
+      "damage": "2d6+3",
+      "range": 5,
+      "long": 5
+    }
+  ],
+  "equipped": {
+    "main_hand": null,
+    "off_hand": null,
+    "armor": null,
+    "belt": []
+  },
+  "attitude": -10,
+  "talkable": true,
+  "aggressive": false,
+  "alive": true,
+  "greeting": "What are you looking at? Get in line. The door is ours.",
+  "hostile_line": "Three teeth left. Want to see how I lost the others?",
+  "fixed": {
+    "temperament": "impatient, blunt, loyal in a fight",
+    "values": {
+      "volatility": 7,
+      "power": 7,
+      "courage": 8,
+      "greed": 6,
+      "honesty": 5,
+      "loyalty": 7,
+      "trust": 3
+    },
+    "ideal": "If a door will not open, hit it harder.",
+    "bond": "Swore to watch Samulkin's back after the mage pulled him out of a debtor's pit.",
+    "flaw": "Hates waiting; picks fights to end arguments.",
+    "speech": "Grunts, short sentences, threatens out of boredom.",
+    "secrets": [
+      "He took the dead cleric Orrin's mace and pack from the chapel and feels sick about leaving the body."
+    ],
+    "type": "criminal",
+    "combat_class": "fighter",
+    "level": 6
+  },
+  "name": "Gromlik Three-Teeth",
+  "short": "GTT",
+  "kind": "npc",
+  "race": "Human",
+  "class": "Knight (Grave Robber)",
+  "location": "warded_chamber",
+  "description": "A squat, heavily armoured brute with an enormous sword and three teeth left in his grin. Folk take him for a dwarf; nobody asks twice.",
+  "abilities": {
+    "str": 16,
+    "dex": 11,
+    "con": 14,
+    "int": 11,
+    "wis": 11,
+    "cha": 15
+  },
+  "ac": 18,
+  "max_hp": 52,
+  "skills": {
+    "insight": 0
+  },
+  "id": "gromlik",
+  "proficiency": 3,
+  "class_stats": "fighter",
+  "hp": 52,
+  "home": "warded_chamber"
+}
